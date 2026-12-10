@@ -224,31 +224,35 @@
     }
 
     .social-top-strip {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.9);
       border: 1px solid #90caf9;
       border-radius: 14px;
-      padding: 8px 12px;
+      padding: 8px 10px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: nowrap;
       box-shadow: 0 3px 10px rgba(21, 101, 192, 0.06);
     }
 
     .social-pill-btn {
+      flex: 1 1 0;
+      min-width: 0;
       background: var(--btn-blue);
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 0.82rem;
+      padding: 7px 10px;
+      font-size: 0.78rem;
       font-weight: 800;
+      white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      justify-content: center;
+      gap: 5px;
       box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
     }
 
@@ -262,8 +266,9 @@
     }
 
     .share-arrow-btn {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
+      flex: 0 0 34px;
       border-radius: 50%;
       background: var(--btn-blue);
       color: #ffffff;
@@ -273,7 +278,6 @@
       justify-content: center;
       cursor: pointer;
       box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
-      flex-shrink: 0;
     }
 
     .share-arrow-btn:hover {
@@ -424,18 +428,20 @@
       justify-content: space-between;
       margin: 14px 0 10px;
       gap: 8px;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
     }
 
     .section-title-group {
       display: flex;
       align-items: center;
       gap: 8px;
+      min-width: 0;
     }
 
     .section-title-group h2 {
-      font-size: 1.05rem;
+      font-size: 1rem;
       color: #0d47a1;
+      white-space: nowrap;
     }
 
     .count-badge {
@@ -445,6 +451,20 @@
       padding: 2px 10px;
       border-radius: 999px;
       font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    .section-actions-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .section-actions-group .btn {
+      padding: 7px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
     }
 
     .ads-grid {
@@ -1120,7 +1140,7 @@
         <h2 id="feedHeading">📋 أحدث الإعلانات المعتمدة</h2>
         <span class="count-badge" id="adsCount">0</span>
       </div>
-      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+      <div class="section-actions-group">
         <button type="button" class="btn" id="syncCloudBtn">🔄 تحديث</button>
         <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
       </div>
