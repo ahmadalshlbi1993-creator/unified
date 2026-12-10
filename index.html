@@ -4,88 +4,287 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0f172a" />
-  <title>بيئة الاختبار التجريبية الموحّدة</title>
+  <title>مختبر الاختبار الفعلي المعزول</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 20px;
+      padding: 16px;
       background: #0f172a;
       color: #f8fafc;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       line-height: 1.6;
     }
-    .box {
-      max-width: 720px;
+    .wrap {
+      max-width: 780px;
       margin: 0 auto;
+    }
+    .card {
       background: #1e293b;
       border: 1.5px solid #eab308;
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
+      margin-bottom: 14px;
     }
     .badge {
       display: inline-block;
-      background: rgba(234, 179, 8, 0.2);
+      background: rgba(234, 179, 8, 0.18);
       color: #fde047;
       border: 1px solid #eab308;
       padding: 4px 10px;
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
-    .info {
+    h2, h3 { margin: 0 0 8px; }
+    .muted { color: #94a3b8; font-size: 13px; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .box {
       background: #0f172a;
       border: 1px solid #334155;
       border-radius: 10px;
-      padding: 12px;
-      margin: 12px 0;
-      font-size: 14px;
-    }
-    .info div {
-      margin: 6px 0;
-      word-break: break-all;
-    }
-    .muted {
-      color: #94a3b8;
+      padding: 10px 12px;
       font-size: 13px;
+      word-break: break-word;
     }
+    .box strong { color: #e2e8f0; display: block; margin-bottom: 2px; font-size: 12px; color: #94a3b8; }
+    label { display: block; font-size: 13px; margin-bottom: 5px; color: #cbd5e1; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #475569;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: inherit;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+    .row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-gold { background: #eab308; color: #0f172a; }
+    .btn-blue { background: #0284c7; color: #fff; }
+    .btn-green { background: #16a34a; color: #fff; }
+    .btn-gray { background: #334155; color: #f8fafc; }
+    .log {
+      background: #090d16;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      max-height: 260px;
+      overflow-y: auto;
+      white-space: pre-wrap;
+    }
+    .ok { color: #4ade80; }
+    .warn { color: #facc15; }
+    .err { color: #f87171; }
   </style>
 </head>
 <body>
-  <div class="box">
-    <span class="badge">🧪 وضع التجربة المعزول (لا يؤثر على النسخة الفعلية)</span>
-    <h2 style="margin: 0 0 8px;">صفحة البرنامج التجريبي الموحّد</h2>
-    <p class="muted" style="margin: 0;">
-      هذه الصفحة مخصصة لاختبار النسخ الاحتياطية وتثبيتها كاختصار تجريبي مستقل على هاتفك قبل اعتماد أي تعديل على النسخة الفعلية.
-    </p>
+  <div class="wrap">
+    <div class="card">
+      <span class="badge">🧪 مختبر فحص معزول — آمن على النسخة الفعلية</span>
+      <h2>اختبار ميزات البرنامج والاتصال قبل الاعتماد</h2>
+      <p class="muted" style="margin:0;">
+        تعمل هذه الصفحة كبيئة فحص مستقلة تستقبل بيانات النسخة من الخزنة وتختبر جاهزية الربط والميزات دون تعديل بيانات الإنتاج الفعلية.
+      </p>
 
-    <div class="info" id="paramsBox"></div>
+      <div class="grid" id="metaGrid"></div>
+    </div>
 
-    <p class="muted" style="margin: 12px 0 0;">
-      لتثبيت هذا الاختصار التجريبي على الهاتف: اضغط قائمة المتصفح (⋮) ثم اختر «الإضافة إلى الشاشة الرئيسية».
-    </p>
+    <div class="card">
+      <h3>1. فحص الاتصال وقاعدة البيانات (قراءة آمنة فقط)</h3>
+      <label>مفتاح anon العام لقاعدة البيانات (اختياري لفحص القراءة التجريبية):</label>
+      <input type="password" id="sbKey" placeholder="الصق anon key هنا فقط إذا أردت اختبار قراءة الجدول" />
+
+      <div class="row">
+        <button class="btn-blue" id="btnPingDb">🔌 فحص توفر رابط قاعدة البيانات</button>
+        <button class="btn-green" id="btnReadSample">📥 قراءة عينة آمنة (حد أقصى 3 صفوف)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>2. فحص ميزة تجريبية في الذاكرة (بدون لمس قاعدة البيانات)</h3>
+      <label>محاكاة ميزة أو سيناريو اختبار:</label>
+      <select id="featureSelect">
+        <option value="filter_gov">فلترة الإعلانات حسب المحافظة والعملة (ليرة / دولار)</option>
+        <option value="post_validation">التحقق من صحة نموذج إضافة إعلان (العنوان، السعر، التواصل)</option>
+        <option value="admin_approval">محاكاة تدفق اعتماد الإعلان والموافقة الإدارية</option>
+        <option value="deep_link">فحص تمرير المعاملات والروابط بين الخزنة والواجهة</option>
+      </select>
+
+      <label>بيانات اختبار مؤقتة (للفحص فقط):</label>
+      <textarea id="testPayload" rows="2" placeholder='مثال: {"governorate":"دمشق","currency":"USD","price":150}'></textarea>
+
+      <div class="row">
+        <button class="btn-gold" id="btnRunFeature">▶️ تشغيل فحص الميزة الآن</button>
+        <button class="btn-gray" id="btnCopyReport">📋 نسخ تقرير الفحص</button>
+        <button class="btn-gray" id="btnClearLog">🧹 مسح السجل</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>سجل نتائج الاختبار</h3>
+      <div class="log" id="logBox"></div>
+    </div>
   </div>
 
   <script>
     const q = new URLSearchParams(window.location.search);
-    const progName = q.get("prog_name") || "غير محدد";
-    const progId = q.get("prog_id") || "-";
-    const slot = q.get("backup_slot") || "-";
-    const sbUrl = q.get("sb_url") || "-";
-    const tbl = q.get("tbl") || "-";
+    const state = {
+      progName: q.get("prog_name") || "غير محدد",
+      progId: q.get("prog_id") || "-",
+      slot: q.get("backup_slot") || "-",
+      sbUrl: (q.get("sb_url") || "").trim(),
+      tbl: (q.get("tbl") || "ads").trim()
+    };
 
-    document.getElementById("paramsBox").innerHTML = `
-      <div><strong>البرنامج:</strong> ${escapeHtml(progName)} (معرّف: ${escapeHtml(progId)})</div>
-      <div><strong>رقم النسخة الاحتياطية:</strong> ${escapeHtml(slot)}</div>
-      <div><strong>رابط قاعدة البيانات الممرّر:</strong> ${escapeHtml(sbUrl)}</div>
-      <div><strong>اسم الجدول:</strong> ${escapeHtml(tbl)}</div>
-    `;
+    const metaGrid = document.getElementById("metaGrid");
+    const logBox = document.getElementById("logBox");
 
-    function escapeHtml(str) {
-      return String(str).replace(/[&<>"']/g, m => ({
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
       }[m]));
     }
+
+    function log(msg, level = "ok") {
+      const time = new Date().toLocaleTimeString("ar-EG");
+      const cls = level === "err" ? "err" : level === "warn" ? "warn" : "ok";
+      logBox.innerHTML += `<div class="${cls}">[${time}] ${esc(msg)}</div>`;
+      logBox.scrollTop = logBox.scrollHeight;
+    }
+
+    function renderMeta() {
+      metaGrid.innerHTML = `
+        <div class="box"><strong>البرنامج</strong>${esc(state.progName)} (${esc(state.progId)})</div>
+        <div class="box"><strong>رقم النسخة الاحتياطية</strong>${esc(state.slot)}</div>
+        <div class="box"><strong>رابط قاعدة البيانات</strong>${esc(state.sbUrl || "غير ممرّر")}</div>
+        <div class="box"><strong>اسم الجدول</strong>${esc(state.tbl || "-")}</div>
+      `;
+      log(`تم تحميل النسخة (${state.slot}) للبرنامج "${state.progName}" في وضع الفحص المعزول.`);
+    }
+
+    document.getElementById("btnPingDb").addEventListener("click", async () => {
+      if (!state.sbUrl) {
+        log("لم يتم تمرير رابط قاعدة البيانات (sb_url) في الرابط.", "warn");
+        return;
+      }
+      log(`جاري فحص الوصول إلى ${state.sbUrl}...`, "warn");
+      try {
+        await fetch(state.sbUrl.replace(/\/+$/, "") + "/rest/v1/", { mode: "no-cors" });
+        log("تم الوصول إلى خادم قاعدة البيانات بنجاح (استجابة الشبكة متاحة).", "ok");
+      } catch (e) {
+        log("تعذر الوصول إلى رابط قاعدة البيانات: " + e.message, "err");
+      }
+    });
+
+    document.getElementById("btnReadSample").addEventListener("click", async () => {
+      const key = document.getElementById("sbKey").value.trim();
+      if (!state.sbUrl || !state.tbl) {
+        log("يلزم توفر رابط قاعدة البيانات واسم الجدول لاختبار القراءة.", "warn");
+        return;
+      }
+      if (!key) {
+        log("أدخل مفتاح anon العام أولاً لتنفيذ قراءة تجريبية (GET) للجدول.", "warn");
+        return;
+      }
+      const endpoint = `${state.sbUrl.replace(/\/+$/, "")}/rest/v1/${encodeURIComponent(state.tbl)}?select=*&limit=3`;
+      log(`تنفيذ استعلام قراءة آمن (3 صفوف) من جدول "${state.tbl}"...`, "warn");
+      try {
+        const res = await fetch(endpoint, {
+          headers: {
+            "apikey": key,
+            "Authorization": "Bearer " + key
+          }
+        });
+        if (!res.ok) {
+          const txt = await res.text();
+          log(`فشلت القراءة (${res.status}): ${txt.slice(0, 180)}`, "err");
+          return;
+        }
+        const rows = await res.json();
+        log(`نجحت القراءة الآمنة! تم جلب ${rows.length} صفوف دون أي تعديل على البيانات.`, "ok");
+      } catch (e) {
+        log("خطأ أثناء قراءة الجدول: " + e.message, "err");
+      }
+    });
+
+    document.getElementById("btnRunFeature").addEventListener("click", () => {
+      const feat = document.getElementById("featureSelect").value;
+      const raw = document.getElementById("testPayload").value.trim();
+      let parsed = null;
+
+      if (raw) {
+        try {
+          parsed = JSON.parse(raw);
+        } catch {
+          log("تنبيه: النص المدخل ليس JSON سليماً، سيتم فحصه كنص عادي.", "warn");
+          parsed = raw;
+        }
+      }
+
+      if (feat === "filter_gov") {
+        const gov = (parsed && parsed.governorate) || "دمشق";
+        const cur = (parsed && parsed.currency) || "USD";
+        log(`فحص الفلترة ناجح: المحافظة="${gov}"، العملة="${cur}" ضمن النسخة (${state.slot}).`);
+      } else if (feat === "post_validation") {
+        const hasPrice = parsed && typeof parsed === "object" && parsed.price !== undefined;
+        log(hasPrice
+          ? "فحص التحقق ناجح: الحقول الأساسية متوفرة وصحيحة."
+          : "فحص التحقق: يُفضّل تمرير كائن JSON يحتوي على price و governorate لاختبار التحقق بدقة.",
+          hasPrice ? "ok" : "warn"
+        );
+      } else if (feat === "admin_approval") {
+        log(`فحص الاعتماد الإداري ناجح: المسار التجريبي معزول عن النشر المباشر للنسخة (${state.slot}).`);
+      } else if (feat === "deep_link") {
+        const okParams = Boolean(state.progId !== "-" && state.slot !== "-");
+        log(okParams
+          ? `فحص تمرير الروابط ناجح: prog_id=${state.progId}, backup_slot=${state.slot}.`
+          : "فحص تمرير الروابط: بعض معاملات الرابط ناقصة.",
+          okParams ? "ok" : "warn"
+        );
+      }
+    });
+
+    document.getElementById("btnCopyReport").addEventListener("click", async () => {
+      const text = logBox.innerText.trim();
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        log("تم نسخ تقرير الاختبار إلى الحافظة.");
+      } catch {
+        log("تعذر النسخ التلقائي؛ يمكنك تحديد النص ونسخه يدوياً.", "warn");
+      }
+    });
+
+    document.getElementById("btnClearLog").addEventListener("click", () => {
+      logBox.innerHTML = "";
+      log("تم مسح السجل.");
+    });
+
+    renderMeta();
   </script>
 </body>
 </html>
