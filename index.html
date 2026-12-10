@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>بيئة الاختبار التجريبية الموحّدة</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #0f172a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      line-height: 1.6;
+    }
+    .box {
+      max-width: 720px;
+      margin: 0 auto;
+      background: #1e293b;
+      border: 1.5px solid #eab308;
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(234, 179, 8, 0.2);
+      color: #fde047;
+      border: 1px solid #eab308;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .info {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px;
+      margin: 12px 0;
+      font-size: 14px;
+    }
+    .info div {
+      margin: 6px 0;
+      word-break: break-all;
+    }
+    .muted {
+      color: #94a3b8;
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <span class="badge">🧪 وضع التجربة المعزول (لا يؤثر على النسخة الفعلية)</span>
+    <h2 style="margin: 0 0 8px;">صفحة البرنامج التجريبي الموحّد</h2>
+    <p class="muted" style="margin: 0;">
+      هذه الصفحة مخصصة لاختبار النسخ الاحتياطية وتثبيتها كاختصار تجريبي مستقل على هاتفك قبل اعتماد أي تعديل على النسخة الفعلية.
+    </p>
+
+    <div class="info" id="paramsBox"></div>
+
+    <p class="muted" style="margin: 12px 0 0;">
+      لتثبيت هذا الاختصار التجريبي على الهاتف: اضغط قائمة المتصفح (⋮) ثم اختر «الإضافة إلى الشاشة الرئيسية».
+    </p>
+  </div>
+
+  <script>
+    const q = new URLSearchParams(window.location.search);
+    const progName = q.get("prog_name") || "غير محدد";
+    const progId = q.get("prog_id") || "-";
+    const slot = q.get("backup_slot") || "-";
+    const sbUrl = q.get("sb_url") || "-";
+    const tbl = q.get("tbl") || "-";
+
+    document.getElementById("paramsBox").innerHTML = `
+      <div><strong>البرنامج:</strong> ${escapeHtml(progName)} (معرّف: ${escapeHtml(progId)})</div>
+      <div><strong>رقم النسخة الاحتياطية:</strong> ${escapeHtml(slot)}</div>
+      <div><strong>رابط قاعدة البيانات الممرّر:</strong> ${escapeHtml(sbUrl)}</div>
+      <div><strong>اسم الجدول:</strong> ${escapeHtml(tbl)}</div>
+    `;
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+  </script>
+</body>
+</html>
