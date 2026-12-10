@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#062418" />
+  <meta name="theme-color" content="#0288d1" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="سوق سوريا" />
   <meta name="description" content="سوق سوريا - منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم للمغتربين." />
   <link id="dynamicManifest" rel="manifest" href="" />
@@ -13,26 +13,24 @@
   <title>سوق سوريا | منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر</title>
   <style>
     :root {
-      --bg-deep: #041810;
-      --bg-dark: #062418;
-      --bg-card: #0b3322;
-      --bg-card-hover: #10422d;
-      --bg-input: #061d13;
-      --gold: #e5b94c;
-      --gold-bright: #ffd966;
-      --gold-soft: rgba(229, 185, 76, 0.28);
-      --orange: #ff7b1c;
-      --orange-hover: #e66408;
-      --whatsapp: #25d366;
-      --telegram: #229ed9;
-      --call-blue: #2980b9;
-      --card-purple: #8e44ad;
-      --text-main: #f5f9f7;
-      --text-muted: #b7cdc2;
-      --danger: #c0392b;
-      --success: #1e8449;
-      --radius-lg: 18px;
-      --radius-md: 12px;
+      --bg-sky-top: #e1f5fe;
+      --bg-sky-mid: #cbeafa;
+      --bg-sky-bottom: #b3e5fc;
+      --card-regular: #eceff1;
+      --card-regular-border: #cfd8dc;
+      --card-featured: #fff3c4;
+      --card-featured-border: #f5b041;
+      --card-panel: #ffffff;
+      --input-bg: #f4faff;
+      --btn-blue: #1565c0;
+      --btn-blue-hover: #0d47a1;
+      --btn-blue-soft: #e3f2fd;
+      --btn-blue-soft-border: #90caf9;
+      --text-main: #0f2942;
+      --text-muted: #455a64;
+      --danger: #c62828;
+      --radius-lg: 16px;
+      --radius-md: 11px;
     }
 
     * {
@@ -43,11 +41,11 @@
     }
 
     body {
-      background: radial-gradient(circle at 85% 0%, #114730 0%, var(--bg-dark) 42%, var(--bg-deep) 100%);
+      background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-sky-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
-      line-height: 1.55;
+      padding-bottom: 84px;
+      line-height: 1.5;
     }
 
     a {
@@ -56,254 +54,303 @@
     }
 
     header {
-      background: linear-gradient(135deg, rgba(11, 51, 34, 0.97), rgba(4, 24, 16, 0.99));
-      border-bottom: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.94);
+      border-bottom: 1.5px solid #90caf9;
       position: sticky;
       top: 0;
-      z-index: 35;
-      backdrop-filter: blur(12px);
+      z-index: 45;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 2px 10px rgba(13, 71, 161, 0.08);
     }
 
     .container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 10px 14px;
     }
 
-    .brand-row {
+    .header-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
+      gap: 10px;
+      position: relative;
+    }
+
+    .hamburger-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.25);
+      flex-shrink: 0;
+    }
+
+    .hamburger-btn span {
+      display: block;
+      width: 22px;
+      height: 2.6px;
+      background: #ffffff;
+      border-radius: 2px;
     }
 
     .brand-info {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
       user-select: none;
     }
 
-    .brand-logo {
-      width: 54px;
-      height: 54px;
-      border-radius: 16px;
-      background: linear-gradient(145deg, rgba(255, 217, 102, 0.25), rgba(255, 123, 28, 0.14));
-      border: 1.5px solid var(--gold-bright);
+    .brand-flag-box {
+      width: 48px;
+      height: 34px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1.5px solid #90caf9;
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.14);
       display: grid;
       place-items: center;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
       flex-shrink: 0;
+      background: #ffffff;
     }
 
     .brand-title {
-      font-size: 1.38rem;
+      font-size: 1.25rem;
       font-weight: 900;
-      color: #fff;
+      color: #0d47a1;
       letter-spacing: -0.2px;
+      line-height: 1.15;
     }
 
     .brand-title span {
-      color: var(--gold-bright);
+      color: #007a3d;
     }
 
     .brand-sub {
-      font-size: 0.82rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
     }
 
-    .top-actions {
-      display: flex;
+    .top-dropdown-menu {
+      position: absolute;
+      top: 54px;
+      right: 0;
+      width: 250px;
+      background: #ffffff;
+      border: 1.5px solid #64b5f6;
+      border-radius: 14px;
+      padding: 10px;
+      display: none;
+      flex-direction: column;
       gap: 8px;
-      align-items: center;
-      flex-wrap: wrap;
+      box-shadow: 0 12px 30px rgba(13, 71, 161, 0.22);
+      z-index: 60;
+    }
+
+    .top-dropdown-menu.open {
+      display: flex;
+    }
+
+    .top-dropdown-menu .btn {
+      width: 100%;
+      justify-content: flex-start;
+      padding: 10px 12px;
+      font-size: 0.88rem;
     }
 
     .btn {
       border: none;
       border-radius: var(--radius-md);
-      padding: 10px 13px;
-      font-size: 0.86rem;
+      padding: 9px 13px;
+      font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
+      background: var(--btn-blue);
+      color: #ffffff;
       transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--btn-blue-hover);
     }
 
     .btn:active {
       transform: scale(0.97);
     }
 
-    .btn-add {
-      background: linear-gradient(135deg, var(--orange), var(--orange-hover));
-      color: #fff;
-      box-shadow: 0 4px 14px rgba(255, 123, 28, 0.38);
+    .btn-soft {
+      background: var(--btn-blue-soft);
+      color: #0d47a1;
+      border: 1px solid var(--btn-blue-soft-border);
     }
 
-    .btn-install {
-      background: linear-gradient(135deg, #1e8449, #145a32);
-      color: #fff;
-      border: 1px solid rgba(37, 211, 102, 0.45);
-    }
-
-    .btn-gold {
-      background: rgba(229, 185, 76, 0.16);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-soft);
-    }
-
-    .btn-gold.active-tab {
-      background: var(--gold-bright);
-      color: #041810;
-    }
-
-    .btn-whatsapp {
-      background: var(--whatsapp);
-      color: #052210;
-    }
-
-    .btn-call {
-      background: var(--call-blue);
-      color: #fff;
-    }
-
-    .btn-telegram {
-      background: var(--telegram);
-      color: #fff;
-    }
-
-    .btn-card {
-      background: var(--card-purple);
-      color: #fff;
-    }
-
-    .btn-success {
-      background: var(--success);
-      color: #fff;
+    .btn-soft:hover,
+    .btn-soft.active-tab {
+      background: var(--btn-blue);
+      color: #ffffff;
     }
 
     .btn-danger {
       background: var(--danger);
-      color: #fff;
+      color: #ffffff;
     }
 
-    .btn-ghost {
-      background: rgba(255, 255, 255, 0.08);
-      color: var(--text-main);
-      border: 1px solid rgba(255, 255, 255, 0.14);
+    .btn-danger:hover {
+      background: #a31d1d;
     }
 
     .btn-close {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-      width: 36px;
-      height: 36px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      width: 34px;
+      height: 34px;
       border-radius: 10px;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       padding: 0;
       flex-shrink: 0;
     }
 
+    .social-top-strip {
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #90caf9;
+      border-radius: 14px;
+      padding: 8px 12px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.06);
+    }
+
+    .social-pill-btn {
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
+    }
+
+    .social-pill-btn:hover {
+      background: var(--btn-blue-hover);
+    }
+
+    .social-pill-btn.active-reacted {
+      background: #0d47a1;
+      outline: 2px solid #64b5f6;
+    }
+
+    .share-arrow-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
+      flex-shrink: 0;
+    }
+
+    .share-arrow-btn:hover {
+      background: var(--btn-blue-hover);
+    }
+
     .update-alert-banner {
       display: none;
-      background: linear-gradient(125deg, rgba(255, 123, 28, 0.22), rgba(229, 185, 76, 0.18));
-      border: 1.5px solid var(--gold-bright);
+      background: #fff8e1;
+      border: 1.5px solid #ffb300;
       border-radius: var(--radius-lg);
-      padding: 12px 16px;
-      margin-bottom: 14px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    .hero-banner {
-      background: linear-gradient(125deg, rgba(255, 217, 102, 0.16), rgba(255, 123, 28, 0.08), rgba(11, 51, 34, 0.95));
-      border: 1px solid var(--gold-soft);
-      border-radius: var(--radius-lg);
-      padding: 16px 18px;
-      margin-bottom: 14px;
-      display: grid;
-      gap: 12px;
-    }
-
-    .hero-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .hero-text h1 {
-      font-size: 1.18rem;
-      color: var(--gold-bright);
-      margin-bottom: 4px;
-    }
-
-    .hero-text p {
-      font-size: 0.86rem;
-      color: var(--text-muted);
-    }
-
-    .social-pulse-bar {
-      display: flex;
+      padding: 10px 14px;
+      margin-bottom: 10px;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
-      background: rgba(4, 24, 16, 0.72);
-      border: 1px solid rgba(229, 185, 76, 0.22);
-      border-radius: var(--radius-md);
+    }
+
+    .hero-compact {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid #90caf9;
+      border-radius: 14px;
       padding: 10px 12px;
-    }
-
-    .social-counters {
+      margin-bottom: 12px;
       display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 6px;
     }
 
-    .stat-chip {
-      background: rgba(229, 185, 76, 0.12);
-      border: 1px solid var(--gold-soft);
-      color: var(--gold-bright);
-      border-radius: 999px;
-      padding: 5px 12px;
-      font-size: 0.82rem;
+    .hero-compact h1 {
+      font-size: 0.92rem;
+      color: #0d47a1;
       font-weight: 800;
     }
 
-    .hero-badges {
+    .hero-compact p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .hero-inline-icons {
       display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
       align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .hero-inline-icons::-webkit-scrollbar {
+      display: none;
     }
 
     .mini-badge {
-      background: rgba(4, 24, 16, 0.78);
-      border: 1px solid var(--gold-soft);
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
       border-radius: 999px;
-      padding: 5px 11px;
-      font-size: 0.78rem;
-      color: var(--gold-bright);
+      padding: 3px 8px;
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: #0d47a1;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
     }
 
     .filters-box {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-lg);
-      padding: 14px;
+      padding: 12px;
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 10px;
+      gap: 8px;
     }
 
     @media (max-width: 820px) {
@@ -316,26 +363,27 @@
     .select,
     .textarea {
       width: 100%;
-      background: var(--bg-input);
+      background: var(--input-bg);
       color: var(--text-main);
-      border: 1px solid rgba(229, 185, 76, 0.26);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 10px 13px;
-      font-size: 0.92rem;
+      padding: 9px 12px;
+      font-size: 0.88rem;
       outline: none;
     }
 
     .input:focus,
     .select:focus,
     .textarea:focus {
-      border-color: var(--gold-bright);
+      border-color: var(--btn-blue);
+      background: #ffffff;
     }
 
     .categories-bar {
       display: flex;
-      gap: 8px;
+      gap: 7px;
       overflow-x: auto;
-      padding: 14px 2px 6px;
+      padding: 12px 2px 4px;
       scrollbar-width: none;
     }
 
@@ -344,32 +392,32 @@
     }
 
     .cat-pill {
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--gold-soft);
+      background: #ffffff;
+      color: #0d47a1;
+      border: 1px solid #90caf9;
       border-radius: 999px;
-      padding: 8px 15px;
-      font-size: 0.88rem;
-      font-weight: 600;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .cat-pill.active {
-      background: var(--gold-bright);
-      color: #041810;
-      font-weight: 800;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border-color: var(--btn-blue);
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 16px 0 12px;
-      gap: 10px;
+      margin: 14px 0 10px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
@@ -379,49 +427,60 @@
       gap: 8px;
     }
 
+    .section-title-group h2 {
+      font-size: 1.05rem;
+      color: #0d47a1;
+    }
+
     .count-badge {
-      background: var(--gold-bright);
-      color: #041810;
+      background: var(--btn-blue);
+      color: #ffffff;
       font-weight: 800;
       padding: 2px 10px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
     }
 
     .ads-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 16px;
+      gap: 14px;
     }
 
     .ad-card {
-      background: var(--bg-card);
-      border: 1px solid var(--gold-soft);
+      background: var(--card-regular);
+      border: 1.5px solid var(--card-regular-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      transition: transform 0.16s ease, border-color 0.16s ease;
+      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
     }
 
     .ad-card:hover {
       transform: translateY(-2px);
-      border-color: var(--gold-bright);
+      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.14);
     }
 
     .ad-card.featured-card {
-      border: 1.5px solid var(--gold-bright);
-      box-shadow: 0 6px 22px rgba(255, 217, 102, 0.16);
+      background: linear-gradient(145deg, #fff6cc 0%, #ffe680 100%);
+      border: 2px solid #d49b1a;
+      box-shadow: 0 6px 20px rgba(212, 155, 26, 0.25);
     }
 
     .ad-media-wrap {
       position: relative;
-      height: 175px;
-      background: linear-gradient(135deg, #092e1f, #03130c);
+      height: 170px;
+      background: #cfd8dc;
       display: grid;
       place-items: center;
       overflow: hidden;
       cursor: pointer;
+    }
+
+    .ad-card.featured-card .ad-media-wrap {
+      background: #f9e79f;
     }
 
     .ad-media-wrap img,
@@ -432,8 +491,8 @@
     }
 
     .ad-placeholder-icon {
-      font-size: 44px;
-      opacity: 0.8;
+      font-size: 42px;
+      opacity: 0.85;
     }
 
     .card-badges-top {
@@ -448,26 +507,24 @@
     }
 
     .tag-pill {
-      background: rgba(4, 24, 16, 0.9);
-      color: #fff;
-      border: 1px solid var(--gold-soft);
+      background: #455a64;
+      color: #ffffff;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 700;
     }
 
     .tag-featured {
-      background: var(--gold-bright);
-      color: #041810;
-      border: none;
+      background: #b7791f;
+      color: #ffffff;
     }
 
     .fav-btn {
       pointer-events: auto;
-      background: rgba(4, 24, 16, 0.88);
-      border: 1px solid var(--gold-soft);
-      color: #fff;
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid #90caf9;
+      color: #546e7a;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -478,15 +535,15 @@
     }
 
     .fav-btn.is-fav {
-      color: #ff5e7e;
-      border-color: #ff5e7e;
+      color: #d32f2f;
+      border-color: #d32f2f;
     }
 
     .ad-body {
-      padding: 14px;
+      padding: 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 7px;
       flex: 1;
     }
 
@@ -494,7 +551,7 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       gap: 6px;
       flex-wrap: wrap;
@@ -504,30 +561,26 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: rgba(229, 185, 76, 0.14);
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-soft);
+      background: #e3f2fd;
+      color: #0d47a1;
+      border: 1px solid #90caf9;
       border-radius: 999px;
       padding: 2px 9px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       cursor: pointer;
     }
 
-    .pin-chip:hover {
-      background: rgba(229, 185, 76, 0.28);
-    }
-
     .ad-title {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
-      color: #fff;
+      color: #0f2942;
       cursor: pointer;
     }
 
     .ad-desc {
-      font-size: 0.86rem;
-      color: var(--text-muted);
+      font-size: 0.84rem;
+      color: #37474f;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -550,15 +603,15 @@
     }
 
     .ad-price {
-      color: var(--gold-bright);
+      color: #0d47a1;
       font-weight: 900;
-      font-size: 1.04rem;
+      font-size: 1.02rem;
     }
 
     .ad-price-syp {
-      color: #7dcea0;
+      color: #00695c;
       font-weight: 800;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -566,15 +619,15 @@
 
     .ad-price-note {
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.74rem;
     }
 
     .ad-actions-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
-      padding: 10px 12px 14px;
-      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      padding: 10px 11px 13px;
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
     }
 
     .ad-actions-bar.has-owner-edit {
@@ -582,20 +635,20 @@
     }
 
     .ad-actions-bar .btn {
-      padding: 8px 4px;
-      font-size: 0.74rem;
+      padding: 7px 4px;
+      font-size: 0.73rem;
     }
 
     .empty-state {
-      background: var(--bg-card);
-      border: 1px dashed var(--gold-soft);
+      background: rgba(255, 255, 255, 0.9);
+      border: 1.5px dashed #64b5f6;
       border-radius: var(--radius-lg);
-      padding: 32px 18px;
+      padding: 28px 16px;
       text-align: center;
       color: var(--text-muted);
       grid-column: 1 / -1;
       display: grid;
-      gap: 12px;
+      gap: 10px;
       justify-items: center;
     }
 
@@ -604,13 +657,13 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(4, 21, 14, 0.98);
-      border-top: 1px solid var(--gold-soft);
+      background: rgba(255, 255, 255, 0.97);
+      border-top: 1.5px solid #90caf9;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      padding: 7px 8px;
+      padding: 6px 8px;
       z-index: 40;
-      backdrop-filter: blur(8px);
+      box-shadow: 0 -3px 12px rgba(13, 71, 161, 0.08);
     }
 
     .bottom-nav.owner-nav {
@@ -620,9 +673,9 @@
     .nav-btn {
       background: transparent;
       border: none;
-      color: var(--text-muted);
+      color: #1565c0;
       font-size: 0.8rem;
-      font-weight: 700;
+      font-weight: 800;
       padding: 4px;
       cursor: pointer;
       display: flex;
@@ -633,17 +686,17 @@
 
     .nav-btn.active,
     .nav-btn:hover {
-      color: var(--gold-bright);
+      color: #0d47a1;
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(15, 41, 66, 0.65);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 95;
     }
 
@@ -653,16 +706,16 @@
 
     .modal-box {
       width: 100%;
-      max-width: 610px;
+      max-width: 630px;
       max-height: 88vh;
       overflow-y: auto;
-      background: var(--bg-card);
-      border: 1.5px solid var(--gold-bright);
+      background: var(--card-panel);
+      border: 2px solid var(--btn-blue);
       border-radius: var(--radius-lg);
-      padding: 18px;
+      padding: 16px;
       display: grid;
-      gap: 14px;
-      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.6);
+      gap: 12px;
+      box-shadow: 0 18px 45px rgba(13, 71, 161, 0.25);
     }
 
     .modal-header {
@@ -670,14 +723,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid var(--gold-soft);
-      padding-bottom: 10px;
+      border-bottom: 1px solid #bbdefb;
+      padding-bottom: 9px;
     }
 
     .modal-title {
-      font-size: 1.1rem;
+      font-size: 1.05rem;
       font-weight: 800;
-      color: var(--gold-bright);
+      color: #0d47a1;
     }
 
     .two-cols {
@@ -694,16 +747,16 @@
 
     .field-group {
       display: grid;
-      gap: 5px;
+      gap: 4px;
     }
 
     .field-label {
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      font-weight: 600;
+      font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
     }
 
     .gps-row {
@@ -714,8 +767,8 @@
 
     .preview-box {
       display: none;
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: var(--input-bg);
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
       padding: 8px;
       text-align: center;
@@ -729,18 +782,18 @@
     }
 
     .comment-box {
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: #f1f8fe;
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       display: grid;
-      gap: 10px;
+      gap: 9px;
     }
 
     .comment-item {
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-      padding-bottom: 8px;
-      font-size: 0.88rem;
+      border-bottom: 1px solid #bbdefb;
+      padding-bottom: 7px;
+      font-size: 0.86rem;
     }
 
     .comment-item:last-child {
@@ -751,14 +804,14 @@
     .share-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
+      gap: 9px;
     }
 
     .pending-item {
-      background: var(--bg-input);
-      border: 1px solid var(--gold-soft);
+      background: #f1f8fe;
+      border: 1px solid #90caf9;
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px;
       display: grid;
       gap: 8px;
     }
@@ -767,6 +820,75 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+    }
+
+    .gaza-9-grid {
+      display: grid;
+      gap: 10px;
+    }
+
+    .gaza-row-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr auto;
+      gap: 7px;
+      align-items: stretch;
+      background: #e3f2fd;
+      border: 1px solid #90caf9;
+      border-radius: 12px;
+      padding: 8px;
+    }
+
+    .gaza-cell {
+      background: #ffffff;
+      border: 1px solid #bbdefb;
+      border-radius: 9px;
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .gaza-cell-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .gaza-cell-value {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0d47a1;
+      word-break: break-all;
+    }
+
+    .gaza-wa-cell {
+      display: flex;
+      align-items: center;
+    }
+
+    .gaza-wa-cell .btn {
+      height: 100%;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .admin-gaza-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #bbdefb;
+      border-radius: 10px;
+      padding: 7px;
+    }
+
+    @media (max-width: 520px) {
+      .admin-gaza-row {
+        grid-template-columns: 1fr;
+      }
     }
 
     .payment-choice-row {
@@ -782,9 +904,10 @@
     }
 
     .status-msg {
-      font-size: 0.86rem;
-      color: #7dcea0;
-      min-height: 20px;
+      font-size: 0.84rem;
+      color: #0d47a1;
+      font-weight: 700;
+      min-height: 18px;
     }
 
     .toast {
@@ -792,16 +915,16 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0b3b28;
-      color: var(--gold-bright);
-      border: 1px solid var(--gold-bright);
-      padding: 10px 18px;
+      background: var(--btn-blue);
+      color: #ffffff;
+      border: 1.5px solid #ffffff;
+      padding: 9px 18px;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       z-index: 120;
       display: none;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.35);
     }
   </style>
 </head>
@@ -809,63 +932,69 @@
   <div class="toast" id="toastMsg"></div>
 
   <header>
-    <div class="container brand-row">
-      <div class="brand-info" id="brandSecretTrigger">
-        <div class="brand-logo" aria-hidden="true">
-          <svg width="34" height="34" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M7 14H29L27.2 29.5C27.06 30.68 26.06 31.57 24.87 31.57H11.13C9.94 31.57 8.94 30.68 8.8 29.5L7 14Z" fill="#FFD966" fill-opacity="0.24" stroke="#FFD966" stroke-width="2.2" stroke-linejoin="round"/>
-            <path d="M13 14V10.5C13 7.74 15.24 5.5 18 5.5C20.76 5.5 23 7.74 23 10.5V14" stroke="#FFD966" stroke-width="2.2" stroke-linecap="round"/>
-            <polygon points="18,17.2 19.6,20.5 23.2,21 20.6,23.5 21.2,27.1 18,25.4 14.8,27.1 15.4,23.5 12.8,21 16.4,20.5" fill="#FF7B1C" stroke="#FFD966" stroke-width="0.9"/>
-          </svg>
+    <div class="container">
+      <div class="header-bar">
+        <button type="button" class="hamburger-btn" id="hamburgerMenuBtn" aria-label="القائمة الرئيسية" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div class="top-dropdown-menu" id="topDropdownMenu">
+          <button type="button" class="btn" id="menuAboutBtn">📖 تعرف على التطبيق</button>
+          <button type="button" class="btn" id="menuInstallBtn">📲 تثبيت</button>
+          <button type="button" class="btn" id="menuPackagesBtn">💎 الباقات والدفع</button>
+          <button type="button" class="btn" id="menuGazaBtn">🤝 تبرع لأهل غزة</button>
         </div>
-        <div>
-          <div class="brand-title">سوق <span>سوريا</span></div>
-          <div class="brand-sub">منصة التجارة والمبيع والشراء وافتتاح المتاجر في سوريا وكافة دول العالم</div>
+
+        <div class="brand-info" id="brandSecretTrigger">
+          <div>
+            <div class="brand-title">سوق <span>سوريا</span></div>
+            <div class="brand-sub">سوريا وكافة دول العالم</div>
+          </div>
+          <div class="brand-flag-box" aria-label="علم سوريا الأخضر">
+            <svg width="48" height="34" viewBox="0 0 18 12" xmlns="http://www.w3.org/2000/svg">
+              <rect width="18" height="4" y="0" fill="#007A3D"/>
+              <rect width="18" height="4" y="4" fill="#FFFFFF"/>
+              <rect width="18" height="4" y="8" fill="#000000"/>
+              <polygon points="5.2,4.7 5.55,5.65 6.55,5.65 5.75,6.25 6.05,7.2 5.2,6.6 4.35,7.2 4.65,6.25 3.85,5.65 4.85,5.65" fill="#CE1126"/>
+              <polygon points="9,4.7 9.35,5.65 10.35,5.65 9.55,6.25 9.85,7.2 9,6.6 8.15,7.2 8.45,6.25 7.65,5.65 8.65,5.65" fill="#CE1126"/>
+              <polygon points="12.8,4.7 13.15,5.65 14.15,5.65 13.35,6.25 13.65,7.2 12.8,6.6 11.95,7.2 12.25,6.25 11.45,5.65 12.45,5.65" fill="#CE1126"/>
+            </svg>
+          </div>
         </div>
-      </div>
-      <div class="top-actions">
-        <button type="button" class="btn btn-add" id="openAddAdTop">+ أضف إعلانك</button>
-        <button type="button" class="btn btn-gold" id="openAboutGuideBtn">📖 عن البرنامج وفيديو الشرح</button>
-        <button type="button" class="btn btn-install" id="installAppBtn">📲 تثبيت التطبيق / APK</button>
-        <button type="button" class="btn btn-ghost" id="sharePlatformBtn">📤 مشاركة التطبيق</button>
-        <button type="button" class="btn btn-gold" id="openPackagesTop">💎 الباقات والدفع</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- تنبيه التحديث الرسمي (لا يظهر إلا عند تفعيله من لوحة الإدارة) -->
+    <div class="social-top-strip">
+      <button type="button" class="social-pill-btn" id="likePlatformBtn">👍 المعجبون (<span id="likesCount">0</span>)</button>
+      <button type="button" class="social-pill-btn" id="followPlatformBtn">👥 المتابعون (<span id="followersCount">0</span>)</button>
+      <button type="button" class="share-arrow-btn" id="sharePlatformBtn" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 5l6 6-6 6"/>
+          <path d="M21 11H9a6 6 0 0 0-6 6v2"/>
+        </svg>
+      </button>
+    </div>
+
     <section class="update-alert-banner" id="officialUpdateBanner">
       <div>
-        <strong style="color:var(--gold-bright);" id="updateBannerTitle">🔔 يتوفر تحديث رسمي جديد لبرنامج سوق سوريا</strong>
+        <strong style="color:#0d47a1;" id="updateBannerTitle">🔔 يتوفر تحديث رسمي جديد لبرنامج سوق سوريا</strong>
         <p class="ad-meta" id="updateBannerSummary"></p>
       </div>
-      <button type="button" class="btn btn-add" id="openUpdateModalBtn">🛡️ عرض التحديث الرسمي</button>
+      <button type="button" class="btn" id="openUpdateModalBtn">🛡️ عرض التحديث الرسمي</button>
     </section>
 
-    <section class="hero-banner">
-      <div class="hero-top">
-        <div class="hero-text">
-          <h1>بيع واشترِ وافتتح متجرك في سوريا ومن كافة دول الاغتراب</h1>
-          <p>منصة شاملة للسوريين في الداخل والمغتربين حول العالم: عقارات، سيارات، افتتاح متاجر، معارض، وخدمات بالصور والخرائط والواتساب.</p>
-        </div>
-        <div class="hero-badges">
-          <span class="mini-badge" id="cloudStatusBadge">☁️ مزامنة سحابية نشطة</span>
-          <span class="mini-badge">🌍 سوريا ودول العالم</span>
-          <span class="mini-badge">📍 خرائط GPS</span>
-          <span class="mini-badge">💵 دولار USD + ليرة SYP</span>
-        </div>
-      </div>
-
-      <div class="social-pulse-bar">
-        <div class="social-counters">
-          <span class="stat-chip">👥 المتابعون: <span id="followersCount">0</span></span>
-          <span class="stat-chip">👍 المعجبون: <span id="likesCount">0</span></span>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" class="btn btn-gold" id="followPlatformBtn">➕ متابعة المنصة</button>
-          <button type="button" class="btn btn-add" id="likePlatformBtn">👍 إعجاب بالمنصة</button>
-        </div>
+    <section class="hero-compact">
+      <h1>بيع واشترِ وافتتح متجرك في سوريا ومن كافة دول الاغتراب</h1>
+      <p>منصة شاملة للسوريين في الداخل والمغتربين: عقارات، سيارات، متاجر، معارض، وخدمات بالصور والخرائط والواتساب.</p>
+      <div class="hero-inline-icons">
+        <span class="mini-badge" id="cloudStatusBadge">☁️ مزامنة تلقائية</span>
+        <span class="mini-badge">🌍 سوريا والعالم</span>
+        <span class="mini-badge">📍 خرائط GPS</span>
+        <span class="mini-badge">💵 دولار + ليرة</span>
       </div>
     </section>
 
@@ -931,9 +1060,9 @@
         <h2 id="feedHeading">📋 أحدث الإعلانات المعتمدة</h2>
         <span class="count-badge" id="adsCount">0</span>
       </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="btn btn-ghost" id="syncCloudBtn">🔄 تحديث</button>
-        <button type="button" class="btn btn-gold" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button type="button" class="btn" id="syncCloudBtn">🔄 تحديث</button>
+        <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
       </div>
     </div>
 
@@ -947,7 +1076,17 @@
     <button type="button" class="nav-btn" id="navAdmin" style="display:none;">⚙️<span>الإدارة</span></button>
   </nav>
 
-  <!-- نافذة التحقق الرسمي من التحديث (للاختصار أو APK) -->
+  <div class="modal-backdrop" id="gazaDonateModal" role="dialog" aria-modal="true" aria-labelledby="gazaDonateTitle">
+    <div class="modal-box">
+      <div class="modal-header">
+        <h3 class="modal-title" id="gazaDonateTitle">🤝 تبرع لأهل غزة</h3>
+        <button type="button" class="btn btn-close" data-close-modal="gazaDonateModal" aria-label="إغلاق">×</button>
+      </div>
+      <p class="ad-meta">يمكنك التبرع مباشرة عبر حسابات شام كاش المعتمدة أو التواصل مع المستلم عبر واتساب (اضغط على رقم الحساب لنسخه):</p>
+      <div class="gaza-9-grid" id="gaza9GridDisplay"></div>
+    </div>
+  </div>
+
   <div class="modal-backdrop" id="officialUpdateModal" role="dialog" aria-modal="true" aria-labelledby="officialUpdateTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -955,68 +1094,65 @@
         <button type="button" class="btn btn-close" data-close-modal="officialUpdateModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
-        <strong style="color:var(--gold-bright);" id="modalUpdateVersion">الإصدار المعتمد</strong>
+        <strong style="color:#0d47a1;" id="modalUpdateVersion">الإصدار المعتمد</strong>
         <p class="ad-meta" id="modalUpdateNotes"></p>
         <p class="ad-meta">تنبيه أمني: اعتمد فقط التحديثات الصادرة من داخل هذا التطبيق الرسمي لتجنب الروابط المجهولة.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;" id="modalUpdateActions">
-          <button type="button" class="btn btn-success" id="refreshWebShortcutBtn">🔄 تحديث اختصار المتصفح الآن</button>
+          <button type="button" class="btn" id="refreshWebShortcutBtn">🔄 تحديث اختصار المتصفح الآن</button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة وصف البرنامج والتعليمات والفيديو -->
   <div class="modal-backdrop" id="aboutGuideModal" role="dialog" aria-modal="true" aria-labelledby="aboutGuideTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 class="modal-title" id="aboutGuideTitle">📖 عن برنامج «سوق سوريا» والتعليمات والفيديو</h3>
+        <h3 class="modal-title" id="aboutGuideTitle">📖 تعرف على التطبيق</h3>
         <button type="button" class="btn btn-close" data-close-modal="aboutGuideModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
-        <strong style="color:var(--gold-bright);">🌟 وصف البرنامج</strong>
+        <strong style="color:#0d47a1;">🌟 وصف البرنامج</strong>
         <p class="ad-meta">«سوق سوريا» منصة تجارية وإعلانية متكاملة تربط السوريين في جميع المحافظات والمغتربين حول العالم لنشر العروض العقارية والسيارات والخدمات وإعلانات افتتاح المتاجر والمعارض بسهولة وسرعة مع دعم الليرة السورية والدولار وخرائط GPS.</p>
       </div>
       <div class="pending-item">
-        <strong style="color:var(--gold-bright);">📌 تعليمات الاستخدام السريع</strong>
-        <p class="ad-meta">1) اضغط «+ أضف إعلانك» لكتابة إعلانك بدون الحاجة لبريد إلكتروني.<br/>
+        <strong style="color:#0d47a1;">📌 تعليمات الاستخدام السريع</strong>
+        <p class="ad-meta">1) اضغط «➕ أضف إعلان» في الشريط السفلي لنشر إعلانك بدون الحاجة لبريد إلكتروني.<br/>
         2) بعد نشر إعلانك واعتماده، يمكنك الضغط على «✏️ تعديل» لتعديل بياناته وإرساله مجدداً للمراجعة.<br/>
         3) تواصل مباشرة مع المعلن عبر واتساب أو الاتصال أو الخريطة، واحفظ ما يعجبك في «المفضلة».</p>
       </div>
       <div class="pending-item" id="promoVideoSection">
-        <strong style="color:var(--gold-bright);">🎬 فيديو قصير تعريفي عن البرنامج</strong>
+        <strong style="color:#0d47a1;">🎬 فيديو قصير تعريفي عن البرنامج</strong>
         <div id="promoVideoPlayerWrap" style="display:grid;gap:8px;"></div>
       </div>
     </div>
   </div>
 
-  <!-- نافذة تثبيت البرنامج وملف APK -->
   <div class="modal-backdrop" id="installGuideModal" role="dialog" aria-modal="true" aria-labelledby="installGuideTitle">
     <div class="modal-box">
       <div class="modal-header">
-        <h3 class="modal-title" id="installGuideTitle">📲 تثبيت «سوق سوريا» على الجوال (APK / تطبيق)</h3>
+        <h3 class="modal-title" id="installGuideTitle">📲 تثبيت التطبيق (اختصار ويب أو APK)</h3>
         <button type="button" class="btn btn-close" data-close-modal="installGuideModal" aria-label="إغلاق">×</button>
       </div>
-      <div class="pending-item" id="apkDownloadBox">
-        <strong style="color:var(--gold-bright);">📦 تحميل نسخة أندرويد (APK)</strong>
-        <p class="ad-meta" id="apkStatusText">يمكنك تحميل ملف APK المباشر عند إضافته من الإعدادات أو تثبيت التطبيق فوراً من المتصفح.</p>
-        <div id="apkActionWrap"></div>
+      <div class="two-cols">
+        <div class="pending-item">
+          <strong style="color:#0d47a1;">🌐 1) اختصار ويب سريع</strong>
+          <p class="ad-meta">إضافة أيقونة «سوق سوريا» مباشرة إلى الشاشة الرئيسية دون تحميل ملفات إضافية.</p>
+          <button type="button" class="btn" id="installWebShortcutBtn">🌐 تثبيت كاختصار ويب</button>
+        </div>
+        <div class="pending-item">
+          <strong style="color:#0d47a1;">📦 2) تثبيت تطبيق أندرويد (APK)</strong>
+          <p class="ad-meta" id="apkStatusText">تحميل وتثبيت ملف APK المباشر على هواتف أندرويد.</p>
+          <div id="apkActionWrap"></div>
+        </div>
       </div>
       <div class="pending-item">
-        <strong>على هواتف أندرويد (Chrome / Edge):</strong>
-        <p class="ad-meta">اضغط على النقاط الثلاث (⋮) في أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
-      </div>
-      <div class="pending-item">
-        <strong>على هواتف آيفون وآيباد (Safari):</strong>
-        <p class="ad-meta">اضغط على زر <strong>المشاركة (□↑)</strong> في أسفل الشاشة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية» (Add to Home Screen)</strong>.</p>
-      </div>
-      <div class="pending-item">
-        <strong>على الكمبيوتر (Windows / Chrome / Edge):</strong>
-        <p class="ad-meta">اضغط على أيقونة التثبيت في شريط العنوان العلوي أو من قائمة المتصفح اختر <strong>«تثبيت سوق سوريا»</strong>.</p>
+        <strong>طريقة الإضافة اليدوية للشاشة الرئيسية:</strong>
+        <p class="ad-meta">• أندرويد (Chrome): اضغط (⋮) في الأعلى ثم «إضافة إلى الشاشة الرئيسية».<br/>
+        • آيفون (Safari): اضغط زر المشاركة (□↑) في الأسفل ثم «إضافة إلى الشاشة الرئيسية».</p>
       </div>
     </div>
   </div>
 
-  <!-- نافذة إضافة / تعديل إعلان وإرساله للموافقة -->
   <div class="modal-backdrop" id="addAdModal" role="dialog" aria-modal="true" aria-labelledby="addAdTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1024,15 +1160,15 @@
         <button type="button" class="btn btn-close" data-close-modal="addAdModal" aria-label="إغلاق">×</button>
       </div>
       <div id="paymentNoticeBox" class="pending-item" style="display:none;">
-        <strong style="color:var(--gold-bright);">💳 اختر طريقة الدفع المعتمدة</strong>
+        <strong style="color:#0d47a1;">💳 اختر طريقة الدفع المعتمدة</strong>
         <div class="payment-choice-row">
-          <button type="button" class="btn btn-gold active-tab" id="chooseShamCashBtn">🟢 شام كاش</button>
-          <button type="button" class="btn btn-card" id="chooseBankCardBtn">💳 البطاقة البنكية</button>
+          <button type="button" class="btn btn-soft active-tab" id="chooseShamCashBtn">🟢 شام كاش</button>
+          <button type="button" class="btn btn-soft" id="chooseBankCardBtn">💳 البطاقة البنكية</button>
         </div>
         <p class="ad-meta" id="paymentChoiceDetails"></p>
-        <button type="button" class="btn btn-ghost" id="copyPaymentInfoBtn">📋 نسخ بيانات الدفع</button>
+        <button type="button" class="btn" id="copyPaymentInfoBtn">📋 نسخ بيانات الدفع</button>
       </div>
-      <form id="addAdForm" style="display: grid; gap: 11px;">
+      <form id="addAdForm" style="display: grid; gap: 10px;">
         <input type="hidden" id="editingAdId" value="" />
         <input type="hidden" id="selectedPaymentMethod" value="sham_cash" />
 
@@ -1068,7 +1204,7 @@
         </div>
 
         <div id="storeOpeningExtraBox" class="pending-item" style="display:none;">
-          <strong style="color:var(--gold-bright);">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
+          <strong style="color:#0d47a1;">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
           <div class="two-cols">
             <div class="field-group">
               <label class="field-label" for="storeNameInput">اسم المتجر أو النشاط</label>
@@ -1176,8 +1312,8 @@
           <label class="field-label" for="adMapUrl">📍 الموقع الجغرافي (التقاط موقعك الحالي أو اختيار نقطة من الخرائط)</label>
           <div class="gps-row">
             <input type="url" class="input" id="adMapUrl" style="flex: 1; min-width: 180px;" placeholder="رابط خرائط جوجل أو إحداثيات GPS" />
-            <button type="button" class="btn btn-gold" id="detectGpsBtn">📍 موقعي الحالي</button>
-            <button type="button" class="btn btn-ghost" id="openMapsPickerBtn">🗺️ فتح الخرائط للاختيار</button>
+            <button type="button" class="btn" id="detectGpsBtn">📍 موقعي الحالي</button>
+            <button type="button" class="btn" id="openMapsPickerBtn">🗺️ فتح الخرائط</button>
           </div>
         </div>
 
@@ -1186,24 +1322,22 @@
           <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="اكتب المواصفات الكاملة، موعد الافتتاح أو العروض، المساحة، الموديل..."></textarea>
         </div>
 
-        <button type="submit" class="btn btn-add" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
+        <button type="submit" class="btn" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
         <div class="status-msg" id="addAdStatus"></div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تفاصيل الإعلان والتعليقات -->
   <div class="modal-backdrop" id="detailsModal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
     <div class="modal-box">
       <div class="modal-header">
         <h3 class="modal-title" id="detailsTitle">تفاصيل الإعلان</h3>
         <button type="button" class="btn btn-close" data-close-modal="detailsModal" aria-label="إغلاق">×</button>
       </div>
-      <div id="detailsBody" style="display: grid; gap: 12px;"></div>
+      <div id="detailsBody" style="display: grid; gap: 11px;"></div>
     </div>
   </div>
 
-  <!-- نافذة مشاركة المنشور أو المنصة -->
   <div class="modal-backdrop" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1215,7 +1349,6 @@
     </div>
   </div>
 
-  <!-- نافذة الباقات وطرق الدفع (شام كاش + البطاقة البنكية) -->
   <div class="modal-backdrop" id="packagesModal" role="dialog" aria-modal="true" aria-labelledby="packagesTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1231,16 +1364,15 @@
         <strong>باقة المعارض والمتاجر والإعلانات المميزة ⭐</strong>
         <p class="ad-meta">اختر وسيلة الدفع المناسبة لك (شام كاش أو البطاقة البنكية) ثم تواصل مع الإدارة لتفعيل التمييز الفوري.</p>
         <div class="payment-choice-row">
-          <button type="button" class="btn btn-gold" id="pkgSelectShamCash">🟢 الدفع عبر شام كاش</button>
-          <button type="button" class="btn btn-card" id="pkgSelectBankCard">💳 الدفع بالبطاقة البنكية</button>
+          <button type="button" class="btn" id="pkgSelectShamCash">🟢 الدفع عبر شام كاش</button>
+          <button type="button" class="btn" id="pkgSelectBankCard">💳 الدفع بالبطاقة البنكية</button>
         </div>
         <p class="ad-meta" id="pkgSelectedMethodInfo"></p>
-        <button type="button" class="btn btn-whatsapp" id="contactAdminPackageBtn">💬 تواصل مع الإدارة عبر واتساب</button>
+        <button type="button" class="btn" id="contactAdminPackageBtn">💬 تواصل مع الإدارة عبر واتساب</button>
       </div>
     </div>
   </div>
 
-  <!-- نافذة الإدارة (للمالك فقط) -->
   <div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
     <div class="modal-box">
       <div class="modal-header">
@@ -1251,16 +1383,16 @@
       <div id="adminLoginBox" style="display: grid; gap: 10px;">
         <label class="field-label" for="adminPassInput">أدخل كلمة مرور الإدارة</label>
         <input type="password" class="input" id="adminPassInput" placeholder="كلمة المرور" />
-        <button type="button" class="btn btn-gold" id="adminLoginBtn">دخول إلى لوحة الإدارة</button>
-        <button type="button" class="btn btn-ghost" id="forgotAdminPassBtn">🔑 استعادة كلمة المرور (واتساب + تلغرام)</button>
+        <button type="button" class="btn" id="adminLoginBtn">دخول إلى لوحة الإدارة</button>
+        <button type="button" class="btn btn-soft" id="forgotAdminPassBtn">🔑 استعادة كلمة المرور (واتساب + تلغرام)</button>
         <div class="status-msg" id="adminLoginMsg"></div>
 
         <div id="recoveryCodeBox" class="pending-item" style="display:none;">
-          <strong style="color:var(--gold-bright);">📲 إرسال رمز الاستعادة إلى واتساب وتلغرام</strong>
+          <strong style="color:#0d47a1;">📲 إرسال رمز الاستعادة إلى واتساب وتلغرام</strong>
           <p class="ad-meta" id="recoveryCodeInfo"></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <a class="btn btn-whatsapp" id="sendRecoveryWhatsappLink" target="_blank" rel="noopener">💬 إرسال لواتساب رقمي</a>
-            <a class="btn btn-telegram" id="sendRecoveryTelegramLink" target="_blank" rel="noopener">✈️ إرسال لتلغرام @Voice_of_Truth1</a>
+            <a class="btn" id="sendRecoveryWhatsappLink" target="_blank" rel="noopener">💬 إرسال لواتساب رقمي</a>
+            <a class="btn" id="sendRecoveryTelegramLink" target="_blank" rel="noopener">✈️ إرسال لتلغرام @Voice_of_Truth1</a>
           </div>
           <div class="field-group">
             <label class="field-label" for="recoveryVerifyInput">أدخل رمز الاستعادة الذي تم توليده</label>
@@ -1270,20 +1402,20 @@
             <label class="field-label" for="recoveryNewPassInput">كلمة المرور الجديدة (4 أحرف أو أكثر)</label>
             <input type="password" class="input" id="recoveryNewPassInput" placeholder="اكتب كلمة المرور الجديدة" />
           </div>
-          <button type="button" class="btn btn-success" id="confirmRecoveryBtn">✅ تأكيد الرمز وتحديث كلمة المرور</button>
+          <button type="button" class="btn" id="confirmRecoveryBtn">✅ تأكيد الرمز وتحديث كلمة المرور</button>
           <div class="status-msg" id="recoveryStatusMsg"></div>
         </div>
       </div>
 
       <div id="adminPanelBox" style="display: none; gap: 12px;">
-        <div class="admin-tabs" style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: space-between;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-gold active-tab" id="tabPendingAds">⏳ بانتظار الموافقة</button>
-            <button type="button" class="btn btn-gold" id="tabApprovedAds">✅ المنشورة</button>
-            <button type="button" class="btn btn-gold" id="tabSettings">🛠️ الإعدادات والنسخ الاحتياطي</button>
+        <div class="admin-tabs" style="display: flex; gap: 7px; flex-wrap: wrap; justify-content: space-between;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft active-tab" id="tabPendingAds">⏳ بانتظار الموافقة</button>
+            <button type="button" class="btn btn-soft" id="tabApprovedAds">✅ المنشورة</button>
+            <button type="button" class="btn btn-soft" id="tabSettings">🛠️ الإعدادات والنسخ الاحتياطي</button>
           </div>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button type="button" class="btn btn-ghost" id="hideAdminNavBtn">🙈 إخفاء زر الإدارة</button>
+            <button type="button" class="btn btn-soft" id="hideAdminNavBtn">🙈 إخفاء زر الإدارة</button>
             <button type="button" class="btn btn-danger" id="adminLogoutBtn">🔒 خروج</button>
           </div>
         </div>
@@ -1296,10 +1428,29 @@
             <label class="field-label" for="adminPassNewInput">🔐 تغيير كلمة مرور لوحة التحكم (4 أحرف أو أكثر)</label>
             <input type="password" class="input" id="adminPassNewInput" placeholder="اكتب كلمة المرور الجديدة" />
           </div>
-          <button type="button" class="btn btn-ghost" id="resetAdminPassBtn">↩️ استعادة الكلمة الافتراضية (2991)</button>
+          <button type="button" class="btn btn-soft" id="resetAdminPassBtn">↩️ استعادة الكلمة الافتراضية (2991)</button>
 
           <div class="pending-item">
-            <strong style="color:var(--gold-bright);">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
+            <strong style="color:#0d47a1;">🤝 إعدادات تبرع لأهل غزة (9 خانات: اسم المستلم + شام كاش + واتساب)</strong>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName1" placeholder="1. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham1" placeholder="1. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa1" placeholder="1. رقم واتساب (9639...)" />
+            </div>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName2" placeholder="2. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham2" placeholder="2. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa2" placeholder="2. رقم واتساب (9639...)" />
+            </div>
+            <div class="admin-gaza-row">
+              <input type="text" class="input" id="gazaName3" placeholder="3. اسم المستلم" />
+              <input type="text" class="input" id="gazaSham3" placeholder="3. حساب شام كاش" />
+              <input type="text" class="input" id="gazaWa3" placeholder="3. رقم واتساب (9639...)" />
+            </div>
+          </div>
+
+          <div class="pending-item">
+            <strong style="color:#0d47a1;">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
             <div class="two-cols">
               <div class="field-group">
                 <label class="field-label" for="updateAlertEnabledSelect">حالة تنبيه التحديث للمستخدمين</label>
@@ -1310,7 +1461,7 @@
               </div>
               <div class="field-group">
                 <label class="field-label" for="updateVersionInput">رقم الإصدار الجديد</label>
-                <input type="text" class="input" id="updateVersionInput" placeholder="مثال: 10.0" />
+                <input type="text" class="input" id="updateVersionInput" placeholder="مثال: 11.0" />
               </div>
             </div>
             <div class="field-group">
@@ -1319,7 +1470,7 @@
             </div>
             <div class="field-group">
               <label class="field-label" for="updateNotesInput">ملاحظات التحديث للمستخدمين</label>
-              <input type="text" class="input" id="updateNotesInput" placeholder="مثال: تحسين السرعة وإضافة ميزات جديدة" />
+              <input type="text" class="input" id="updateNotesInput" placeholder="مثال: تحسين الواجهة وإضافة ميزات جديدة" />
             </div>
           </div>
 
@@ -1332,7 +1483,7 @@
             <input type="text" class="input" id="adminTelegramInput" placeholder="Voice_of_Truth1" />
           </div>
           <div class="field-group">
-            <label class="field-label" for="shamCashAccountInput">رقم حساب شام كاش</label>
+            <label class="field-label" for="shamCashAccountInput">رقم حساب شام كاش (للاشتراكات والباقات)</label>
             <input type="text" class="input" id="shamCashAccountInput" placeholder="أدخل رقم أو معرف حساب شام كاش" />
           </div>
           <div class="field-group">
@@ -1362,14 +1513,14 @@
             <label class="field-label" for="supabaseKeyInput">مفتاح Supabase Anon Public Key</label>
             <input type="text" class="input" id="supabaseKeyInput" placeholder="eyJhbGci..." />
           </div>
-          <button type="button" class="btn btn-success" id="saveSettingsBtn">💾 حفظ الإعدادات والأمان</button>
+          <button type="button" class="btn" id="saveSettingsBtn">💾 حفظ الإعدادات والأمان</button>
 
           <div class="pending-item">
-            <strong style="color:var(--gold-bright);">🗄️ النسخ الاحتياطي وتوافق «الخزنة»</strong>
+            <strong style="color:#0d47a1;">🗄️ النسخ الاحتياطي وتوافق «الخزنة»</strong>
             <p class="ad-meta">صدّر نسخة احتياطية كاملة (JSON) لحفظها في «الخزنة» أو استعد نسخة سابقة دون التأثير على تحديثات الخزنة المستقبلية.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
-              <button type="button" class="btn btn-gold" id="exportVaultBackupBtn">⬇️ تصدير نسخة الخزنة (JSON)</button>
-              <button type="button" class="btn btn-ghost" id="importVaultBackupBtn">⬆️ استيراد نسخة احتياطية</button>
+              <button type="button" class="btn" id="exportVaultBackupBtn">⬇️ تصدير نسخة الخزنة (JSON)</button>
+              <button type="button" class="btn btn-soft" id="importVaultBackupBtn">⬆️ استيراد نسخة احتياطية</button>
             </div>
             <textarea class="textarea" id="vaultBackupText" rows="3" placeholder="تظهر هنا النسخة الاحتياطية للتصدير، أو الصق نسخة JSON هنا لاستعادتها..."></textarea>
           </div>
@@ -1399,33 +1550,57 @@
           canvas.height = 512;
           const ctx = canvas.getContext("2d");
 
-          const grad = ctx.createLinearGradient(0, 0, 512, 512);
-          grad.addColorStop(0, "#0b3b27");
-          grad.addColorStop(1, "#041810");
-          ctx.fillStyle = grad;
+          ctx.fillStyle = "#e1f5fe";
           ctx.fillRect(0, 0, 512, 512);
 
-          ctx.strokeStyle = "#ffd966";
-          ctx.lineWidth = 18;
-          ctx.strokeRect(24, 24, 464, 464);
+          const fx = 76;
+          const fy = 90;
+          const fw = 360;
+          const fh = 228;
+          const stripeH = fh / 3;
 
-          ctx.fillStyle = "rgba(255, 217, 102, 0.16)";
-          ctx.beginPath();
-          ctx.arc(256, 175, 84, 0, Math.PI * 2);
-          ctx.fill();
+          ctx.fillStyle = "#007A3D";
+          ctx.fillRect(fx, fy, fw, stripeH);
 
-          ctx.fillStyle = "#ff7b1c";
-          ctx.font = "bold 88px Tahoma, Arial, sans-serif";
+          ctx.fillStyle = "#FFFFFF";
+          ctx.fillRect(fx, fy + stripeH, fw, stripeH);
+
+          ctx.fillStyle = "#000000";
+          ctx.fillRect(fx, fy + stripeH * 2, fw, stripeH);
+
+          ctx.strokeStyle = "#1565c0";
+          ctx.lineWidth = 6;
+          ctx.strokeRect(fx, fy, fw, fh);
+
+          function drawStar(cx, cy, r) {
+            ctx.save();
+            ctx.beginPath();
+            ctx.fillStyle = "#CE1126";
+            for (let i = 0; i < 5; i++) {
+              const outerAngle = (i * 2 * Math.PI) / 5 - Math.PI / 2;
+              const innerAngle = outerAngle + Math.PI / 5;
+              const ox = cx + Math.cos(outerAngle) * r;
+              const oy = cy + Math.sin(outerAngle) * r;
+              const ix = cx + Math.cos(innerAngle) * (r * 0.4);
+              const iy = cy + Math.sin(innerAngle) * (r * 0.4);
+              if (i === 0) ctx.moveTo(ox, oy);
+              else ctx.lineTo(ox, oy);
+              ctx.lineTo(ix, iy);
+            }
+            ctx.closePath();
+            ctx.fill();
+            ctx.restore();
+          }
+
+          const starY = fy + stripeH * 1.5;
+          drawStar(fx + fw * 0.28, starY, 22);
+          drawStar(fx + fw * 0.5, starY, 22);
+          drawStar(fx + fw * 0.72, starY, 22);
+
+          ctx.fillStyle = "#0d47a1";
+          ctx.font = "bold 64px Tahoma, Arial, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("★", 256, 204);
-
-          ctx.fillStyle = "#ffd966";
-          ctx.font = "bold 68px Tahoma, Arial, sans-serif";
-          ctx.fillText("سوق سوريا", 256, 330);
-
-          ctx.fillStyle = "#25d366";
-          ctx.font = "bold 30px Tahoma, Arial, sans-serif";
-          ctx.fillText("سوريا • متاجر • مغتربون", 256, 392);
+          ctx.fillText("سوق سوريا", 256, 405);
 
           const iconDataUrl = canvas.toDataURL("image/png");
           const appleLink = document.getElementById("appleTouchIcon");
@@ -1436,8 +1611,8 @@
             short_name: "سوق سوريا",
             start_url: window.location.href.split("#")[0].split("?")[0],
             display: "standalone",
-            background_color: "#041810",
-            theme_color: "#062418",
+            background_color: "#e1f5fe",
+            theme_color: "#1565c0",
             icons: [
               { src: iconDataUrl, sizes: "192x192", type: "image/png" },
               { src: iconDataUrl, sizes: "512x512", type: "image/png" }
@@ -1451,7 +1626,6 @@
       })();
 
       let deferredInstallPrompt = null;
-      const installBtn = document.getElementById("installAppBtn");
 
       window.addEventListener("beforeinstallprompt", function (e) {
         e.preventDefault();
@@ -1463,20 +1637,13 @@
         showToast("تم تثبيت تطبيق سوق سوريا بنجاح!");
       });
 
-      if (installBtn) {
-        installBtn.addEventListener("click", function () {
-          renderInstallGuideModal();
-          openModal("installGuideModal");
-        });
-      }
-
       const STORAGE = {
-        ads: "souq_syria_ads_v9",
-        favs: "souq_syria_favs_v9",
-        settings: "souq_syria_settings_v9",
-        myAds: "souq_syria_my_ads_v9",
-        ownerNav: "souq_syria_owner_nav_v9",
-        social: "souq_syria_social_v9"
+        ads: "souq_syria_ads_v11",
+        favs: "souq_syria_favs_v11",
+        settings: "souq_syria_settings_v11",
+        myAds: "souq_syria_my_ads_v11",
+        ownerNav: "souq_syria_owner_nav_v11",
+        social: "souq_syria_social_v11"
       };
 
       const DEFAULT_ADMIN_PASS = "2991";
@@ -1489,8 +1656,13 @@
         shamCashAccount: "",
         bankCardDetails: "",
         paymentEnabled: false,
+        gazaRecipients: [
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" }
+        ],
         updateAlertEnabled: false,
-        updateVersion: "10.0",
+        updateVersion: "11.0",
         officialUpdateUrl: "",
         updateNotes: "",
         promoVideoUrl: "",
@@ -1617,12 +1789,16 @@
 
       function renderSocialStats() {
         const s = loadSocial();
-        document.getElementById("followersCount").textContent = Number(s.followers || 0).toLocaleString();
-        document.getElementById("likesCount").textContent = Number(s.likes || 0).toLocaleString();
-        const fBtn = document.getElementById("followPlatformBtn");
-        const lBtn = document.getElementById("likePlatformBtn");
-        if (fBtn) fBtn.textContent = s.followed ? "✓ متابَع" : "➕ متابعة المنصة";
-        if (lBtn) lBtn.textContent = s.liked ? "👍 معجَب به" : "👍 إعجاب بالمنصة";
+        const likeBtn = document.getElementById("likePlatformBtn");
+        const followBtn = document.getElementById("followPlatformBtn");
+        if (likeBtn) {
+          likeBtn.classList.toggle("active-reacted", Boolean(s.liked));
+          likeBtn.innerHTML = "👍 المعجبون (<span id='likesCount'>" + Number(s.likes || 0).toLocaleString() + "</span>)";
+        }
+        if (followBtn) {
+          followBtn.classList.toggle("active-reacted", Boolean(s.followed));
+          followBtn.innerHTML = "👥 المتابعون (<span id='followersCount'>" + Number(s.followers || 0).toLocaleString() + "</span>)";
+        }
       }
 
       function loadLocalAds() {
@@ -1717,6 +1893,13 @@
           if (!merged.telegramUser) {
             merged.telegramUser = DEFAULT_TELEGRAM_USER;
           }
+          if (!Array.isArray(merged.gazaRecipients) || merged.gazaRecipients.length < 3) {
+            merged.gazaRecipients = [
+              { recipientName: "", shamCash: "", whatsapp: "" },
+              { recipientName: "", shamCash: "", whatsapp: "" },
+              { recipientName: "", shamCash: "", whatsapp: "" }
+            ];
+          }
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
           return merged;
@@ -1729,6 +1912,48 @@
         localStorage.setItem(STORAGE.settings, JSON.stringify(cfg));
       }
 
+      function renderGazaDonateModal() {
+        const cfg = loadSettings();
+        const wrap = document.getElementById("gaza9GridDisplay");
+        if (!wrap) return;
+
+        const rows = cfg.gazaRecipients || [
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" },
+          { recipientName: "", shamCash: "", whatsapp: "" }
+        ];
+
+        wrap.innerHTML = rows
+          .slice(0, 3)
+          .map(function (row, idx) {
+            const rName = (row.recipientName || "").trim();
+            const rSham = (row.shamCash || "").trim();
+            const rWa = cleanPhoneNumber(row.whatsapp || "");
+            const waHref = rWa
+              ? "https://wa.me/" + rWa + "?text=" + encodeURIComponent("السلام عليكم، أرغب بالتبرع لأهل غزة عبر سوق سوريا" + (rName ? " (" + rName + ")" : ""))
+              : "";
+
+            return (
+              '<div class="gaza-row-3">' +
+              '<div class="gaza-cell">' +
+              '<span class="gaza-cell-label">اسم المستلم (' + (idx + 1) + ")</span>" +
+              '<span class="gaza-cell-value">' + escapeHtml(rName || "يُضاف من الإدارة") + "</span>" +
+              "</div>" +
+              '<div class="gaza-cell" data-copy-sham="' + escapeHtml(rSham) + '" style="cursor:' + (rSham ? "pointer" : "default") + ';">' +
+              '<span class="gaza-cell-label">حساب شام كاش</span>' +
+              '<span class="gaza-cell-value">' + escapeHtml(rSham || "يُضاف من الإدارة") + "</span>" +
+              "</div>" +
+              '<div class="gaza-wa-cell">' +
+              (waHref
+                ? '<a class="btn" target="_blank" rel="noopener" href="' + waHref + '">💬 واتساب</a>'
+                : '<button type="button" class="btn btn-soft" disabled>💬 واتساب</button>') +
+              "</div>" +
+              "</div>"
+            );
+          })
+          .join("");
+      }
+
       function renderOfficialUpdateUi() {
         const cfg = loadSettings();
         const banner = document.getElementById("officialUpdateBanner");
@@ -1739,7 +1964,7 @@
           return;
         }
 
-        const ver = cfg.updateVersion || "10.0";
+        const ver = cfg.updateVersion || "11.0";
         const notes = cfg.updateNotes || "تحديث رسمي معتمد من إدارة سوق سوريا.";
         const safeUpdateUrl = sanitizeSafeUrl(cfg.officialUpdateUrl, true);
 
@@ -1757,7 +1982,7 @@
         if (safeUpdateUrl) {
           const linkEl = document.createElement("a");
           linkEl.id = "officialExternalUpdateLinkBtn";
-          linkEl.className = "btn btn-add";
+          linkEl.className = "btn";
           linkEl.target = "_blank";
           linkEl.rel = "noopener noreferrer";
           linkEl.href = safeUpdateUrl;
@@ -1774,7 +1999,7 @@
       function updateCloudBadge() {
         const badge = document.getElementById("cloudStatusBadge");
         if (!badge) return;
-        badge.textContent = hasSupabase() ? "☁️ مزامنة سحابية تلقائية نشطة" : "💾 وضع محلي نشط";
+        badge.textContent = hasSupabase() ? "☁️ مزامنة تلقائية" : "💾 وضع محلي";
       }
 
       async function sbRequest(path, options) {
@@ -2008,7 +2233,15 @@
         return icons[cat] || "📌";
       }
 
+      function closeDropdownMenu() {
+        const menu = document.getElementById("topDropdownMenu");
+        const btn = document.getElementById("hamburgerMenuBtn");
+        if (menu) menu.classList.remove("open");
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      }
+
       function openModal(id) {
+        closeDropdownMenu();
         document.querySelectorAll(".modal-backdrop").forEach(function (el) {
           el.classList.remove("open");
         });
@@ -2019,6 +2252,7 @@
       }
 
       function closeAllModals() {
+        closeDropdownMenu();
         document.querySelectorAll(".modal-backdrop").forEach(function (el) {
           el.classList.remove("open");
         });
@@ -2103,7 +2337,7 @@
           '<video controls playsinline preload="metadata" src="' +
           escapeHtml(safeVid) +
           '" style="width:100%;max-height:280px;border-radius:12px;background:#000;"></video>' +
-          '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' +
+          '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
           escapeHtml(safeVid) +
           '">🎬 فتح الفيديو في نافذة جديدة</a>';
       }
@@ -2118,22 +2352,12 @@
           if (safeApk) {
             apkText.textContent = "ملف APK الرسمي جاهز للتحميل المباشر على هاتفك أندرويد:";
             apkWrap.innerHTML =
-              '<a class="btn btn-add" target="_blank" rel="noopener noreferrer" href="' +
+              '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
               escapeHtml(safeApk) +
-              '">⬇️ تحميل ملف سوق سوريا (APK)</a>';
+              '">⬇️ تحميل تطبيق أندرويد (APK)</a>';
           } else {
-            apkText.textContent = "إذا كان لديك رابط ملف APK على GitHub أو Drive، أضفه في الإعدادات ليظهر زر التحميل المباشر هنا، أو ثبّت التطبيق فوراً من المتصفح.";
-            apkWrap.innerHTML = deferredInstallPrompt
-              ? '<button type="button" class="btn btn-success" id="triggerPromptInsideModal">📲 تثبيت التطبيق الآن</button>'
-              : "";
-            const innerBtn = document.getElementById("triggerPromptInsideModal");
-            if (innerBtn && deferredInstallPrompt) {
-              innerBtn.addEventListener("click", async function () {
-                deferredInstallPrompt.prompt();
-                await deferredInstallPrompt.userChoice;
-                deferredInstallPrompt = null;
-              });
-            }
+            apkText.textContent = "يمكنك إضافة رابط ملف APK في الإعدادات ليظهر زر التحميل المباشر هنا، أو تثبيت اختصار الويب مباشرة.";
+            apkWrap.innerHTML = '<button type="button" class="btn btn-soft" disabled>📦 رابط APK يُضاف من الإدارة</button>';
           }
         }
       }
@@ -2266,7 +2490,7 @@
         if (list.length === 0) {
           grid.innerHTML =
             '<div class="empty-state"><span>لا توجد إعلانات مطابقة لخيارات البحث الحالية.</span>' +
-            '<button type="button" class="btn btn-gold" id="emptyResetBtn">إعادة ضبط الفلاتر</button></div>';
+            '<button type="button" class="btn" id="emptyResetBtn">إعادة ضبط الفلاتر</button></div>';
           const resetBtn = document.getElementById("emptyResetBtn");
           if (resetBtn) resetBtn.addEventListener("click", resetAllFilters);
           return;
@@ -2291,7 +2515,7 @@
               : "<span>📍 " + locationText + "</span>";
 
             const editBtnHtml = isMine
-              ? '<button type="button" class="btn btn-gold" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
+              ? '<button type="button" class="btn" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
               : "";
 
             return (
@@ -2319,14 +2543,14 @@
               "</div>" +
               "</div>" +
               '<div class="ad-actions-bar ' + (isMine ? "has-owner-edit" : "") + '">' +
-              '<button type="button" class="btn btn-gold" data-open-details="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
+              '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
               editBtnHtml +
-              '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
+              '<button type="button" class="btn" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
               (ad.phone
-                ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">واتساب</a>' +
-                  '<a class="btn btn-call" href="' + formatCallLink(ad.phone) + '">📞 اتصال</a>'
-                : '<button type="button" class="btn btn-ghost" data-open-details="' + escapeHtml(ad.id) + '">عرض</button>' +
-                  '<button type="button" class="btn btn-ghost" data-open-details="' + escapeHtml(ad.id) + '">تعليق</button>') +
+                ? '<a class="btn" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">واتساب</a>' +
+                  '<a class="btn" href="' + formatCallLink(ad.phone) + '">📞 اتصال</a>'
+                : '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">عرض</button>' +
+                  '<button type="button" class="btn" data-open-details="' + escapeHtml(ad.id) + '">تعليق</button>') +
               "</div>" +
               "</article>"
             );
@@ -2366,7 +2590,7 @@
         }
         if (safeVid) {
           mediaBlock +=
-            '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' +
+            '<a class="btn" target="_blank" rel="noopener noreferrer" href="' +
             escapeHtml(safeVid) +
             '">🎬 مشاهدة فيديو الإعلان</a>';
         }
@@ -2398,16 +2622,16 @@
           "<p style='white-space:pre-line;'>" + escapeHtml(ad.description || "") + "</p>" +
           '<div style="display:flex;gap:8px;flex-wrap:wrap;">' +
           (ad.phone
-            ? '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">💬 تواصل واتساب</a>' +
-              '<a class="btn btn-call" href="' + formatCallLink(ad.phone) + '">📞 اتصال مباشر</a>'
+            ? '<a class="btn" target="_blank" rel="noopener" href="' + formatWhatsappLink(ad.phone, ad.title, priceSummary) + '">💬 تواصل واتساب</a>' +
+              '<a class="btn" href="' + formatCallLink(ad.phone) + '">📞 اتصال مباشر</a>'
             : "") +
           (safeMap
-            ? '<a class="btn btn-gold" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '">📍 فتح الموقع في الخرائط</a>'
+            ? '<a class="btn" target="_blank" rel="noopener noreferrer" href="' + escapeHtml(safeMap) + '">📍 فتح الموقع في الخرائط</a>'
             : "") +
           (isMine
-            ? '<button type="button" class="btn btn-add" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل المنشور وإرساله للمراجعة</button>'
+            ? '<button type="button" class="btn" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل المنشور وإرساله للمراجعة</button>'
             : "") +
-          '<button type="button" class="btn btn-ghost" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة المنشور</button>' +
+          '<button type="button" class="btn" data-share-ad="' + escapeHtml(ad.id) + '">📤 مشاركة المنشور</button>' +
           "</div>" +
           '<div class="comment-box">' +
           "<strong>💬 التعليقات والأسئلة (" + comments.length + ")</strong>" +
@@ -2415,7 +2639,7 @@
           '<form id="addCommentForm" data-ad-id="' + escapeHtml(ad.id) + '" style="display:grid;gap:8px;">' +
           '<input type="text" class="input" id="commentAuthor" maxlength="40" placeholder="اسمك (اختياري)" />' +
           '<input type="text" class="input" id="commentText" maxlength="400" required placeholder="اكتب سؤالك أو تعليقك هنا..." />' +
-          '<button type="submit" class="btn btn-gold">إرسال التعليق</button>' +
+          '<button type="submit" class="btn">إرسال التعليق</button>' +
           "</form>" +
           "</div>";
 
@@ -2426,20 +2650,20 @@
         document.getElementById("shareTitle").textContent = titleText;
         document.getElementById("shareAdPreview").textContent = shareText;
         document.getElementById("shareButtonsGrid").innerHTML =
-          '<a class="btn btn-whatsapp" target="_blank" rel="noopener" href="https://wa.me/?text=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' +
           encodeURIComponent(shareText + "\n" + shareUrl) +
           '">مشاركة عبر واتساب</a>' +
-          '<a class="btn btn-telegram" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' +
           encodeURIComponent(shareUrl) +
           "&text=" +
           encodeURIComponent(shareText) +
           '">مشاركة عبر تلغرام</a>' +
-          '<a class="btn btn-ghost" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' +
           encodeURIComponent(shareUrl) +
           '">مشاركة على فيسبوك</a>' +
-          '<button type="button" class="btn btn-gold" id="copyShareLinkBtn">📋 نسخ الرابط والوصف</button>' +
+          '<button type="button" class="btn" id="copyShareLinkBtn">📋 نسخ الرابط والوصف</button>' +
           (navigator.share
-            ? '<button type="button" class="btn btn-success" id="nativeShareBtn" style="grid-column:1 / -1;">📲 مشاركة عبر تطبيقات الهاتف</button>'
+            ? '<button type="button" class="btn" id="nativeShareBtn" style="grid-column:1 / -1;">📲 مشاركة عبر تطبيقات الهاتف</button>'
             : "");
 
         document.getElementById("copyShareLinkBtn").onclick = function () {
@@ -2500,8 +2724,8 @@
                     "<strong>" + escapeHtml(ad.title) + "</strong>" +
                     '<div class="ad-meta">' + escapeHtml(ad.category) + " • " + escapeHtml(ad.governorate) + (pSummary ? " • " + escapeHtml(pSummary) : "") + "</div>" +
                     '<div class="pending-actions">' +
-                    '<button type="button" class="btn btn-success" data-admin-approve="' + escapeHtml(ad.id) + '">✓ نشر</button>' +
-                    '<button type="button" class="btn btn-gold" data-admin-feature="' + escapeHtml(ad.id) + '">⭐ نشر كمميز</button>' +
+                    '<button type="button" class="btn" data-admin-approve="' + escapeHtml(ad.id) + '">✓ نشر</button>' +
+                    '<button type="button" class="btn" data-admin-feature="' + escapeHtml(ad.id) + '">⭐ نشر كمميز</button>' +
                     '<button type="button" class="btn btn-danger" data-admin-delete="' + escapeHtml(ad.id) + '">حذف</button>' +
                     "</div>" +
                     "</div>"
@@ -2520,7 +2744,7 @@
                     "<strong>" + (ad.featured ? "⭐ " : "") + escapeHtml(ad.title) + "</strong>" +
                     '<div class="ad-meta">' + escapeHtml(ad.governorate) + " • " + escapeHtml(ad.category) + "</div>" +
                     '<div class="pending-actions">' +
-                    '<button type="button" class="btn btn-gold" data-admin-toggle-star="' + escapeHtml(ad.id) + '">' +
+                    '<button type="button" class="btn" data-admin-toggle-star="' + escapeHtml(ad.id) + '">' +
                     (ad.featured ? "إلغاء التمييز" : "تمييز ⭐") +
                     "</button>" +
                     '<button type="button" class="btn btn-danger" data-admin-delete="' + escapeHtml(ad.id) + '">حذف</button>' +
@@ -2530,6 +2754,43 @@
                 })
                 .join("");
       }
+
+      document.getElementById("hamburgerMenuBtn").addEventListener("click", function (e) {
+        e.stopPropagation();
+        const menu = document.getElementById("topDropdownMenu");
+        const isOpen = menu.classList.toggle("open");
+        this.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      });
+
+      document.getElementById("menuAboutBtn").addEventListener("click", function () {
+        renderAboutGuideModal();
+        openModal("aboutGuideModal");
+      });
+
+      document.getElementById("menuInstallBtn").addEventListener("click", function () {
+        renderInstallGuideModal();
+        openModal("installGuideModal");
+      });
+
+      document.getElementById("menuPackagesBtn").addEventListener("click", function () {
+        renderPaymentInfo();
+        openModal("packagesModal");
+      });
+
+      document.getElementById("menuGazaBtn").addEventListener("click", function () {
+        renderGazaDonateModal();
+        openModal("gazaDonateModal");
+      });
+
+      document.getElementById("installWebShortcutBtn").addEventListener("click", async function () {
+        if (deferredInstallPrompt) {
+          deferredInstallPrompt.prompt();
+          await deferredInstallPrompt.userChoice;
+          deferredInstallPrompt = null;
+        } else {
+          showToast("اختر «إضافة إلى الشاشة الرئيسية» من قائمة المتصفح لتثبيت الاختصار.");
+        }
+      });
 
       document.getElementById("openUpdateModalBtn").addEventListener("click", function () {
         renderOfficialUpdateUi();
@@ -2570,11 +2831,6 @@
         saveSocial(s);
         renderSocialStats();
         showToast(s.liked ? "تم تسجيل إعجابك بالمنصة 👍" : "تم إزالة الإعجاب");
-      });
-
-      document.getElementById("openAboutGuideBtn").addEventListener("click", function () {
-        renderAboutGuideModal();
-        openModal("aboutGuideModal");
       });
 
       document.getElementById("chooseShamCashBtn").addEventListener("click", function () {
@@ -2789,9 +3045,6 @@
         }
       });
 
-      document.getElementById("openAddAdTop").addEventListener("click", function () {
-        prepareAddOrEditModal(null);
-      });
       document.getElementById("navAddAd").addEventListener("click", function () {
         prepareAddOrEditModal(null);
       });
@@ -2799,10 +3052,6 @@
         const baseUrl = window.location.href.split("#")[0].split("?")[0];
         const text = "تعرّف على منصة «سوق سوريا» للبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم:";
         openShareDialog("📤 مشاركة تطبيق سوق سوريا", text, baseUrl);
-      });
-      document.getElementById("openPackagesTop").addEventListener("click", function () {
-        renderPaymentInfo();
-        openModal("packagesModal");
       });
       document.getElementById("contactAdminPackageBtn").addEventListener("click", function () {
         const cfg = loadSettings();
@@ -2976,9 +3225,19 @@
       document.getElementById("tabSettings").addEventListener("click", function () {
         switchAdminTab("settings");
         const cfg = loadSettings();
+        const gaza = cfg.gazaRecipients || [];
         document.getElementById("adminPassNewInput").value = "";
+        document.getElementById("gazaName1").value = (gaza[0] && gaza[0].recipientName) || "";
+        document.getElementById("gazaSham1").value = (gaza[0] && gaza[0].shamCash) || "";
+        document.getElementById("gazaWa1").value = (gaza[0] && gaza[0].whatsapp) || "";
+        document.getElementById("gazaName2").value = (gaza[1] && gaza[1].recipientName) || "";
+        document.getElementById("gazaSham2").value = (gaza[1] && gaza[1].shamCash) || "";
+        document.getElementById("gazaWa2").value = (gaza[1] && gaza[1].whatsapp) || "";
+        document.getElementById("gazaName3").value = (gaza[2] && gaza[2].recipientName) || "";
+        document.getElementById("gazaSham3").value = (gaza[2] && gaza[2].shamCash) || "";
+        document.getElementById("gazaWa3").value = (gaza[2] && gaza[2].whatsapp) || "";
         document.getElementById("updateAlertEnabledSelect").value = cfg.updateAlertEnabled ? "true" : "false";
-        document.getElementById("updateVersionInput").value = cfg.updateVersion || "10.0";
+        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.0";
         document.getElementById("officialUpdateUrlInput").value = cfg.officialUpdateUrl || "";
         document.getElementById("updateNotesInput").value = cfg.updateNotes || "";
         document.getElementById("adminWhatsappInput").value = cfg.whatsapp || "";
@@ -3013,8 +3272,25 @@
           cfg.adminPass = newPass;
           passMsg = " وتم تحديث كلمة المرور.";
         }
+        cfg.gazaRecipients = [
+          {
+            recipientName: document.getElementById("gazaName1").value.trim(),
+            shamCash: document.getElementById("gazaSham1").value.trim(),
+            whatsapp: document.getElementById("gazaWa1").value.trim()
+          },
+          {
+            recipientName: document.getElementById("gazaName2").value.trim(),
+            shamCash: document.getElementById("gazaSham2").value.trim(),
+            whatsapp: document.getElementById("gazaWa2").value.trim()
+          },
+          {
+            recipientName: document.getElementById("gazaName3").value.trim(),
+            shamCash: document.getElementById("gazaSham3").value.trim(),
+            whatsapp: document.getElementById("gazaWa3").value.trim()
+          }
+        ];
         cfg.updateAlertEnabled = document.getElementById("updateAlertEnabledSelect").value === "true";
-        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "10.0").trim().slice(0, 20);
+        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.0").trim().slice(0, 20);
         cfg.officialUpdateUrl = sanitizeSafeUrl(document.getElementById("officialUpdateUrlInput").value, true);
         cfg.updateNotes = document.getElementById("updateNotesInput").value.trim().slice(0, 240);
         cfg.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
@@ -3029,6 +3305,7 @@
 
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
+        renderGazaDonateModal();
         renderOfficialUpdateUi();
         renderPaymentInfo();
         renderAboutGuideModal();
@@ -3072,6 +3349,7 @@
             saveLocalAds(parsed.ads);
           }
           renderSocialStats();
+          renderGazaDonateModal();
           renderOfficialUpdateUi();
           renderPaymentInfo();
           updateCloudBadge();
@@ -3084,6 +3362,22 @@
       });
 
       document.addEventListener("click", async function (e) {
+        if (!e.target.closest("#topDropdownMenu") && !e.target.closest("#hamburgerMenuBtn")) {
+          closeDropdownMenu();
+        }
+
+        const copyShamEl = e.target.closest("[data-copy-sham]");
+        if (copyShamEl) {
+          const shamVal = copyShamEl.getAttribute("data-copy-sham");
+          if (shamVal) {
+            if (navigator.clipboard) {
+              navigator.clipboard.writeText(shamVal).catch(function () {});
+            }
+            showToast("تم نسخ رقم حساب شام كاش!");
+          }
+          return;
+        }
+
         if (e.target.closest("[data-close-modal]") || (e.target.classList && e.target.classList.contains("modal-backdrop"))) {
           closeAllModals();
           return;
@@ -3251,6 +3545,7 @@
 
       applyOwnerNavVisibility();
       renderSocialStats();
+      renderGazaDonateModal();
       renderOfficialUpdateUi();
       renderPaymentInfo();
       renderAboutGuideModal();
