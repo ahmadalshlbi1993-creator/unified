@@ -1910,7 +1910,6 @@
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
           const merged = Object.assign({}, defaultSettings, saved);
-          delete merged.gazaRecipients;
           if (!merged.adminPass || merged.adminPass === "admin123") {
             merged.adminPass = DEFAULT_ADMIN_PASS;
           }
@@ -1926,9 +1925,7 @@
       }
 
       function saveSettings(cfg) {
-        const cleanCfg = Object.assign({}, cfg);
-        delete cleanCfg.gazaRecipients;
-        localStorage.setItem(STORAGE.settings, JSON.stringify(cleanCfg));
+        localStorage.setItem(STORAGE.settings, JSON.stringify(cfg));
       }
 
       function renderOfficialUpdateUi() {
