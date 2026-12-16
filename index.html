@@ -848,75 +848,6 @@
       flex-wrap: wrap;
     }
 
-    .gaza-9-grid {
-      display: grid;
-      gap: 10px;
-    }
-
-    .gaza-row-3 {
-      display: grid;
-      grid-template-columns: 1fr 1.2fr auto;
-      gap: 7px;
-      align-items: stretch;
-      background: #e3f2fd;
-      border: 1px solid #90caf9;
-      border-radius: 12px;
-      padding: 8px;
-    }
-
-    .gaza-cell {
-      background: #ffffff;
-      border: 1px solid #bbdefb;
-      border-radius: 9px;
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-    }
-
-    .gaza-cell-label {
-      font-size: 0.68rem;
-      color: var(--text-muted);
-      font-weight: 700;
-    }
-
-    .gaza-cell-value {
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: #0d47a1;
-      word-break: break-all;
-    }
-
-    .gaza-wa-cell {
-      display: flex;
-      align-items: center;
-    }
-
-    .gaza-wa-cell .btn {
-      height: 100%;
-      padding: 8px 10px;
-      font-size: 0.78rem;
-      white-space: nowrap;
-    }
-
-    .admin-gaza-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      background: #ffffff;
-      border: 1px solid #bbdefb;
-      border-radius: 10px;
-      padding: 7px;
-    }
-
-    @media (max-width: 520px) {
-      .admin-gaza-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .unified-payment-cell {
       background: #ffffff;
       border: 1.5px solid #64b5f6;
@@ -1014,7 +945,6 @@
           <button type="button" class="btn" id="menuAboutBtn">📖 تعرف على التطبيق</button>
           <button type="button" class="btn" id="menuInstallBtn">📲 تثبيت</button>
           <button type="button" class="btn" id="menuPackagesBtn">💎 الباقات والدفع</button>
-          <button type="button" class="btn" id="menuGazaBtn">🤝 تبرع لأهل غزة</button>
         </div>
 
         <div class="brand-info" id="brandSecretTrigger">
@@ -1155,18 +1085,6 @@
     <button type="button" class="nav-btn" id="navAddAd">➕<span>أضف إعلان</span></button>
     <button type="button" class="nav-btn" id="navAdmin" style="display:none;">⚙️<span>الإدارة</span></button>
   </nav>
-
-  <!-- نافذة تبرع لأهل غزة -->
-  <div class="modal-backdrop" id="gazaDonateModal" role="dialog" aria-modal="true" aria-labelledby="gazaDonateTitle">
-    <div class="modal-box">
-      <div class="modal-header">
-        <h3 class="modal-title" id="gazaDonateTitle">🤝 تبرع لأهل غزة</h3>
-        <button type="button" class="btn btn-close" data-close-modal="gazaDonateModal" aria-label="إغلاق">×</button>
-      </div>
-      <p class="ad-meta">يمكنك التبرع مباشرة عبر حسابات شام كاش المعتمدة أو التواصل مع المستلم عبر واتساب (اضغط على رقم الحساب لنسخه):</p>
-      <div class="gaza-9-grid" id="gaza9GridDisplay"></div>
-    </div>
-  </div>
 
   <!-- نافذة التحقق الرسمي من التحديث -->
   <div class="modal-backdrop" id="officialUpdateModal" role="dialog" aria-modal="true" aria-labelledby="officialUpdateTitle">
@@ -1536,25 +1454,6 @@
           <button type="button" class="btn btn-soft" id="resetAdminPassBtn">↩️ استعادة الكلمة الافتراضية (2991)</button>
 
           <div class="pending-item">
-            <strong style="color:#0d47a1;">🤝 إعدادات تبرع لأهل غزة (9 خانات: اسم المستلم + شام كاش + واتساب)</strong>
-            <div class="admin-gaza-row">
-              <input type="text" class="input" id="gazaName1" placeholder="1. اسم المستلم" />
-              <input type="text" class="input" id="gazaSham1" placeholder="1. حساب شام كاش" />
-              <input type="text" class="input" id="gazaWa1" placeholder="1. رقم واتساب (9639...)" />
-            </div>
-            <div class="admin-gaza-row">
-              <input type="text" class="input" id="gazaName2" placeholder="2. اسم المستلم" />
-              <input type="text" class="input" id="gazaSham2" placeholder="2. حساب شام كاش" />
-              <input type="text" class="input" id="gazaWa2" placeholder="2. رقم واتساب (9639...)" />
-            </div>
-            <div class="admin-gaza-row">
-              <input type="text" class="input" id="gazaName3" placeholder="3. اسم المستلم" />
-              <input type="text" class="input" id="gazaSham3" placeholder="3. حساب شام كاش" />
-              <input type="text" class="input" id="gazaWa3" placeholder="3. رقم واتساب (9639...)" />
-            </div>
-          </div>
-
-          <div class="pending-item">
             <strong style="color:#0d47a1;">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
             <div class="two-cols">
               <div class="field-group">
@@ -1566,7 +1465,7 @@
               </div>
               <div class="field-group">
                 <label class="field-label" for="updateVersionInput">رقم الإصدار الجديد</label>
-                <input type="text" class="input" id="updateVersionInput" placeholder="مثال: 11.0" />
+                <input type="text" class="input" id="updateVersionInput" placeholder="مثال: 11.1" />
               </div>
             </div>
             <div class="field-group">
@@ -1792,13 +1691,8 @@
         shamCashAccount: "",
         bankCardDetails: "",
         paymentEnabled: false,
-        gazaRecipients: [
-          { recipientName: "", shamCash: "", whatsapp: "" },
-          { recipientName: "", shamCash: "", whatsapp: "" },
-          { recipientName: "", shamCash: "", whatsapp: "" }
-        ],
         updateAlertEnabled: false,
-        updateVersion: "11.0",
+        updateVersion: "11.1",
         officialUpdateUrl: "",
         updateNotes: "",
         promoVideoUrl: "",
@@ -2016,18 +1910,12 @@
         try {
           const saved = JSON.parse(localStorage.getItem(STORAGE.settings) || "{}");
           const merged = Object.assign({}, defaultSettings, saved);
+          delete merged.gazaRecipients;
           if (!merged.adminPass || merged.adminPass === "admin123") {
             merged.adminPass = DEFAULT_ADMIN_PASS;
           }
           if (!merged.telegramUser) {
             merged.telegramUser = DEFAULT_TELEGRAM_USER;
-          }
-          if (!Array.isArray(merged.gazaRecipients) || merged.gazaRecipients.length < 3) {
-            merged.gazaRecipients = [
-              { recipientName: "", shamCash: "", whatsapp: "" },
-              { recipientName: "", shamCash: "", whatsapp: "" },
-              { recipientName: "", shamCash: "", whatsapp: "" }
-            ];
           }
           if (!merged.supabaseUrl) merged.supabaseUrl = defaultSettings.supabaseUrl;
           if (!merged.supabaseKey) merged.supabaseKey = defaultSettings.supabaseKey;
@@ -2038,46 +1926,9 @@
       }
 
       function saveSettings(cfg) {
-        localStorage.setItem(STORAGE.settings, JSON.stringify(cfg));
-      }
-
-      function renderGazaDonateModal() {
-        const cfg = loadSettings();
-        const wrap = document.getElementById("gaza9GridDisplay");
-        if (!wrap) return;
-        const rows = cfg.gazaRecipients || [
-          { recipientName: "", shamCash: "", whatsapp: "" },
-          { recipientName: "", shamCash: "", whatsapp: "" },
-          { recipientName: "", shamCash: "", whatsapp: "" }
-        ];
-        wrap.innerHTML = rows
-          .slice(0, 3)
-          .map(function (row, idx) {
-            const rName = (row.recipientName || "").trim();
-            const rSham = (row.shamCash || "").trim();
-            const rWa = cleanPhoneNumber(row.whatsapp || "");
-            const waHref = rWa
-              ? "https://wa.me/" + rWa + "?text=" + encodeURIComponent("السلام عليكم، أرغب بالتبرع لأهل غزة عبر سوق سوريا" + (rName ? " (" + rName + ")" : ""))
-              : "";
-            return (
-              '<div class="gaza-row-3">' +
-              '<div class="gaza-cell">' +
-              '<span class="gaza-cell-label">اسم المستلم (' + (idx + 1) + ")</span>" +
-              '<span class="gaza-cell-value">' + escapeHtml(rName || "يُضاف من الإدارة") + "</span>" +
-              "</div>" +
-              '<div class="gaza-cell" data-copy-sham="' + escapeHtml(rSham) + '" style="cursor:' + (rSham ? "pointer" : "default") + ';">' +
-              '<span class="gaza-cell-label">حساب شام كاش</span>' +
-              '<span class="gaza-cell-value">' + escapeHtml(rSham || "يُضاف من الإدارة") + "</span>" +
-              "</div>" +
-              '<div class="gaza-wa-cell">' +
-              (waHref
-                ? '<a class="btn" target="_blank" rel="noopener" href="' + waHref + '">💬 واتساب</a>'
-                : '<button type="button" class="btn btn-soft" disabled>💬 واتساب</button>') +
-              "</div>" +
-              "</div>"
-            );
-          })
-          .join("");
+        const cleanCfg = Object.assign({}, cfg);
+        delete cleanCfg.gazaRecipients;
+        localStorage.setItem(STORAGE.settings, JSON.stringify(cleanCfg));
       }
 
       function renderOfficialUpdateUi() {
@@ -2088,7 +1939,7 @@
           banner.style.display = "none";
           return;
         }
-        const ver = cfg.updateVersion || "11.0";
+        const ver = cfg.updateVersion || "11.1";
         const notes = cfg.updateNotes || "تحديث رسمي معتمد من إدارة سوق سوريا.";
         const safeUpdateUrl = sanitizeSafeUrl(cfg.officialUpdateUrl, true);
         banner.style.display = "flex";
@@ -2857,11 +2708,6 @@
         openModal("packagesModal");
       });
 
-      document.getElementById("menuGazaBtn").addEventListener("click", function () {
-        renderGazaDonateModal();
-        openModal("gazaDonateModal");
-      });
-
       document.getElementById("installWebShortcutBtn").addEventListener("click", async function () {
         if (deferredInstallPrompt) {
           deferredInstallPrompt.prompt();
@@ -3298,19 +3144,9 @@
       document.getElementById("tabSettings").addEventListener("click", function () {
         switchAdminTab("settings");
         const cfg = loadSettings();
-        const gaza = cfg.gazaRecipients || [];
         document.getElementById("adminPassNewInput").value = "";
-        document.getElementById("gazaName1").value = (gaza[0] && gaza[0].recipientName) || "";
-        document.getElementById("gazaSham1").value = (gaza[0] && gaza[0].shamCash) || "";
-        document.getElementById("gazaWa1").value = (gaza[0] && gaza[0].whatsapp) || "";
-        document.getElementById("gazaName2").value = (gaza[1] && gaza[1].recipientName) || "";
-        document.getElementById("gazaSham2").value = (gaza[1] && gaza[1].shamCash) || "";
-        document.getElementById("gazaWa2").value = (gaza[1] && gaza[1].whatsapp) || "";
-        document.getElementById("gazaName3").value = (gaza[2] && gaza[2].recipientName) || "";
-        document.getElementById("gazaSham3").value = (gaza[2] && gaza[2].shamCash) || "";
-        document.getElementById("gazaWa3").value = (gaza[2] && gaza[2].whatsapp) || "";
         document.getElementById("updateAlertEnabledSelect").value = cfg.updateAlertEnabled ? "true" : "false";
-        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.0";
+        document.getElementById("updateVersionInput").value = cfg.updateVersion || "11.1";
         document.getElementById("officialUpdateUrlInput").value = cfg.officialUpdateUrl || "";
         document.getElementById("updateNotesInput").value = cfg.updateNotes || "";
         document.getElementById("adminWhatsappInput").value = cfg.whatsapp || "";
@@ -3346,26 +3182,8 @@
           passMsg = " وتم تحديث كلمة المرور.";
         }
 
-        cfg.gazaRecipients = [
-          {
-            recipientName: document.getElementById("gazaName1").value.trim(),
-            shamCash: document.getElementById("gazaSham1").value.trim(),
-            whatsapp: document.getElementById("gazaWa1").value.trim()
-          },
-          {
-            recipientName: document.getElementById("gazaName2").value.trim(),
-            shamCash: document.getElementById("gazaSham2").value.trim(),
-            whatsapp: document.getElementById("gazaWa2").value.trim()
-          },
-          {
-            recipientName: document.getElementById("gazaName3").value.trim(),
-            shamCash: document.getElementById("gazaSham3").value.trim(),
-            whatsapp: document.getElementById("gazaWa3").value.trim()
-          }
-        ];
-
         cfg.updateAlertEnabled = document.getElementById("updateAlertEnabledSelect").value === "true";
-        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.0").trim().slice(0, 20);
+        cfg.updateVersion = (document.getElementById("updateVersionInput").value || "11.1").trim().slice(0, 20);
         cfg.officialUpdateUrl = sanitizeSafeUrl(document.getElementById("officialUpdateUrlInput").value, true);
         cfg.updateNotes = document.getElementById("updateNotesInput").value.trim().slice(0, 240);
         cfg.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
@@ -3380,7 +3198,6 @@
 
         saveSettings(cfg);
         document.getElementById("adminPassNewInput").value = "";
-        renderGazaDonateModal();
         renderOfficialUpdateUi();
         renderPaymentInfo();
         renderAboutGuideModal();
@@ -3424,7 +3241,6 @@
             saveLocalAds(parsed.ads);
           }
           renderSocialStats();
-          renderGazaDonateModal();
           renderOfficialUpdateUi();
           renderPaymentInfo();
           updateCloudBadge();
@@ -3439,18 +3255,6 @@
       document.addEventListener("click", async function (e) {
         if (!e.target.closest("#topDropdownMenu") && !e.target.closest("#hamburgerMenuBtn")) {
           closeDropdownMenu();
-        }
-
-        const copyShamEl = e.target.closest("[data-copy-sham]");
-        if (copyShamEl) {
-          const shamVal = copyShamEl.getAttribute("data-copy-sham");
-          if (shamVal) {
-            if (navigator.clipboard) {
-              navigator.clipboard.writeText(shamVal).catch(function () {});
-            }
-            showToast("تم نسخ رقم حساب شام كاش!");
-          }
-          return;
         }
 
         if (e.target.closest("[data-close-modal]") || (e.target.classList && e.target.classList.contains("modal-backdrop"))) {
@@ -3619,7 +3423,6 @@
 
       applyOwnerNavVisibility();
       renderSocialStats();
-      renderGazaDonateModal();
       renderOfficialUpdateUi();
       renderPaymentInfo();
       renderAboutGuideModal();
