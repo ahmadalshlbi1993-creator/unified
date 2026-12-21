@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0288d1" />
+  <meta name="theme-color" content="#0b2545" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="سوق سوريا" />
@@ -13,24 +13,30 @@
   <title>سوق سوريا | منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر</title>
   <style>
     :root {
-      --bg-sky-top: #e1f5fe;
-      --bg-sky-mid: #cbeafa;
-      --bg-sky-bottom: #b3e5fc;
-      --card-regular: #eceff1;
-      --card-regular-border: #cfd8dc;
-      --card-featured: #fff3c4;
-      --card-featured-border: #f5b041;
+      --bg-sky-top: #dceeff;
+      --bg-sky-mid: #cfe6fc;
+      --bg-sky-bottom: #b9dbfa;
+      --navy-deep: #0b2545;
+      --navy-mid: #134074;
+      --gold-bright: #f6c453;
+      --gold-deep: #b67b14;
+      --card-regular: linear-gradient(160deg, #f7fafd 0%, #e6eef7 100%);
+      --card-regular-border: #9ec0e0;
+      --card-featured: linear-gradient(150deg, #fff9db 0%, #ffe699 52%, #f4c44e 100%);
+      --card-featured-border: #d49b1a;
       --card-panel: #ffffff;
-      --input-bg: #f4faff;
-      --btn-blue: #1565c0;
-      --btn-blue-hover: #0d47a1;
-      --btn-blue-soft: #e3f2fd;
-      --btn-blue-soft-border: #90caf9;
-      --text-main: #0f2942;
-      --text-muted: #455a64;
-      --danger: #c62828;
-      --radius-lg: 16px;
-      --radius-md: 11px;
+      --input-bg: #eef6ff;
+      --btn-blue: linear-gradient(180deg, #1d6fd1 0%, #0f4c9c 100%);
+      --btn-blue-hover: linear-gradient(180deg, #257de6 0%, #0b3a7a 100%);
+      --btn-blue-soft: #e4f0fd;
+      --btn-blue-soft-border: #8ab8e8;
+      --text-main: #0b2239;
+      --text-muted: #425a70;
+      --danger: linear-gradient(180deg, #d93838 0%, #a61b1b 100%);
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-3d-sm: 0 4px 0 #0a356e, 0 8px 16px rgba(11, 37, 69, 0.18);
+      --shadow-3d-card: 0 10px 24px rgba(11, 37, 69, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     * {
@@ -41,11 +47,15 @@
     }
 
     body {
-      background: linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 50%, var(--bg-sky-bottom) 100%);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(246, 196, 83, 0.22), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(21, 101, 192, 0.18), transparent 40%),
+        linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
       line-height: 1.5;
+      overflow-x: hidden;
     }
 
     a {
@@ -54,13 +64,13 @@
     }
 
     header {
-      background: rgba(255, 255, 255, 0.94);
-      border-bottom: 1.5px solid #90caf9;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(235, 245, 255, 0.95) 100%);
+      border-bottom: 2px solid #7fb0e0;
       position: sticky;
       top: 0;
       z-index: 45;
-      backdrop-filter: blur(10px);
-      box-shadow: 0 2px 10px rgba(13, 71, 161, 0.08);
+      backdrop-filter: blur(12px);
+      box-shadow: 0 6px 20px rgba(11, 37, 69, 0.12);
     }
 
     .container {
@@ -78,20 +88,26 @@
     }
 
     .hamburger-btn {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
       background: var(--btn-blue);
       color: #ffffff;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.35);
       display: inline-flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 5px;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.25);
+      box-shadow: var(--shadow-3d-sm);
       flex-shrink: 0;
+      transition: transform 0.14s ease;
+    }
+
+    .hamburger-btn:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #0a356e, 0 3px 8px rgba(11, 37, 69, 0.2);
     }
 
     .hamburger-btn span {
@@ -111,24 +127,30 @@
     }
 
     .brand-trade-icon {
-      width: 52px;
-      height: 40px;
-      border-radius: 10px;
+      width: 58px;
+      height: 46px;
+      border-radius: 13px;
       overflow: hidden;
-      border: 1.5px solid #64b5f6;
-      box-shadow: 0 3px 9px rgba(13, 71, 161, 0.16);
+      border: 1.8px solid #d49b1a;
+      box-shadow: 0 4px 0 #8a5d08, 0 8px 16px rgba(11, 37, 69, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.85);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      background: linear-gradient(145deg, #ffffff 0%, #e3f2fd 100%);
+      background: linear-gradient(155deg, #ffffff 0%, #e7f2ff 60%, #d3e7ff 100%);
+      transition: transform 0.18s ease;
+    }
+
+    .brand-info:hover .brand-trade-icon {
+      transform: translateY(-1px) scale(1.03);
     }
 
     .brand-title {
-      font-size: 1.25rem;
+      font-size: 1.28rem;
       font-weight: 900;
-      color: #0d47a1;
+      color: var(--navy-deep);
       letter-spacing: -0.2px;
       line-height: 1.15;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     .brand-title span {
@@ -138,21 +160,22 @@
     .brand-sub {
       font-size: 0.72rem;
       color: var(--text-muted);
+      font-weight: 600;
     }
 
     .top-dropdown-menu {
       position: absolute;
-      top: 54px;
+      top: 56px;
       right: 0;
-      width: 250px;
-      background: #ffffff;
-      border: 1.5px solid #64b5f6;
-      border-radius: 14px;
+      width: 256px;
+      background: linear-gradient(180deg, #ffffff 0%, #f1f7fd 100%);
+      border: 2px solid #6fa3d8;
+      border-radius: 16px;
       padding: 10px;
       display: none;
       flex-direction: column;
       gap: 8px;
-      box-shadow: 0 12px 30px rgba(13, 71, 161, 0.22);
+      box-shadow: 0 16px 36px rgba(11, 37, 69, 0.28);
       z-index: 60;
     }
 
@@ -163,16 +186,16 @@
     .top-dropdown-menu .btn {
       width: 100%;
       justify-content: flex-start;
-      padding: 10px 12px;
-      font-size: 0.88rem;
+      padding: 11px 13px;
+      font-size: 0.9rem;
     }
 
     .btn {
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.28);
       border-radius: var(--radius-md);
       padding: 9px 13px;
       font-size: 0.85rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -180,61 +203,71 @@
       gap: 6px;
       background: var(--btn-blue);
       color: #ffffff;
-      transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      box-shadow: 0 3px 0 #093064, 0 6px 12px rgba(11, 37, 69, 0.18);
+      transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.12s ease;
     }
 
     .btn:hover {
       background: var(--btn-blue-hover);
+      transform: translateY(-1px);
     }
 
     .btn:active {
-      transform: scale(0.97);
+      transform: translateY(2px);
+      box-shadow: 0 1px 0 #093064, 0 2px 6px rgba(11, 37, 69, 0.2);
     }
 
     .btn-soft {
-      background: var(--btn-blue-soft);
-      color: #0d47a1;
+      background: linear-gradient(180deg, #f3f9ff 0%, #dcebfb 100%);
+      color: var(--navy-deep);
       border: 1px solid var(--btn-blue-soft-border);
+      box-shadow: 0 3px 0 #8ab4dc, 0 5px 10px rgba(11, 37, 69, 0.09);
     }
 
     .btn-soft:hover,
     .btn-soft.active-tab {
       background: var(--btn-blue);
       color: #ffffff;
+      border-color: #6ea4da;
+      box-shadow: 0 3px 0 #093064, 0 6px 12px rgba(11, 37, 69, 0.2);
     }
 
     .btn-danger {
       background: var(--danger);
       color: #ffffff;
-    }
-
-    .btn-danger:hover {
-      background: #a31d1d;
+      box-shadow: 0 3px 0 #6f1010, 0 6px 12px rgba(166, 27, 27, 0.22);
     }
 
     .btn-close {
       background: var(--btn-blue);
       color: #ffffff;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 1.2rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      font-size: 1.25rem;
       padding: 0;
       flex-shrink: 0;
     }
 
+    .ui-ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
     .social-top-strip {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1px solid #90caf9;
-      border-radius: 14px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.92) 100%);
+      border: 1.5px solid #8ab8e8;
+      border-radius: 16px;
       padding: 8px 10px;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: nowrap;
-      box-shadow: 0 3px 10px rgba(21, 101, 192, 0.06);
+      box-shadow: var(--shadow-3d-card);
     }
 
     .social-pill-btn {
@@ -242,52 +275,49 @@
       min-width: 0;
       background: var(--btn-blue);
       color: #ffffff;
-      border: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
       border-radius: 999px;
-      padding: 7px 10px;
-      font-size: 0.78rem;
+      padding: 8px 10px;
+      font-size: 0.79rem;
       font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 5px;
-      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
+      gap: 6px;
+      box-shadow: 0 3px 0 #093064, 0 5px 10px rgba(11, 37, 69, 0.18);
+      transition: transform 0.12s ease;
     }
 
-    .social-pill-btn:hover {
-      background: var(--btn-blue-hover);
+    .social-pill-btn:active {
+      transform: translateY(2px);
     }
 
     .social-pill-btn.active-reacted {
-      background: #0d47a1;
-      outline: 2px solid #64b5f6;
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      outline: 2px solid var(--gold-bright);
     }
 
     .share-arrow-btn {
-      width: 34px;
-      height: 34px;
-      flex: 0 0 34px;
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
       border-radius: 50%;
-      background: var(--btn-blue);
-      color: #ffffff;
-      border: none;
+      background: linear-gradient(180deg, #ffd66b 0%, #c98b18 100%);
+      color: #0b2545;
+      border: 1.5px solid #fff3c4;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(21, 101, 192, 0.22);
-    }
-
-    .share-arrow-btn:hover {
-      background: var(--btn-blue-hover);
+      box-shadow: 0 3px 0 #7b5106, 0 6px 12px rgba(138, 93, 8, 0.25);
     }
 
     .update-alert-banner {
       display: none;
-      background: #fff8e1;
-      border: 1.5px solid #ffb300;
+      background: linear-gradient(145deg, #fff9db 0%, #ffe699 100%);
+      border: 2px solid var(--gold-deep);
       border-radius: var(--radius-lg);
       padding: 10px 14px;
       margin-bottom: 10px;
@@ -295,38 +325,41 @@
       justify-content: space-between;
       gap: 10px;
       flex-wrap: wrap;
+      box-shadow: var(--shadow-3d-card);
     }
 
     .hero-compact {
-      background: rgba(255, 255, 255, 0.82);
-      border: 1px solid #90caf9;
-      border-radius: 14px;
-      padding: 10px 12px;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(232, 244, 255, 0.88) 100%);
+      border: 1.5px solid #8ab8e8;
+      border-radius: 18px;
+      padding: 12px 14px;
       margin-bottom: 12px;
       display: flex;
       flex-direction: column;
       gap: 6px;
+      box-shadow: var(--shadow-3d-card);
     }
 
     .hero-compact h1 {
-      font-size: 0.92rem;
-      color: #0d47a1;
-      font-weight: 800;
+      font-size: 0.96rem;
+      color: var(--navy-deep);
+      font-weight: 900;
     }
 
     .hero-compact p {
-      font-size: 0.75rem;
+      font-size: 0.77rem;
       color: var(--text-muted);
-      line-height: 1.4;
+      line-height: 1.45;
     }
 
     .hero-inline-icons {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       flex-wrap: nowrap;
       overflow-x: auto;
       scrollbar-width: none;
+      padding-bottom: 2px;
     }
 
     .hero-inline-icons::-webkit-scrollbar {
@@ -334,33 +367,36 @@
     }
 
     .mini-badge {
-      background: #e3f2fd;
-      border: 1px solid #90caf9;
+      background: linear-gradient(180deg, #ffffff 0%, #dceeff 100%);
+      border: 1px solid #8ab8e8;
       border-radius: 999px;
-      padding: 3px 8px;
-      font-size: 0.69rem;
-      font-weight: 700;
-      color: #0d47a1;
+      padding: 4px 10px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      color: var(--navy-deep);
       white-space: nowrap;
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
+      box-shadow: 0 2px 0 #9ec0e0;
     }
 
     .mini-badge.free-badge {
-      background: #e8f5e9;
-      border-color: #81c784;
-      color: #1b5e20;
+      background: linear-gradient(180deg, #f3fff6 0%, #cef3d8 100%);
+      border-color: #66bb6a;
+      color: #14532d;
+      box-shadow: 0 2px 0 #66bb6a;
     }
 
     .filters-box {
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #90caf9;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.92) 100%);
+      border: 1.5px solid #8ab8e8;
       border-radius: var(--radius-lg);
       padding: 12px;
       display: grid;
       grid-template-columns: 2fr 1fr 1fr 1fr;
-      gap: 8px;
+      gap: 9px;
+      box-shadow: var(--shadow-3d-card);
     }
 
     @media (max-width: 820px) {
@@ -373,27 +409,36 @@
     .select,
     .textarea {
       width: 100%;
+      min-height: 46px;
       background: var(--input-bg);
       color: var(--text-main);
-      border: 1px solid #90caf9;
+      border: 1.5px solid #86b5e4;
       border-radius: var(--radius-md);
-      padding: 9px 12px;
-      font-size: 0.88rem;
+      padding: 10px 13px;
+      font-size: 0.9rem;
+      font-weight: 600;
       outline: none;
+      box-shadow: inset 0 2px 5px rgba(11, 37, 69, 0.12), 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .textarea {
+      min-height: 86px;
     }
 
     .input:focus,
     .select:focus,
     .textarea:focus {
-      border-color: var(--btn-blue);
+      border-color: #d49b1a;
       background: #ffffff;
+      box-shadow: inset 0 2px 4px rgba(11, 37, 69, 0.08), 0 0 0 3px rgba(246, 196, 83, 0.35);
     }
 
     .categories-bar {
       display: flex;
-      gap: 7px;
+      gap: 8px;
       overflow-x: auto;
-      padding: 12px 2px 4px;
+      padding: 13px 2px 5px;
       scrollbar-width: none;
     }
 
@@ -402,31 +447,38 @@
     }
 
     .cat-pill {
-      background: #ffffff;
-      color: #0d47a1;
-      border: 1px solid #90caf9;
-      border-radius: 999px;
-      padding: 7px 14px;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f0fd 100%);
+      color: var(--navy-deep);
+      border: 1.5px solid #8ab8e8;
+      border-radius: 14px;
+      padding: 8px 14px;
       font-size: 0.84rem;
-      font-weight: 700;
+      font-weight: 800;
       white-space: nowrap;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
+      box-shadow: 0 3px 0 #8ab4dc, 0 5px 10px rgba(11, 37, 69, 0.1);
+      transition: transform 0.12s ease;
+    }
+
+    .cat-pill:active {
+      transform: translateY(2px);
     }
 
     .cat-pill.active {
-      background: var(--btn-blue);
-      color: #ffffff;
-      border-color: var(--btn-blue);
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      color: #ffe699;
+      border-color: var(--gold-bright);
+      box-shadow: 0 3px 0 #07172b, 0 6px 14px rgba(11, 37, 69, 0.28);
     }
 
     .section-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin: 14px 0 10px;
+      margin: 14px 0 11px;
       gap: 8px;
       flex-wrap: nowrap;
     }
@@ -440,18 +492,21 @@
 
     .section-title-group h2 {
       font-size: 1rem;
-      color: #0d47a1;
+      color: var(--navy-deep);
+      font-weight: 900;
       white-space: nowrap;
     }
 
     .count-badge {
-      background: var(--btn-blue);
-      color: #ffffff;
-      font-weight: 800;
-      padding: 2px 10px;
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      color: #ffe699;
+      border: 1px solid var(--gold-bright);
+      font-weight: 900;
+      padding: 2px 11px;
       border-radius: 999px;
       font-size: 0.82rem;
       flex-shrink: 0;
+      box-shadow: 0 2px 0 #07172b;
     }
 
     .section-actions-group {
@@ -462,51 +517,71 @@
     }
 
     .section-actions-group .btn {
-      padding: 7px 10px;
+      padding: 7px 11px;
       font-size: 0.78rem;
       white-space: nowrap;
     }
 
     .ads-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fill, minmax(292px, 1fr));
+      gap: 16px;
+      perspective: 1100px;
     }
 
     .ad-card {
+      position: relative;
       background: var(--card-regular);
-      border: 1.5px solid var(--card-regular-border);
+      border: 1.8px solid var(--card-regular-border);
       border-radius: var(--radius-lg);
       overflow: hidden;
       display: flex;
       flex-direction: column;
-      box-shadow: 0 4px 12px rgba(15, 41, 66, 0.08);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      box-shadow: var(--shadow-3d-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
     .ad-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(15, 41, 66, 0.14);
+      transform: translateY(-4px) rotateX(1.5deg);
+      box-shadow: 0 16px 30px rgba(11, 37, 69, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     .ad-card.featured-card {
-      background: linear-gradient(145deg, #fff6cc 0%, #ffe680 100%);
-      border: 2px solid #d49b1a;
-      box-shadow: 0 6px 20px rgba(212, 155, 26, 0.25);
+      background: var(--card-featured);
+      border: 2.2px solid #c98b18;
+      box-shadow:
+        0 12px 28px rgba(182, 123, 20, 0.34),
+        0 0 0 2px rgba(255, 243, 196, 0.75) inset;
+    }
+
+    .hex-bg-layer {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+
+    .hex-bg-svg {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      opacity: 0.26;
     }
 
     .ad-media-wrap {
       position: relative;
-      height: 170px;
-      background: #cfd8dc;
+      height: 176px;
+      background: linear-gradient(145deg, #c6d8ea 0%, #aebfd1 100%);
       display: grid;
       place-items: center;
       overflow: hidden;
       cursor: pointer;
+      z-index: 1;
     }
 
     .ad-card.featured-card .ad-media-wrap {
-      background: #f9e79f;
+      background: linear-gradient(145deg, #fff0b3 0%, #f5c95c 100%);
     }
 
     .ad-media-wrap img,
@@ -517,8 +592,8 @@
     }
 
     .ad-placeholder-icon {
-      font-size: 42px;
-      opacity: 0.85;
+      font-size: 44px;
+      filter: drop-shadow(0 5px 8px rgba(11, 37, 69, 0.25));
     }
 
     .card-badges-top {
@@ -530,42 +605,60 @@
       justify-content: space-between;
       align-items: center;
       pointer-events: none;
+      z-index: 2;
     }
 
     .tag-pill {
-      background: #455a64;
+      background: linear-gradient(180deg, #3c5468 0%, #263847 100%);
       color: #ffffff;
-      padding: 4px 10px;
+      padding: 5px 11px;
       border-radius: 999px;
       font-size: 0.74rem;
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 3px 8px rgba(11, 37, 69, 0.28);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
-    .tag-featured {
-      background: #b7791f;
-      color: #ffffff;
+    .hex-star-badge {
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      color: #ffe699;
+      border: 1.5px solid #ffd564;
+      padding: 5px 12px 5px 10px;
+      clip-path: polygon(8% 0%, 92% 0%, 100% 50%, 92% 100%, 8% 100%, 0% 50%);
+      font-size: 0.74rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(11, 37, 69, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
 
     .fav-btn {
       pointer-events: auto;
-      background: rgba(255, 255, 255, 0.92);
-      border: 1px solid #90caf9;
+      background: linear-gradient(180deg, #ffffff 0%, #e4f0fd 100%);
+      border: 1.5px solid #8ab8e8;
       color: #546e7a;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 1rem;
+      font-size: 1.05rem;
       display: grid;
       place-items: center;
+      box-shadow: 0 3px 8px rgba(11, 37, 69, 0.2);
     }
 
     .fav-btn.is-fav {
       color: #d32f2f;
       border-color: #d32f2f;
+      background: #fff5f5;
     }
 
     .ad-body {
+      position: relative;
+      z-index: 1;
       padding: 13px;
       display: flex;
       flex-direction: column;
@@ -588,25 +681,25 @@
       align-items: center;
       gap: 4px;
       background: #e3f2fd;
-      color: #0d47a1;
-      border: 1px solid #90caf9;
+      color: var(--navy-deep);
+      border: 1px solid #8ab8e8;
       border-radius: 999px;
       padding: 2px 9px;
       font-size: 0.75rem;
-      font-weight: 700;
+      font-weight: 800;
       cursor: pointer;
     }
 
     .ad-title {
-      font-size: 1.02rem;
-      font-weight: 800;
-      color: #0f2942;
+      font-size: 1.03rem;
+      font-weight: 900;
+      color: var(--navy-deep);
       cursor: pointer;
     }
 
     .ad-desc {
       font-size: 0.84rem;
-      color: #37474f;
+      color: #2f4356;
       display: -webkit-box;
       -webkit-line-clamp: 2;
       -webkit-box-orient: vertical;
@@ -629,9 +722,13 @@
     }
 
     .ad-price {
-      color: #0d47a1;
+      color: var(--navy-deep);
       font-weight: 900;
-      font-size: 1.02rem;
+      font-size: 1.04rem;
+    }
+
+    .ad-card.featured-card .ad-price {
+      color: #7a4b00;
     }
 
     .ad-price-syp {
@@ -646,14 +743,17 @@
     .ad-price-note {
       color: var(--text-muted);
       font-size: 0.74rem;
+      font-weight: 700;
     }
 
     .ad-actions-bar {
+      position: relative;
+      z-index: 1;
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 5px;
       padding: 10px 11px 13px;
-      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      border-top: 1px solid rgba(11, 37, 69, 0.12);
     }
 
     .ad-actions-bar.has-owner-edit {
@@ -666,8 +766,8 @@
     }
 
     .empty-state {
-      background: rgba(255, 255, 255, 0.9);
-      border: 1.5px dashed #64b5f6;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1.5px dashed #6fa3d8;
       border-radius: var(--radius-lg);
       padding: 28px 16px;
       text-align: center;
@@ -676,6 +776,7 @@
       display: grid;
       gap: 10px;
       justify-items: center;
+      box-shadow: var(--shadow-3d-card);
     }
 
     .bottom-nav {
@@ -683,13 +784,13 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(255, 255, 255, 0.97);
-      border-top: 1.5px solid #90caf9;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(227, 240, 254, 0.98) 100%);
+      border-top: 2px solid #7fb0e0;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       padding: 6px 8px;
       z-index: 40;
-      box-shadow: 0 -3px 12px rgba(13, 71, 161, 0.08);
+      box-shadow: 0 -6px 20px rgba(11, 37, 69, 0.14);
     }
 
     .bottom-nav.owner-nav {
@@ -699,31 +800,37 @@
     .nav-btn {
       background: transparent;
       border: none;
-      color: #1565c0;
+      color: var(--navy-mid);
       font-size: 0.8rem;
       font-weight: 800;
-      padding: 4px;
+      padding: 5px 4px;
+      border-radius: 12px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
+      transition: transform 0.12s ease, background 0.15s ease;
     }
 
     .nav-btn.active,
     .nav-btn:hover {
-      color: #0d47a1;
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      color: #ffe699;
+      box-shadow: 0 3px 0 #07172b;
+      transform: translateY(-2px);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 41, 66, 0.65);
+      background: rgba(11, 37, 69, 0.68);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 12px;
       z-index: 95;
+      backdrop-filter: blur(4px);
     }
 
     .modal-backdrop.open {
@@ -735,13 +842,13 @@
       max-width: 630px;
       max-height: 88vh;
       overflow-y: auto;
-      background: var(--card-panel);
-      border: 2px solid var(--btn-blue);
+      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%);
+      border: 2px solid var(--navy-mid);
       border-radius: var(--radius-lg);
       padding: 16px;
       display: grid;
       gap: 12px;
-      box-shadow: 0 18px 45px rgba(13, 71, 161, 0.25);
+      box-shadow: 0 22px 52px rgba(11, 37, 69, 0.35);
     }
 
     .modal-header {
@@ -749,14 +856,14 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      border-bottom: 1px solid #bbdefb;
+      border-bottom: 1.5px solid #bdd8f2;
       padding-bottom: 9px;
     }
 
     .modal-title {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: #0d47a1;
+      font-size: 1.06rem;
+      font-weight: 900;
+      color: var(--navy-deep);
     }
 
     .two-cols {
@@ -773,13 +880,13 @@
 
     .field-group {
       display: grid;
-      gap: 4px;
+      gap: 5px;
     }
 
     .field-label {
-      font-size: 0.82rem;
-      color: var(--text-muted);
-      font-weight: 700;
+      font-size: 0.83rem;
+      color: var(--navy-deep);
+      font-weight: 800;
       display: inline-flex;
       align-items: center;
       gap: 5px;
@@ -794,7 +901,7 @@
     .preview-box {
       display: none;
       background: var(--input-bg);
-      border: 1px solid #90caf9;
+      border: 1px solid #8ab8e8;
       border-radius: var(--radius-md);
       padding: 8px;
       text-align: center;
@@ -808,8 +915,8 @@
     }
 
     .comment-box {
-      background: #f1f8fe;
-      border: 1px solid #90caf9;
+      background: #eef6ff;
+      border: 1.5px solid #8ab8e8;
       border-radius: var(--radius-md);
       padding: 11px;
       display: grid;
@@ -817,7 +924,7 @@
     }
 
     .comment-item {
-      border-bottom: 1px solid #bbdefb;
+      border-bottom: 1px solid #c3dcf5;
       padding-bottom: 7px;
       font-size: 0.86rem;
     }
@@ -835,7 +942,7 @@
 
     .pending-item {
       background: #f1f8fe;
-      border: 1px solid #90caf9;
+      border: 1.5px solid #8ab8e8;
       border-radius: var(--radius-md);
       padding: 11px;
       display: grid;
@@ -850,7 +957,7 @@
 
     .unified-payment-cell {
       background: #ffffff;
-      border: 1.5px solid #64b5f6;
+      border: 1.5px solid #6fa3d8;
       border-radius: 12px;
       padding: 10px;
       display: grid;
@@ -868,8 +975,8 @@
       flex: 1;
       min-width: 170px;
       background: #e3f2fd;
-      color: #0d47a1;
-      border: 1.5px solid #1565c0;
+      color: var(--navy-deep);
+      border: 1.5px solid var(--navy-mid);
       border-radius: 9px;
       padding: 7px 10px;
       font-size: 0.84rem;
@@ -879,7 +986,7 @@
 
     .payment-single-value-box {
       background: #f4faff;
-      border: 1px dashed #64b5f6;
+      border: 1px dashed #6fa3d8;
       border-radius: 9px;
       padding: 8px 10px;
       display: flex;
@@ -890,13 +997,13 @@
     }
 
     .free-publish-banner {
-      background: #e8f5e9;
+      background: linear-gradient(180deg, #f3fff6 0%, #cef3d8 100%);
       border: 1.5px solid #66bb6a;
-      color: #1b5e20;
-      border-radius: 11px;
-      padding: 9px 12px;
+      color: #14532d;
+      border-radius: 12px;
+      padding: 10px 12px;
       font-size: 0.86rem;
-      font-weight: 800;
+      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -906,8 +1013,8 @@
 
     .status-msg {
       font-size: 0.84rem;
-      color: #0d47a1;
-      font-weight: 700;
+      color: var(--navy-deep);
+      font-weight: 800;
       min-height: 18px;
     }
 
@@ -916,16 +1023,16 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--btn-blue);
-      color: #ffffff;
-      border: 1.5px solid #ffffff;
+      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
+      color: #ffe699;
+      border: 1.5px solid var(--gold-bright);
       padding: 9px 18px;
       border-radius: 999px;
       font-size: 0.86rem;
-      font-weight: 700;
+      font-weight: 800;
       z-index: 120;
       display: none;
-      box-shadow: 0 8px 24px rgba(13, 71, 161, 0.35);
+      box-shadow: 0 10px 26px rgba(11, 37, 69, 0.38);
     }
   </style>
 </head>
@@ -953,21 +1060,31 @@
             <div class="brand-sub">منصة التجارة في سوريا والعالم</div>
           </div>
           <div class="brand-trade-icon" aria-label="أيقونة التجارة مع علم سوريا">
-            <svg width="46" height="36" viewBox="0 0 64 50" xmlns="http://www.w3.org/2000/svg">
-              <path d="M22 15 V11 A10 10 0 0 1 42 11 V15" fill="none" stroke="#1565c0" stroke-width="3.6" stroke-linecap="round"/>
-              <rect x="10" y="15" width="44" height="31" rx="6" fill="#ffffff" stroke="#1565c0" stroke-width="2.6"/>
+            <svg width="52" height="40" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="bagGoldRim" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffe699"/>
+                  <stop offset="55%" stop-color="#d49b1a"/>
+                  <stop offset="100%" stop-color="#7c5206"/>
+                </linearGradient>
+                <linearGradient id="bagNavyBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#1d5fa8"/>
+                  <stop offset="100%" stop-color="#0b2545"/>
+                </linearGradient>
+                <clipPath id="bagFlagClip">
+                  <rect x="13" y="19" width="42" height="27" rx="4.5"/>
+                </clipPath>
+              </defs>
+              <polygon points="34,2 42,7 42,15 34,20 26,15 26,7" fill="#fff3c4" stroke="#d49b1a" stroke-width="1.2" opacity="0.85"/>
+              <path d="M23 17 V11.5 A11 11 0 0 1 45 11.5 V17" fill="none" stroke="url(#bagGoldRim)" stroke-width="4.2" stroke-linecap="round"/>
+              <rect x="11" y="17" width="46" height="31" rx="6.5" fill="url(#bagNavyBody)" stroke="url(#bagGoldRim)" stroke-width="2.4"/>
               <g clip-path="url(#bagFlagClip)">
-                <defs>
-                  <clipPath id="bagFlagClip">
-                    <rect x="12" y="17" width="40" height="27" rx="4"/>
-                  </clipPath>
-                </defs>
-                <rect x="12" y="17" width="40" height="9" fill="#007A3D"/>
-                <rect x="12" y="26" width="40" height="9" fill="#FFFFFF"/>
-                <rect x="12" y="35" width="40" height="9" fill="#000000"/>
-                <polygon points="22,27.6 22.8,29.8 25.1,29.8 23.2,31.1 23.9,33.3 22,32 20.1,33.3 20.8,31.1 18.9,29.8 21.2,29.8" fill="#CE1126"/>
-                <polygon points="32,27.6 32.8,29.8 35.1,29.8 33.2,31.1 33.9,33.3 32,32 30.1,33.3 30.8,31.1 28.9,29.8 31.2,29.8" fill="#CE1126"/>
-                <polygon points="42,27.6 42.8,29.8 45.1,29.8 43.2,31.1 43.9,33.3 42,32 40.1,33.3 40.8,31.1 38.9,29.8 41.2,29.8" fill="#CE1126"/>
+                <rect x="13" y="19" width="42" height="9" fill="#007A3D"/>
+                <rect x="13" y="28" width="42" height="9" fill="#FFFFFF"/>
+                <rect x="13" y="37" width="42" height="9" fill="#000000"/>
+                <polygon points="23.5,29.6 24.3,31.8 26.6,31.8 24.7,33.1 25.4,35.3 23.5,34 21.6,35.3 22.3,33.1 20.4,31.8 22.7,31.8" fill="#CE1126"/>
+                <polygon points="34,29.6 34.8,31.8 37.1,31.8 35.2,33.1 35.9,35.3 34,34 32.1,35.3 32.8,33.1 30.9,31.8 33.2,31.8" fill="#CE1126"/>
+                <polygon points="44.5,29.6 45.3,31.8 47.6,31.8 45.7,33.1 46.4,35.3 44.5,34 42.6,35.3 43.3,33.1 41.4,31.8 43.7,31.8" fill="#CE1126"/>
               </g>
             </svg>
           </div>
@@ -978,10 +1095,16 @@
 
   <main class="container">
     <div class="social-top-strip">
-      <button type="button" class="social-pill-btn" id="likePlatformBtn">👍 المعجبون (<span id="likesCount">0</span>)</button>
-      <button type="button" class="social-pill-btn" id="followPlatformBtn">👥 المتابعون (<span id="followersCount">0</span>)</button>
+      <button type="button" class="social-pill-btn" id="likePlatformBtn">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>
+        المعجبون (<span id="likesCount">0</span>)
+      </button>
+      <button type="button" class="social-pill-btn" id="followPlatformBtn">
+        <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+        المتابعون (<span id="followersCount">0</span>)
+      </button>
       <button type="button" class="share-arrow-btn" id="sharePlatformBtn" title="مشاركة التطبيق" aria-label="مشاركة التطبيق">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
           <path d="M15 5l6 6-6 6"/>
           <path d="M21 11H9a6 6 0 0 0-6 6v2"/>
         </svg>
@@ -990,7 +1113,7 @@
 
     <section class="update-alert-banner" id="officialUpdateBanner">
       <div>
-        <strong style="color:#0d47a1;" id="updateBannerTitle">🔔 يتوفر تحديث رسمي جديد لبرنامج سوق سوريا</strong>
+        <strong style="color:#0b2545;" id="updateBannerTitle">🔔 يتوفر تحديث رسمي جديد لبرنامج سوق سوريا</strong>
         <p class="ad-meta" id="updateBannerSummary"></p>
       </div>
       <button type="button" class="btn" id="openUpdateModalBtn">🛡️ عرض التحديث الرسمي</button>
@@ -1080,10 +1203,22 @@
   </main>
 
   <nav class="bottom-nav" id="bottomNavBar">
-    <button type="button" class="nav-btn active" id="navHome">🏠<span>الرئيسية</span></button>
-    <button type="button" class="nav-btn" id="navFavs">❤️<span>المفضلة</span></button>
-    <button type="button" class="nav-btn" id="navAddAd">➕<span>أضف إعلان</span></button>
-    <button type="button" class="nav-btn" id="navAdmin" style="display:none;">⚙️<span>الإدارة</span></button>
+    <button type="button" class="nav-btn active" id="navHome">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v10h-5v-6h-2v6H6V11H3l9-8z"/></svg>
+      <span>الرئيسية</span>
+    </button>
+    <button type="button" class="nav-btn" id="navFavs">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+      <span>المفضلة</span>
+    </button>
+    <button type="button" class="nav-btn" id="navAddAd">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+      <span>أضف إعلان</span>
+    </button>
+    <button type="button" class="nav-btn" id="navAdmin" style="display:none;">
+      <svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.5.5 0 0 0 .12-.61l-1.92-3.32a.5.5 0 0 0-.59-.22l-2.39.96a7.14 7.14 0 0 0-1.62-.94l-.36-2.54A.48.48 0 0 0 13.9 2h-3.8a.48.48 0 0 0-.48.41l-.36 2.54c-.58.23-1.12.54-1.62.94l-2.39-.96a.48.48 0 0 0-.59.22L2.74 8.47a.47.47 0 0 0 .12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.47.47 0 0 0-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.4 1.04.71 1.62.94l.36 2.54c.05.24.26.41.48.41h3.8c.24 0 .44-.17.47-.41l.36-2.54c.58-.23 1.12-.54 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32a.5.5 0 0 0-.12-.61l-2.01-1.58zM12 15.5A3.5 3.5 0 1 1 12 8.5a3.5 3.5 0 0 1 0 7z"/></svg>
+      <span>الإدارة</span>
+    </button>
   </nav>
 
   <!-- نافذة التحقق الرسمي من التحديث -->
@@ -1094,7 +1229,7 @@
         <button type="button" class="btn btn-close" data-close-modal="officialUpdateModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
-        <strong style="color:#0d47a1;" id="modalUpdateVersion">الإصدار المعتمد</strong>
+        <strong style="color:#0b2545;" id="modalUpdateVersion">الإصدار المعتمد</strong>
         <p class="ad-meta" id="modalUpdateNotes"></p>
         <p class="ad-meta">تنبيه أمني: اعتمد فقط التحديثات الصادرة من داخل هذا التطبيق الرسمي لتجنب الروابط المجهولة.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;" id="modalUpdateActions">
@@ -1112,17 +1247,17 @@
         <button type="button" class="btn btn-close" data-close-modal="aboutGuideModal" aria-label="إغلاق">×</button>
       </div>
       <div class="pending-item">
-        <strong style="color:#0d47a1;">🌟 وصف البرنامج</strong>
+        <strong style="color:#0b2545;">🌟 وصف البرنامج</strong>
         <p class="ad-meta">«سوق سوريا» منصة تجارية وإعلانية متكاملة تربط السوريين في جميع المحافظات والمغتربين حول العالم لنشر العروض العقارية والسيارات والخدمات وإعلانات افتتاح المتاجر والمعارض بسهولة وسرعة مع دعم الليرة السورية والدولار وخرائط GPS.</p>
       </div>
       <div class="pending-item">
-        <strong style="color:#0d47a1;">📌 تعليمات الاستخدام السريع</strong>
+        <strong style="color:#0b2545;">📌 تعليمات الاستخدام السريع</strong>
         <p class="ad-meta">1) اضغط «➕ أضف إعلان» في الشريط السفلي لنشر إعلانك بدون الحاجة لبريد إلكتروني.<br/>
         2) بعد نشر إعلانك واعتماده، يمكنك الضغط على «✏️ تعديل» لتعديل بياناته وإرساله مجدداً للمراجعة.<br/>
         3) تواصل مباشرة مع المعلن عبر واتساب أو الاتصال أو الخريطة، واحفظ ما يعجبك في «المفضلة».</p>
       </div>
       <div class="pending-item" id="promoVideoSection">
-        <strong style="color:#0d47a1;">🎬 فيديو قصير تعريفي عن البرنامج</strong>
+        <strong style="color:#0b2545;">🎬 فيديو قصير تعريفي عن البرنامج</strong>
         <div id="promoVideoPlayerWrap" style="display:grid;gap:8px;"></div>
       </div>
     </div>
@@ -1137,12 +1272,12 @@
       </div>
       <div class="two-cols">
         <div class="pending-item">
-          <strong style="color:#0d47a1;">🌐 1) اختصار ويب سريع</strong>
+          <strong style="color:#0b2545;">🌐 1) اختصار ويب سريع</strong>
           <p class="ad-meta">إضافة أيقونة «سوق سوريا» مباشرة إلى الشاشة الرئيسية دون تحميل ملفات إضافية.</p>
           <button type="button" class="btn" id="installWebShortcutBtn">🌐 تثبيت كاختصار ويب</button>
         </div>
         <div class="pending-item">
-          <strong style="color:#0d47a1;">📦 2) تثبيت تطبيق أندرويد (APK)</strong>
+          <strong style="color:#0b2545;">📦 2) تثبيت تطبيق أندرويد (APK)</strong>
           <p class="ad-meta" id="apkStatusText">تحميل وتثبيت ملف APK المباشر على هواتف أندرويد.</p>
           <div id="apkActionWrap"></div>
         </div>
@@ -1167,14 +1302,14 @@
       </div>
       <div id="paymentNoticeBox" class="unified-payment-cell" style="display:none;">
         <div class="payment-filter-bar">
-          <span style="font-size:0.84rem;font-weight:800;color:#0d47a1;">💳 وسيلة الدفع:</span>
+          <span style="font-size:0.84rem;font-weight:800;color:#0b2545;">💳 وسيلة الدفع:</span>
           <select id="paymentMethodFilterSelect" class="payment-filter-select" aria-label="فلترة طريقة الدفع">
             <option value="sham_cash">🟢 شام كاش (Sham Cash)</option>
             <option value="bank_card">💳 البطاقة البنكية (Bank Card)</option>
           </select>
         </div>
         <div class="payment-single-value-box">
-          <span class="ad-meta" id="paymentChoiceDetails" style="font-weight:800;color:#0f2942;"></span>
+          <span class="ad-meta" id="paymentChoiceDetails" style="font-weight:800;color:#0b2239;"></span>
           <button type="button" class="btn" id="copyPaymentInfoBtn">📋 نسخ</button>
         </div>
       </div>
@@ -1215,7 +1350,7 @@
         </div>
 
         <div id="storeOpeningExtraBox" class="pending-item" style="display:none;">
-          <strong style="color:#0d47a1;">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
+          <strong style="color:#0b2545;">🏪 تفاصيل افتتاح المتجر / المعرض</strong>
           <div class="two-cols">
             <div class="field-group">
               <label class="field-label" for="storeNameInput">اسم المتجر أو النشاط</label>
@@ -1379,14 +1514,14 @@
         <p class="ad-meta">اختر وسيلة الدفع من القائمة المنسدلة أدناه لنسخ البيانات أو التواصل مع الإدارة:</p>
         <div class="unified-payment-cell">
           <div class="payment-filter-bar">
-            <span style="font-size:0.84rem;font-weight:800;color:#0d47a1;">💳 وسيلة الدفع:</span>
+            <span style="font-size:0.84rem;font-weight:800;color:#0b2545;">💳 وسيلة الدفع:</span>
             <select id="pkgPaymentFilterSelect" class="payment-filter-select" aria-label="فلترة طريقة الدفع في الباقات">
               <option value="sham_cash">🟢 شام كاش (Sham Cash)</option>
               <option value="bank_card">💳 البطاقة البنكية (Bank Card)</option>
             </select>
           </div>
           <div class="payment-single-value-box">
-            <span class="ad-meta" id="pkgSelectedMethodInfo" style="font-weight:800;color:#0f2942;"></span>
+            <span class="ad-meta" id="pkgSelectedMethodInfo" style="font-weight:800;color:#0b2239;"></span>
             <button type="button" class="btn" id="pkgCopyPaymentBtn">📋 نسخ</button>
           </div>
         </div>
@@ -1411,7 +1546,7 @@
         <div class="status-msg" id="adminLoginMsg"></div>
 
         <div id="recoveryCodeBox" class="pending-item" style="display:none;">
-          <strong style="color:#0d47a1;">📲 إرسال رمز الاستعادة إلى واتساب وتلغرام</strong>
+          <strong style="color:#0b2545;">📲 إرسال رمز الاستعادة إلى واتساب وتلغرام</strong>
           <p class="ad-meta" id="recoveryCodeInfo"></p>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <a class="btn" id="sendRecoveryWhatsappLink" target="_blank" rel="noopener">💬 إرسال لواتساب رقمي</a>
@@ -1454,7 +1589,7 @@
           <button type="button" class="btn btn-soft" id="resetAdminPassBtn">↩️ استعادة الكلمة الافتراضية (2991)</button>
 
           <div class="pending-item">
-            <strong style="color:#0d47a1;">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
+            <strong style="color:#0b2545;">🛡️ تنبيه التحديث الرسمي (اختصار / APK)</strong>
             <div class="two-cols">
               <div class="field-group">
                 <label class="field-label" for="updateAlertEnabledSelect">حالة تنبيه التحديث للمستخدمين</label>
@@ -1479,7 +1614,7 @@
           </div>
 
           <div class="pending-item">
-            <strong style="color:#0d47a1;">💳 التحكم بميزة الدفع والنشر المجاني</strong>
+            <strong style="color:#0b2545;">💳 التحكم بميزة الدفع والنشر المجاني</strong>
             <div class="field-group">
               <label class="field-label" for="paymentEnabledSelect">وضع النشر والدفع للجمهور</label>
               <select class="select" id="paymentEnabledSelect">
@@ -1525,7 +1660,7 @@
           <button type="button" class="btn" id="saveSettingsBtn">💾 حفظ الإعدادات والأمان</button>
 
           <div class="pending-item">
-            <strong style="color:#0d47a1;">🗄️ النسخ الاحتياطي وتوافق «الخزنة»</strong>
+            <strong style="color:#0b2545;">🗄️ النسخ الاحتياطي وتوافق «الخزنة»</strong>
             <p class="ad-meta">صدّر نسخة احتياطية كاملة (JSON) لحفظها في «الخزنة» أو استعد نسخة سابقة دون التأثير على تحديثات الخزنة المستقبلية.</p>
             <div style="display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn" id="exportVaultBackupBtn">⬇️ تصدير نسخة الخزنة (JSON)</button>
@@ -1552,28 +1687,61 @@
         '<polygon points="12.8,4.7 13.15,5.65 14.15,5.65 13.35,6.25 13.65,7.2 12.8,6.6 11.95,7.2 12.25,6.25 11.45,5.65 12.45,5.65" fill="#CE1126"/>' +
         "</svg>";
 
+      const FEATURED_HEX_LAYER_SVG =
+        '<div class="hex-bg-layer" aria-hidden="true">' +
+        '<svg class="hex-bg-svg" viewBox="0 0 360 260" preserveAspectRatio="xMidYMid slice">' +
+        '<polygon points="58,18 98,41 98,87 58,110 18,87 18,41" fill="none" stroke="#b67b14" stroke-width="2.2"/>' +
+        '<polygon points="304,34 342,56 342,100 304,122 266,100 266,56" fill="none" stroke="#0b2545" stroke-width="2"/>' +
+        '<polygon points="184,158 232,186 232,242 184,270 136,242 136,186" fill="rgba(255,255,255,0.28)" stroke="#b67b14" stroke-width="2.4"/>' +
+        "</svg></div>";
+
+      const FEATURED_STAR_HEX_ICON =
+        '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+        '<path d="M12 2l2.9 6.1L22 9l-5.2 4.8L18.1 21 12 17.6 5.9 21l1.3-7.2L2 9l7.1-.9L12 2z"/>' +
+        "</svg>";
+
       (function setupPwaAssets() {
         try {
           const canvas = document.createElement("canvas");
           canvas.width = 512;
           canvas.height = 512;
           const ctx = canvas.getContext("2d");
-          ctx.fillStyle = "#e1f5fe";
+
+          const bgGrad = ctx.createLinearGradient(0, 0, 512, 512);
+          bgGrad.addColorStop(0, "#0b2545");
+          bgGrad.addColorStop(0.55, "#134074");
+          bgGrad.addColorStop(1, "#1e6091");
+          ctx.fillStyle = bgGrad;
           ctx.fillRect(0, 0, 512, 512);
 
           ctx.save();
-          ctx.strokeStyle = "#1565c0";
-          ctx.lineWidth = 22;
+          ctx.strokeStyle = "rgba(246, 196, 83, 0.35)";
+          ctx.lineWidth = 8;
+          ctx.beginPath();
+          for (let i = 0; i < 6; i++) {
+            const a = (i * Math.PI) / 3 - Math.PI / 6;
+            const px = 256 + Math.cos(a) * 218;
+            const py = 248 + Math.sin(a) * 218;
+            if (i === 0) ctx.moveTo(px, py);
+            else ctx.lineTo(px, py);
+          }
+          ctx.closePath();
+          ctx.stroke();
+          ctx.restore();
+
+          ctx.save();
+          ctx.strokeStyle = "#f6c453";
+          ctx.lineWidth = 24;
           ctx.lineCap = "round";
           ctx.beginPath();
-          ctx.arc(256, 128, 66, Math.PI, 0, false);
+          ctx.arc(256, 136, 64, Math.PI, 0, false);
           ctx.stroke();
           ctx.restore();
 
           const bx = 92;
-          const by = 132;
+          const by = 140;
           const bw = 328;
-          const bh = 220;
+          const bh = 216;
           const radius = 34;
 
           ctx.save();
@@ -1625,17 +1793,17 @@
           ctx.restore();
 
           ctx.save();
-          ctx.strokeStyle = "#1565c0";
-          ctx.lineWidth = 10;
+          ctx.strokeStyle = "#f6c453";
+          ctx.lineWidth = 12;
           ctx.beginPath();
           ctx.roundRect(bx, by, bw, bh, radius);
           ctx.stroke();
           ctx.restore();
 
-          ctx.fillStyle = "#0d47a1";
-          ctx.font = "bold 62px Tahoma, Arial, sans-serif";
+          ctx.fillStyle = "#ffe699";
+          ctx.font = "bold 60px Tahoma, Arial, sans-serif";
           ctx.textAlign = "center";
-          ctx.fillText("سوق سوريا", 256, 435);
+          ctx.fillText("سوق سوريا", 256, 438);
 
           const iconDataUrl = canvas.toDataURL("image/png");
           const appleLink = document.getElementById("appleTouchIcon");
@@ -1646,8 +1814,8 @@
             short_name: "سوق سوريا",
             start_url: window.location.href.split("#")[0].split("?")[0],
             display: "standalone",
-            background_color: "#e1f5fe",
-            theme_color: "#1565c0",
+            background_color: "#0b2545",
+            theme_color: "#0b2545",
             icons: [
               { src: iconDataUrl, sizes: "192x192", type: "image/png" },
               { src: iconDataUrl, sizes: "512x512", type: "image/png" }
@@ -1816,11 +1984,15 @@
         const followBtn = document.getElementById("followPlatformBtn");
         if (likeBtn) {
           likeBtn.classList.toggle("active-reacted", Boolean(s.liked));
-          likeBtn.innerHTML = "👍 المعجبون (<span id='likesCount'>" + Number(s.likes || 0).toLocaleString() + "</span>)";
+          likeBtn.innerHTML =
+            '<svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M2 21h4V9H2v12zm22-11c0-1.1-.9-2-2-2h-6.31l.95-4.57.03-.32c0-.41-.17-.79-.44-1.06L14.17 1 7.59 7.59C7.22 7.95 7 8.45 7 9v10c0 1.1.9 2 2 2h9c.83 0 1.54-.5 1.84-1.22l3.02-7.05c.09-.23.14-.47.14-.73v-2z"/></svg>' +
+            "المعجبون (<span id='likesCount'>" + Number(s.likes || 0).toLocaleString() + "</span>)";
         }
         if (followBtn) {
           followBtn.classList.toggle("active-reacted", Boolean(s.followed));
-          followBtn.innerHTML = "👥 المتابعون (<span id='followersCount'>" + Number(s.followers || 0).toLocaleString() + "</span>)";
+          followBtn.innerHTML =
+            '<svg class="ui-ico" viewBox="0 0 24 24" fill="currentColor"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>' +
+            "المتابعون (<span id='followersCount'>" + Number(s.followers || 0).toLocaleString() + "</span>)";
         }
       }
 
@@ -2469,13 +2641,17 @@
               ? '<button type="button" class="btn" data-edit-my-ad="' + escapeHtml(ad.id) + '">✏️ تعديل</button>'
               : "";
 
+            const badgeHtml = ad.featured
+              ? '<span class="hex-star-badge">' + FEATURED_STAR_HEX_ICON + " مميز • " + escapeHtml(ad.offerType || "بيع") + "</span>"
+              : '<span class="tag-pill">' + escapeHtml(ad.offerType || "بيع") + "</span>";
+
             return (
               '<article class="ad-card' + (ad.featured ? " featured-card" : "") + '">' +
+              (ad.featured ? FEATURED_HEX_LAYER_SVG : "") +
               '<div class="ad-media-wrap" data-open-details="' + escapeHtml(ad.id) + '">' +
               mediaHtml +
               '<div class="card-badges-top">' +
-              '<span class="tag-pill ' + (ad.featured ? "tag-featured" : "") + '">' +
-              (ad.featured ? "⭐ مميز • " : "") + escapeHtml(ad.offerType || "بيع") + "</span>" +
+              badgeHtml +
               '<button type="button" class="fav-btn ' + (isFav ? "is-fav" : "") + '" data-toggle-fav="' + escapeHtml(ad.id) + '" title="حفظ في المفضلة">♥</button>' +
               "</div>" +
               "</div>" +
