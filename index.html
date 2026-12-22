@@ -1677,6 +1677,8 @@
 
   <script>
     (function () {
+      const OFFICIAL_APP_URL = "https://ahmadalshlabi.neocities.org/";
+
       const SYRIA_NEW_FLAG_SVG =
         '<svg width="19" height="13" viewBox="0 0 18 12" aria-label="علم سوريا" style="border-radius:2px;flex-shrink:0;">' +
         '<rect width="18" height="4" y="0" fill="#007A3D"/>' +
@@ -1812,7 +1814,7 @@
           const manifestObj = {
             name: "سوق سوريا",
             short_name: "سوق سوريا",
-            start_url: window.location.href.split("#")[0].split("?")[0],
+            start_url: OFFICIAL_APP_URL,
             display: "standalone",
             background_color: "#0b2545",
             theme_color: "#0b2545",
@@ -2797,7 +2799,7 @@
         });
         if (!ad) return;
         const priceSummary = formatPriceSummaryText(ad);
-        const pageUrl = window.location.href.split("#")[0].split("?")[0] + "#ad-" + encodeURIComponent(ad.id);
+        const pageUrl = OFFICIAL_APP_URL + "#ad-" + encodeURIComponent(ad.id);
         const shareText =
           "شاهد هذا العرض على منصة سوق سوريا: " +
           ad.title +
@@ -2898,7 +2900,7 @@
 
       document.getElementById("refreshWebShortcutBtn").addEventListener("click", function () {
         showToast("جاري تحديث النسخة من الخادم...");
-        const cleanUrl = window.location.href.split("#")[0].split("?")[0] + "?v=" + Date.now();
+        const cleanUrl = OFFICIAL_APP_URL + "?v=" + Date.now();
         window.location.replace(cleanUrl);
       });
 
@@ -3141,7 +3143,7 @@
       });
 
       document.getElementById("sharePlatformBtn").addEventListener("click", function () {
-        const baseUrl = window.location.href.split("#")[0].split("?")[0];
+        const baseUrl = OFFICIAL_APP_URL;
         const text =
           "تعرّف على منصة «سوق سوريا» للبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم:";
         openShareDialog("📤 مشاركة تطبيق سوق سوريا", text, baseUrl);
