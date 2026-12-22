@@ -103,7 +103,6 @@
     .btn-soft.active-tab { background: var(--btn-blue); color: #ffffff; }
     .btn-danger { background: var(--danger); color: #ffffff; }
     .btn-close { background: var(--btn-blue); color: #ffffff; width: 36px; height: 36px; border-radius: 11px; font-size: 1.25rem; padding: 0; flex-shrink: 0; }
-    .ui-ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; }
 
     .social-top-strip {
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(235, 245, 255, 0.92) 100%);
@@ -210,6 +209,7 @@
       padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
     }
 
+    /* شارة المنشور المميز السداسية المدمجة مع لمعة ذهبية داخلية آمنة */
     .hex-star-badge {
       position: relative;
       background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
@@ -225,17 +225,54 @@
       gap: 6px;
       max-width: calc(100% - 46px);
       overflow: hidden;
+      isolation: isolate;
       white-space: nowrap;
+    }
+
+    .hex-star-badge::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(115deg, transparent 20%, rgba(255, 248, 214, 0.48) 50%, transparent 80%);
+      transform: translateX(-140%);
+      animation: hexSafeShimmer 3.2s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .hex-star-badge > * { position: relative; z-index: 1; }
+
+    @keyframes hexSafeShimmer {
+      0%, 55% { transform: translateX(-140%); }
+      100% { transform: translateX(140%); }
     }
 
     .hex-real-thumb {
       position: relative; width: 26px; height: 26px; flex-shrink: 0;
       clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
       background: #ffe699; overflow: hidden; display: inline-grid; place-items: center;
+      animation: hexBadgePulse 3.2s ease-in-out infinite;
+      transform-origin: center;
     }
     .hex-real-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hex-real-fallback { display: none; width: 100%; height: 100%; place-items: center; background: #0b2545; color: #ffe699; font-size: 0.85rem; }
-    .hex-star-slot { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+    .hex-star-slot {
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+      animation: hexStarGlow 2.4s ease-in-out infinite;
+      transform-origin: center;
+    }
+
+    @keyframes hexBadgePulse {
+      0%, 70%, 100% { transform: scale(1); }
+      85% { transform: scale(1.06); }
+    }
+
+    @keyframes hexStarGlow {
+      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 0 rgba(255, 213, 100, 0)); }
+      50% { transform: scale(1.12); filter: drop-shadow(0 0 5px rgba(255, 213, 100, 0.85)); }
+    }
+
     .hex-badge-label { overflow: hidden; text-overflow: ellipsis; }
 
     .fav-btn {
@@ -643,7 +680,6 @@
         favs: "souq_syria_favs_v11",
         settings: "souq_syria_settings_v11",
         social: "souq_syria_social_v11",
-        myAds: "souq_syria_my_ads_v11",
         ownerNav: "souq_syria_owner_nav_v11"
       };
 
