@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="سوق سوريا" />
   <meta name="description" content="سوق سوريا - منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم للمغتربين." />
   <link id="dynamicManifest" rel="manifest" href="" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="appleTouchIcon" rel="apple-mobile-web-app-icon" href="" />
   <title>سوق سوريا | منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر</title>
   <style>
     :root {
@@ -44,7 +44,7 @@
         linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 92px;
+      padding-bottom: 118px;
       line-height: 1.45;
     }
 
@@ -127,12 +127,11 @@
     .hero-compact h1 { font-size: 0.96rem; color: var(--navy-deep); font-weight: 900; }
     .hero-compact p { font-size: 0.77rem; color: var(--text-muted); }
 
-    .hero-inline-icons { display: flex; align-items: center; gap: 7px; overflow-x: auto; scrollbar-width: none; }
-    .hero-inline-icons::-webkit-scrollbar { display: none; }
+    .hero-inline-icons { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
     .mini-badge {
       background: linear-gradient(180deg, #ffffff 0%, #dceeff 100%); border: 1px solid #8ab8e8;
       border-radius: 999px; padding: 4px 10px; font-size: 0.71rem; font-weight: 800; color: var(--navy-deep);
-      white-space: nowrap; flex-shrink: 0;
+      white-space: nowrap;
     }
     .mini-badge.free-badge { background: linear-gradient(180deg, #f3fff6 0%, #cef3d8 100%); border-color: #66bb6a; color: #14532d; }
     .mini-badge.warn-badge { background: #fff3cd; border-color: #e0a800; color: #664d03; }
@@ -151,7 +150,7 @@
     }
     .textarea { min-height: 82px; }
 
-    .categories-bar { display: flex; gap: 8px; overflow-x: auto; padding: 11px 2px 4px; scrollbar-width: none; }
+    .categories-bar { display: flex; gap: 8px; overflow-x: auto; padding: 11px 4px 6px; scrollbar-width: none; }
     .categories-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
       background: linear-gradient(180deg, #ffffff 0%, #e4f0fd 100%); color: var(--navy-deep);
@@ -187,7 +186,7 @@
     }
 
     .ad-media-wrap {
-      position: relative; height: 176px; flex-shrink: 0;
+      position: relative; height: 192px; flex-shrink: 0;
       background: linear-gradient(145deg, #c6d8ea 0%, #aebfd1 100%);
       display: grid; place-items: center; overflow: hidden; cursor: pointer;
     }
@@ -195,51 +194,40 @@
     .ad-placeholder-icon { font-size: 44px; }
 
     .card-badges-top {
-      position: absolute; top: 10px; right: 10px; left: 10px;
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      position: absolute; top: 8px; right: 8px; left: 8px;
+      display: flex; justify-content: space-between; align-items: center; gap: 6px;
       pointer-events: none; z-index: 2;
     }
     .tag-pill {
-      background: linear-gradient(180deg, #3c5468 0%, #263847 100%); color: #ffffff;
-      padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
+      background: rgba(38, 56, 71, 0.9); color: #ffffff;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
     }
 
     .hex-star-badge {
-      position: relative; background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
-      color: #ffe699; border: 1.5px solid #ffd564; padding: 4px 10px 4px 6px;
-      border-radius: 999px; font-size: 0.72rem; font-weight: 900;
-      display: inline-flex; align-items: center; gap: 6px; max-width: calc(100% - 46px);
-      overflow: hidden; isolation: isolate; white-space: nowrap;
+      position: relative; background: rgba(11, 37, 69, 0.92);
+      color: #ffe699; border: 1.5px solid #ffd564; padding: 3px 8px 3px 5px;
+      border-radius: 999px; font-size: 0.7rem; font-weight: 900;
+      display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 44px);
+      overflow: hidden; white-space: nowrap;
     }
-    .hex-star-badge::before {
-      content: ""; position: absolute; inset: 0;
-      background: linear-gradient(115deg, transparent 20%, rgba(255, 248, 214, 0.48) 50%, transparent 80%);
-      transform: translateX(-140%); animation: hexSafeShimmer 3.2s ease-in-out infinite; pointer-events: none; z-index: 0;
-    }
-    .hex-star-badge > * { position: relative; z-index: 1; }
-    @keyframes hexSafeShimmer { 0%, 55% { transform: translateX(-140%); } 100% { transform: translateX(140%); } }
     .hex-real-thumb {
-      width: 26px; height: 26px; flex-shrink: 0;
+      width: 22px; height: 22px; flex-shrink: 0;
       clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
       background: #ffe699; overflow: hidden; display: inline-grid; place-items: center;
-      animation: hexBadgePulse 3.2s ease-in-out infinite;
     }
     .hex-real-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .hex-real-fallback { display: none; width: 100%; height: 100%; place-items: center; background: #0b2545; color: #ffe699; font-size: 0.85rem; }
-    .hex-star-slot { display: inline-flex; animation: hexStarGlow 2.4s ease-in-out infinite; }
-    @keyframes hexBadgePulse { 0%, 70%, 100% { transform: scale(1); } 85% { transform: scale(1.06); } }
-    @keyframes hexStarGlow { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.12); } }
+    .hex-real-fallback { display: none; width: 100%; height: 100%; place-items: center; background: #0b2545; color: #ffe699; font-size: 0.8rem; }
     .hex-badge-label { overflow: hidden; text-overflow: ellipsis; }
 
     .fav-btn {
-      pointer-events: auto; background: #ffffff; border: 1.5px solid #8ab8e8; color: #546e7a;
-      width: 36px; height: 36px; border-radius: 50%; cursor: pointer; font-size: 1.05rem;
+      pointer-events: auto; background: rgba(255, 255, 255, 0.95); border: 1.5px solid #8ab8e8; color: #546e7a;
+      width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem;
       display: grid; place-items: center; flex-shrink: 0;
     }
     .fav-btn.is-fav { color: #d32f2f; border-color: #d32f2f; background: #fff5f5; }
 
     .ad-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; }
-    .ad-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--text-muted); gap: 6px; }
+    .ad-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--text-muted); gap: 6px; flex-wrap: wrap; }
     .ad-title { font-size: 1rem; font-weight: 900; color: var(--navy-deep); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ad-desc { font-size: 0.83rem; color: #2f4356; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
     .ad-price-row { display: flex; flex-direction: column; gap: 2px; padding-top: 2px; }
@@ -266,11 +254,12 @@
       position: fixed; bottom: 0; left: 0; right: 0;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(227, 240, 254, 0.98) 100%);
       border-top: 2px solid #7fb0e0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 6px 8px; z-index: 40;
+      box-shadow: 0 -6px 20px rgba(11, 37, 69, 0.12);
     }
     .bottom-nav.owner-nav { grid-template-columns: repeat(4, 1fr); }
     .nav-btn {
-      background: transparent; border: none; color: var(--navy-mid); font-size: 0.8rem; font-weight: 800;
-      padding: 5px 4px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
+      background: transparent; border: none; color: var(--navy-mid); font-size: 0.78rem; font-weight: 800;
+      padding: 6px 4px; border-radius: 12px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px;
     }
     .nav-btn.active, .nav-btn:hover { background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%); color: #ffe699; }
 
@@ -634,13 +623,13 @@
       };
 
       const STORAGE = {
-        ads: "souq_syria_ads_v14",
-        favs: "souq_syria_favs_v14",
-        settings: "souq_syria_settings_v14",
-        social: "souq_syria_social_v14",
-        myAds: "souq_syria_my_ads_v14",
-        ownerNav: "souq_syria_owner_nav_v14",
-        schemaCols: "souq_syria_ads_cols_v14"
+        ads: "souq_syria_ads_v15",
+        favs: "souq_syria_favs_v15",
+        settings: "souq_syria_settings_v15",
+        social: "souq_syria_social_v15",
+        myAds: "souq_syria_my_ads_v15",
+        ownerNav: "souq_syria_owner_nav_v15",
+        schemaCols: "souq_syria_ads_cols_v15"
       };
 
       const OPTIONAL_COLS = ["price_syp", "price_note", "video_url", "map_url", "featured", "status"];
@@ -831,8 +820,7 @@
               '<img src="' + escapeHtml(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';" />' +
               '<span class="hex-real-fallback">' + getCatIcon(ad.category) + '</span>' +
             '</span>' +
-            '<span class="hex-star-slot">⭐</span>' +
-            '<span class="hex-badge-label">مميز • ' + escapeHtml(ad.offerType || "بيع") + '</span>' +
+            '<span class="hex-badge-label">⭐ مميز</span>' +
           '</span>'
         );
       }
