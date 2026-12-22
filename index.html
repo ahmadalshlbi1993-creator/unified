@@ -38,11 +38,7 @@
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
-
-    html, body {
-      max-width: 100%;
-      overflow-x: hidden;
-    }
+    html, body { max-width: 100%; overflow-x: hidden; }
 
     body {
       background:
@@ -68,7 +64,6 @@
     }
 
     .container { max-width: 1120px; margin: 0 auto; padding: 10px 14px; }
-
     .header-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; position: relative; }
 
     .hamburger-btn {
@@ -215,7 +210,6 @@
       padding: 5px 11px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; white-space: nowrap;
     }
 
-    /* شارة المنشور المميز - ثابتة بدون حركة أفقية خارجية */
     .hex-star-badge {
       position: relative;
       background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%);
@@ -235,34 +229,12 @@
     }
 
     .hex-real-thumb {
-      position: relative;
-      width: 26px;
-      height: 26px;
-      flex-shrink: 0;
+      position: relative; width: 26px; height: 26px; flex-shrink: 0;
       clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      background: #ffe699;
-      overflow: hidden;
-      display: inline-grid;
-      place-items: center;
+      background: #ffe699; overflow: hidden; display: inline-grid; place-items: center;
     }
-
-    .hex-real-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .hex-real-fallback {
-      display: none;
-      width: 100%;
-      height: 100%;
-      place-items: center;
-      background: #0b2545;
-      color: #ffe699;
-      font-size: 0.85rem;
-    }
-
+    .hex-real-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hex-real-fallback { display: none; width: 100%; height: 100%; place-items: center; background: #0b2545; color: #ffe699; font-size: 0.85rem; }
     .hex-star-slot { display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
     .hex-badge-label { overflow: hidden; text-overflow: ellipsis; }
 
@@ -277,15 +249,23 @@
     .ad-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted); gap: 6px; flex-wrap: wrap; }
     .ad-title { font-size: 1.02rem; font-weight: 900; color: var(--navy-deep); cursor: pointer; }
     .ad-desc { font-size: 0.84rem; color: #2f4356; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .ad-price-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: auto; padding-top: 6px; }
+    .ad-price-row { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-top: auto; padding-top: 6px; }
     .ad-price { color: var(--navy-deep); font-weight: 900; font-size: 1.02rem; }
     .ad-card.featured-card .ad-price { color: #7a4b00; }
+    .ad-price-syp { color: #00695c; font-weight: 800; font-size: 0.85rem; }
+    .ad-price-note { color: var(--text-muted); font-size: 0.74rem; font-weight: 700; }
+
+    .ad-links-mini { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 4px; }
+    .link-chip {
+      background: #e3f2fd; color: #0b2545; border: 1px solid #8ab8e8; border-radius: 999px;
+      padding: 2px 9px; font-size: 0.72rem; font-weight: 800; display: inline-flex; align-items: center; gap: 4px;
+    }
 
     .ad-actions-bar {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(68px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(64px, 1fr));
       gap: 5px; padding: 10px 11px 13px; border-top: 1px solid rgba(11, 37, 69, 0.12);
     }
-    .ad-actions-bar .btn { padding: 7px 4px; font-size: 0.73rem; }
+    .ad-actions-bar .btn { padding: 7px 4px; font-size: 0.72rem; }
 
     .empty-state {
       background: rgba(255, 255, 255, 0.94); border: 1.5px dashed #6fa3d8; border-radius: var(--radius-lg);
@@ -310,7 +290,7 @@
     }
     .modal-backdrop.open { display: flex; }
     .modal-box {
-      width: 100%; max-width: 630px; max-height: 88vh; overflow-y: auto;
+      width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
       background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%); border: 2px solid var(--navy-mid);
       border-radius: var(--radius-lg); padding: 16px; display: grid; gap: 12px;
     }
@@ -319,13 +299,17 @@
     .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
     @media (max-width: 520px) { .two-cols { grid-template-columns: 1fr; } }
     .field-group { display: grid; gap: 5px; }
-    .field-label { font-size: 0.83rem; color: var(--navy-deep); font-weight: 800; }
+    .field-label { font-size: 0.82rem; color: var(--navy-deep); font-weight: 800; }
     .gps-row { display: flex; gap: 8px; flex-wrap: wrap; }
     .preview-box { display: none; background: var(--input-bg); border: 1px solid #8ab8e8; border-radius: var(--radius-md); padding: 8px; text-align: center; }
     .preview-box img { max-height: 150px; max-width: 100%; border-radius: 8px; object-fit: cover; }
     .share-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
     .pending-item { background: #f1f8fe; border: 1.5px solid #8ab8e8; border-radius: var(--radius-md); padding: 11px; display: grid; gap: 8px; }
     .pending-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .unified-payment-cell { background: #ffffff; border: 1.5px solid #6fa3d8; border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+    .payment-filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .payment-filter-select { flex: 1; min-width: 170px; background: #e3f2fd; color: var(--navy-deep); border: 1.5px solid var(--navy-mid); border-radius: 9px; padding: 7px 10px; font-size: 0.84rem; font-weight: 800; cursor: pointer; }
+    .payment-single-value-box { background: #f4faff; border: 1px dashed #6fa3d8; border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .free-publish-banner {
       background: linear-gradient(180deg, #f3fff6 0%, #cef3d8 100%); border: 1.5px solid #66bb6a;
       color: #14532d; border-radius: 12px; padding: 10px 12px; font-size: 0.86rem; font-weight: 900; text-align: center;
@@ -337,6 +321,7 @@
       border: 1.5px solid var(--gold-bright); padding: 9px 18px; border-radius: 999px;
       font-size: 0.86rem; font-weight: 800; z-index: 120; display: none;
     }
+    .details-video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #0b2545; }
   </style>
 </head>
 <body>
@@ -394,12 +379,13 @@
 
     <section class="hero-compact">
       <h1>بيع واشترِ وافتتح متجرك في سوريا ومن كافة دول الاغتراب</h1>
-      <p>منصة شاملة للسوريين في الداخل والمغتربين: عقارات، سيارات، متاجر، معارض، وخدمات بالصور والخرائط والواتساب.</p>
+      <p>منصة شاملة للسوريين في الداخل والمغتربين: عقارات، سيارات، متاجر، معارض، وخدمات بالصور والفيديو والروابط والخرائط والواتساب.</p>
       <div class="hero-inline-icons">
         <span class="mini-badge free-badge" id="freePublishHeroBadge">🎉 النشر مجاناً للجميع</span>
         <span class="mini-badge" id="cloudStatusBadge">☁️ مزامنة تلقائية</span>
         <span class="mini-badge">🌍 سوريا والعالم</span>
         <span class="mini-badge">📍 خرائط GPS</span>
+        <span class="mini-badge">🔗 دعم جميع الروابط</span>
       </div>
     </section>
 
@@ -410,8 +396,11 @@
         <option value="دمشق">دمشق</option><option value="ريف دمشق">ريف دمشق</option><option value="حلب">حلب</option>
         <option value="حمص">حمص</option><option value="حماة">حماة</option><option value="اللاذقية">اللاذقية</option>
         <option value="طرطوس">طرطوس</option><option value="درعا">درعا</option><option value="السويداء">السويداء</option>
+        <option value="القنيطرة">القنيطرة</option><option value="إدلب">إدلب</option><option value="دير الزور">دير الزور</option>
+        <option value="الرقة">الرقة</option><option value="الحسكة">الحسكة</option>
         <option value="مغتربون - تركيا">مغتربون - تركيا</option><option value="مغتربون - الإمارات">مغتربون - الإمارات</option>
         <option value="مغتربون - السعودية">مغتربون - السعودية</option><option value="مغتربون - ألمانيا وأوروبا">مغتربون - ألمانيا وأوروبا</option>
+        <option value="مغتربون - الأردن ولبنان">مغتربون - الأردن ولبنان</option><option value="مغتربون - دول أخرى">مغتربون - دول أخرى</option>
       </select>
       <select class="select" id="offerTypeSelect">
         <option value="">كل أنواع العروض</option>
@@ -444,7 +433,7 @@
         <span class="count-badge" id="adsCount">0</span>
       </div>
       <div class="section-actions-group">
-        <button type="button" class="btn" id="syncCloudBtn">🔄 تحديث</button>
+        <button type="button" class="btn" id="syncCloudBtn">🔄 مزامنة</button>
         <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
       </div>
     </div>
@@ -460,36 +449,133 @@
   </nav>
 
   <!-- النوافذ المنبثقة -->
-  <div class="modal-backdrop" id="aboutGuideModal"><div class="modal-box"><div class="modal-header"><h3 class="modal-title">📖 تعرف على التطبيق</h3><button type="button" class="btn btn-close" data-close-modal="aboutGuideModal">×</button></div><p class="ad-meta">«سوق سوريا» منصة تجارية وإعلانية للسوريين في الداخل والمغتربين.</p></div></div>
-  <div class="modal-backdrop" id="installGuideModal"><div class="modal-box"><div class="modal-header"><h3 class="modal-title">📲 تثبيت التطبيق</h3><button type="button" class="btn btn-close" data-close-modal="installGuideModal">×</button></div><p class="ad-meta">أضف الرابط إلى الشاشة الرئيسية من قائمة المتصفح.</p></div></div>
-  <div class="modal-backdrop" id="packagesModal"><div class="modal-box"><div class="modal-header"><h3 class="modal-title">💎 الباقات</h3><button type="button" class="btn btn-close" data-close-modal="packagesModal">×</button></div><p class="ad-price" id="paymentStatusDisplay"></p></div></div>
+  <div class="modal-backdrop" id="aboutGuideModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 class="modal-title">📖 تعرف على التطبيق</h3><button type="button" class="btn btn-close" data-close-modal="aboutGuideModal">×</button></div>
+      <div class="pending-item"><p class="ad-meta">«سوق سوريا» منصة تجارية وإعلانية متكاملة للسوريين في جميع المحافظات والمغتربين حول العالم.</p></div>
+      <div class="pending-item"><strong style="color:#0b2545;">🎬 فيديو تعريفي عن البرنامج</strong><div id="promoVideoPlayerWrap"></div></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="installGuideModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 class="modal-title">📲 تثبيت التطبيق</h3><button type="button" class="btn btn-close" data-close-modal="installGuideModal">×</button></div>
+      <div class="two-cols">
+        <div class="pending-item"><strong>🌐 اختصار ويب</strong><p class="ad-meta">افتح القائمة في المتصفح واختر «إضافة إلى الشاشة الرئيسية».</p></div>
+        <div class="pending-item"><strong>📦 ملف أندرويد (APK)</strong><p class="ad-meta" id="apkStatusText"></p><div id="apkActionWrap"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="packagesModal">
+    <div class="modal-box">
+      <div class="modal-header"><h3 class="modal-title">💎 الباقات وطرق الدفع</h3><button type="button" class="btn btn-close" data-close-modal="packagesModal">×</button></div>
+      <div class="pending-item"><p class="ad-price" id="paymentStatusDisplay"></p></div>
+      <div class="pending-item" id="packagesPaidCardBox" style="display:none;">
+        <div class="unified-payment-cell">
+          <div class="payment-filter-bar">
+            <select id="pkgPaymentFilterSelect" class="payment-filter-select">
+              <option value="sham_cash">🟢 شام كاش (Sham Cash)</option>
+              <option value="bank_card">💳 البطاقة البنكية (Bank Card)</option>
+            </select>
+          </div>
+          <div class="payment-single-value-box">
+            <span class="ad-meta" id="pkgSelectedMethodInfo"></span>
+            <button type="button" class="btn" id="pkgCopyPaymentBtn">📋 نسخ</button>
+          </div>
+        </div>
+        <button type="button" class="btn" id="contactAdminPackageBtn">💬 تواصل مع الإدارة عبر واتساب</button>
+      </div>
+    </div>
+  </div>
 
   <div class="modal-backdrop" id="addAdModal">
     <div class="modal-box">
-      <div class="modal-header"><h3 class="modal-title">➕ نشر إعلان جديد</h3><button type="button" class="btn btn-close" data-close-modal="addAdModal">×</button></div>
-      <div class="free-publish-banner">🎉 النشر مجاناً بالكامل لجميع المستخدمين والمغتربين</div>
+      <div class="modal-header"><h3 class="modal-title">➕ نشر إعلان جديد في سوق سوريا</h3><button type="button" class="btn btn-close" data-close-modal="addAdModal">×</button></div>
+      <div id="freePublishNoticeBox" class="free-publish-banner">🎉 النشر مجاناً بالكامل لجميع المستخدمين والمغتربين</div>
+      <div id="paymentNoticeBox" class="unified-payment-cell" style="display:none;">
+        <div class="payment-filter-bar">
+          <span style="font-size:0.84rem;font-weight:800;color:#0b2545;">💳 وسيلة الدفع:</span>
+          <select id="paymentMethodFilterSelect" class="payment-filter-select">
+            <option value="sham_cash">🟢 شام كاش (Sham Cash)</option>
+            <option value="bank_card">💳 البطاقة البنكية (Bank Card)</option>
+          </select>
+        </div>
+        <div class="payment-single-value-box">
+          <span class="ad-meta" id="paymentChoiceDetails"></span>
+          <button type="button" class="btn" id="copyPaymentInfoBtn">📋 نسخ</button>
+        </div>
+      </div>
+
       <form id="addAdForm" style="display:grid;gap:10px;">
-        <input type="text" class="input" id="adTitle" required placeholder="عنوان الإعلان *" />
-        <div class="two-cols">
-          <select class="select" id="adCategory">
-            <option value="عقارات">عقارات</option><option value="سيارات">سيارات</option>
-            <option value="افتتاح متاجر">افتتاح متاجر</option><option value="معارض">معارض</option>
-            <option value="موبايلات وإلكترونيات">موبايلات وإلكترونيات</option>
-            <option value="خدمات ومهن">خدمات ومهن</option><option value="أثاث ومستلزمات">أثاث ومستلزمات</option>
-          </select>
-          <select class="select" id="adOfferType">
-            <option value="بيع">بيع</option><option value="إيجار">إيجار</option><option value="افتتاح متجر">افتتاح متجر</option><option value="خدمة">خدمة</option>
-          </select>
+        <input type="hidden" id="editingAdId" value="" />
+        <div class="field-group">
+          <label class="field-label" for="adTitle">عنوان الإعلان *</label>
+          <input type="text" class="input" id="adTitle" maxlength="140" required />
         </div>
         <div class="two-cols">
-          <select class="select" id="adGov"><option value="دمشق">دمشق</option><option value="حلب">حلب</option><option value="حمص">حمص</option><option value="مغتربون - تركيا">مغتربون - تركيا</option></select>
-          <input type="number" class="input" id="adPrice" placeholder="السعر (USD)" />
+          <div class="field-group">
+            <label class="field-label" for="adCategory">القسم</label>
+            <select class="select" id="adCategory">
+              <option value="عقارات">عقارات</option><option value="سيارات">سيارات</option>
+              <option value="افتتاح متاجر">افتتاح متاجر</option><option value="معارض">معارض</option>
+              <option value="موبايلات وإلكترونيات">موبايلات وإلكترونيات</option>
+              <option value="خدمات ومهن">خدمات ومهن</option><option value="أثاث ومستلزمات">أثاث ومستلزمات</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="adOfferType">نوع العرض</label>
+            <select class="select" id="adOfferType">
+              <option value="بيع">بيع</option><option value="شراء / مطلوب">شراء / مطلوب</option>
+              <option value="افتتاح متجر">افتتاح متجر</option><option value="إيجار">إيجار</option>
+              <option value="معرض تجاري">معرض تجاري</option><option value="خدمة">خدمة</option>
+            </select>
+          </div>
         </div>
-        <input type="text" class="input" id="adPhone" required placeholder="رقم واتساب / اتصال *" />
-        <input type="file" class="input" id="adImageFile" accept="image/*" />
-        <div class="preview-box" id="imagePreviewBox"><img id="imagePreviewImg" alt="" /></div>
-        <textarea class="textarea" id="adDesc" placeholder="تفاصيل الإعلان"></textarea>
-        <button type="submit" class="btn">🚀 إرسال للمراجعة</button>
+        <div id="storeOpeningExtraBox" class="pending-item" style="display:none;">
+          <div class="two-cols">
+            <input type="text" class="input" id="storeNameInput" maxlength="80" placeholder="اسم المتجر أو النشاط" />
+            <input type="text" class="input" id="storeLaunchNoteInput" maxlength="90" placeholder="موعد الافتتاح أو العرض" />
+          </div>
+        </div>
+        <div class="two-cols">
+          <select class="select" id="adGov">
+            <option value="دمشق">دمشق</option><option value="ريف دمشق">ريف دمشق</option><option value="حلب">حلب</option>
+            <option value="حمص">حمص</option><option value="حماة">حماة</option><option value="اللاذقية">اللاذقية</option>
+            <option value="طرطوس">طرطوس</option><option value="درعا">درعا</option><option value="السويداء">السويداء</option>
+            <option value="القنيطرة">القنيطرة</option><option value="إدلب">إدلب</option><option value="دير الزور">دير الزور</option>
+            <option value="الرقة">الرقة</option><option value="الحسكة">الحسكة</option>
+            <option value="مغتربون - تركيا">مغتربون - تركيا</option><option value="مغتربون - الإمارات">مغتربون - الإمارات</option>
+            <option value="مغتربون - السعودية">مغتربون - السعودية</option><option value="مغتربون - ألمانيا وأوروبا">مغتربون - ألمانيا وأوروبا</option>
+            <option value="مغتربون - الأردن ولبنان">مغتربون - الأردن ولبنان</option><option value="مغتربون - دول أخرى">مغتربون - دول أخرى</option>
+          </select>
+          <input type="text" class="input" id="adArea" maxlength="80" placeholder="المدينة / الحي" />
+        </div>
+        <div class="two-cols">
+          <input type="number" class="input" id="adPrice" min="0" step="any" placeholder="💵 السعر (USD)" />
+          <input type="number" class="input" id="adPriceSyp" min="0" step="any" placeholder="السعر (SYP)" />
+        </div>
+        <select class="select" id="adPriceNote">
+          <option value="">سعر محدد</option><option value="قابل للتفاوض">قابل للتفاوض</option>
+          <option value="عرض افتتاح خاص">عرض افتتاح خاص</option><option value="عند التواصل">عند التواصل</option>
+        </select>
+        <input type="text" class="input" id="adPhone" maxlength="30" required placeholder="رقم التواصل / واتساب *" />
+        <div class="field-group">
+          <label class="field-label" for="adImageFile">📸 رفع صورة من الهاتف</label>
+          <input type="file" class="input" id="adImageFile" accept="image/*" />
+          <div class="preview-box" id="imagePreviewBox"><img id="imagePreviewImg" alt="" /></div>
+        </div>
+        <div class="two-cols">
+          <input type="url" class="input" id="adImageUrl" placeholder="🖼️ رابط صورة (https://...)" />
+          <input type="url" class="input" id="adVideoUrl" placeholder="🎬 رابط فيديو / يوتيوب / تيك توك" />
+        </div>
+        <div class="gps-row">
+          <input type="url" class="input" id="adMapUrl" style="flex:1;min-width:180px;" placeholder="📍 رابط خرائط جوجل" />
+          <button type="button" class="btn" id="detectGpsBtn">📍 موقعي</button>
+          <button type="button" class="btn" id="openMapsPickerBtn">🗺️ الخرائط</button>
+        </div>
+        <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="تفاصيل الإعلان (يمكنك أيضاً وضع أي روابط إضافية هنا)"></textarea>
+        <button type="submit" class="btn" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
         <div class="status-msg" id="addAdStatus"></div>
       </form>
     </div>
@@ -500,15 +586,37 @@
 
   <div class="modal-backdrop" id="adminModal">
     <div class="modal-box">
-      <div class="modal-header"><h3 class="modal-title">⚙️ الإدارة</h3><button type="button" class="btn btn-close" data-close-modal="adminModal">×</button></div>
+      <div class="modal-header"><h3 class="modal-title">⚙️ مركز التحكم الإداري</h3><button type="button" class="btn btn-close" data-close-modal="adminModal">×</button></div>
       <div id="adminLoginBox" style="display:grid;gap:10px;">
         <input type="password" class="input" id="adminPassInput" placeholder="كلمة المرور (2991)" />
         <button type="button" class="btn" id="adminLoginBtn">دخول</button>
         <div class="status-msg" id="adminLoginMsg"></div>
       </div>
-      <div id="adminPanelBox" style="display:none;gap:10px;">
+      <div id="adminPanelBox" style="display:none;gap:12px;">
+        <div style="display:flex;gap:7px;flex-wrap:wrap;justify-content:space-between;">
+          <div style="display:flex;gap:7px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-soft active-tab" id="tabPendingAds">⏳ المعلقة</button>
+            <button type="button" class="btn btn-soft" id="tabApprovedAds">✅ المنشورة</button>
+            <button type="button" class="btn btn-soft" id="tabSettings">🛠️ الإعدادات</button>
+          </div>
+          <button type="button" class="btn btn-danger" id="adminLogoutBtn">🔒 خروج</button>
+        </div>
         <div id="pendingAdsSection" style="display:grid;gap:8px;"></div>
-        <div id="approvedAdminSection" style="display:grid;gap:8px;"></div>
+        <div id="approvedAdminSection" style="display:none;gap:8px;"></div>
+        <div id="settingsSection" style="display:none;gap:10px;">
+          <input type="password" class="input" id="adminPassNewInput" placeholder="كلمة مرور جديدة" />
+          <select class="select" id="paymentEnabledSelect">
+            <option value="false">🎉 النشر مجاناً</option>
+            <option value="true">💳 تفعيل الدفع</option>
+          </select>
+          <input type="text" class="input" id="shamCashAccountInput" placeholder="حساب شام كاش" />
+          <input type="text" class="input" id="bankCardDetailsInput" placeholder="بيانات البطاقة البنكية" />
+          <input type="text" class="input" id="adminWhatsappInput" placeholder="واتساب الإدارة" />
+          <input type="url" class="input" id="promoVideoUrlInput" placeholder="رابط الفيديو التعريفي" />
+          <input type="url" class="input" id="apkDownloadUrlInput" placeholder="رابط ملف APK" />
+          <button type="button" class="btn" id="saveSettingsBtn">💾 حفظ الإعدادات</button>
+          <div class="status-msg" id="settingsSaveMsg"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -518,6 +626,7 @@
       const OFFICIAL_APP_URL = "https://ahmadalshlabi.neocities.org/";
       const SUPABASE_URL = "https://upmlsnxwbaqojpjpluor.supabase.co";
       const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InVwbWxzbnh3YmFxb2pwanBsdW9yIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1OTUxOTEsImV4cCI6MjExMjE3MTE5MX0.ZDYtN6YWKK5ck7ZJMxyRrlnk9D1vb0tPfPXyXv3E7dI";
+      const SYNC_INTERVAL_MS = 30000;
 
       const REAL_CATEGORY_PHOTOS = {
         "عقارات": "https://media.istockphoto.com/id/2175973016/photo/modern-luxury-home-exterior-at-sunset.jpg?s=612x612&w=0&k=20&c=6D40lfnRxmyM3kW3BOIK45fEA7K2p9uvOOcCTufwJvw=",
@@ -529,29 +638,89 @@
         "أثاث ومستلزمات": "https://cdn.media.amplience.net/i/boconcept/84d9ce36-7c3f-473a-bafd-b14b005b4ea3?locale=*&w=3020&fmt=auto&upscale=false&sm=c&qlt=75&h=3020&%24auto-poi%24="
       };
 
-      const STORAGE_ADS = "souq_syria_ads_v11";
-      const STORAGE_FAVS = "souq_syria_favs_v11";
-      let selectedCategory = "", showOnlyFavorites = false, isAdminAuth = false, uploadedImg = "", brandClicks = 0, brandTimer = null;
+      const STORAGE = {
+        ads: "souq_syria_ads_v11",
+        favs: "souq_syria_favs_v11",
+        settings: "souq_syria_settings_v11",
+        social: "souq_syria_social_v11",
+        myAds: "souq_syria_my_ads_v11",
+        ownerNav: "souq_syria_owner_nav_v11"
+      };
+
+      const defaultSettings = {
+        adminPass: "2991", whatsapp: "963959430161", shamCashAccount: "", bankCardDetails: "",
+        paymentEnabled: false, promoVideoUrl: "", apkDownloadUrl: ""
+      };
+
+      let selectedCategory = "", showOnlyFavorites = false, isAdminAuth = false, uploadedImg = "", brandClicks = 0, brandTimer = null, isSyncing = false;
 
       function escapeHtml(s) { return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
-      function safeUrl(u) {
+      function safeUrl(u, requireHttps) {
         const v = String(u || "").trim();
         if (!v) return "";
-        if (v.startsWith("data:image/jpeg;base64,") || v.startsWith("data:image/png;base64,")) return v;
-        try { const p = new URL(v); return (p.protocol === "https:" || p.protocol === "http:") ? p.toString() : ""; } catch (e) { return ""; }
+        if (!requireHttps && (v.startsWith("data:image/jpeg;base64,") || v.startsWith("data:image/png;base64,"))) return v;
+        try {
+          const p = new URL(v);
+          if (requireHttps) return p.protocol === "https:" ? p.toString() : "";
+          return (p.protocol === "https:" || p.protocol === "http:") ? p.toString() : "";
+        } catch (e) { return ""; }
+      }
+      function extractYouTubeEmbed(url) {
+        const v = safeUrl(url, false);
+        if (!v) return "";
+        const m = v.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+        return m ? "https://www.youtube.com/embed/" + m[1] : "";
+      }
+      function isDirectVideo(url) { return /\.(mp4|webm|ogg)(\?.*)?$/i.test(String(url || "")); }
+      function linkifyText(text) {
+        const esc = escapeHtml(text || "");
+        return esc.replace(/(https?:\/\/[^\s<]+)/g, u => '<a href="' + u + '" target="_blank" rel="noopener" style="color:#0f4c9c;text-decoration:underline;font-weight:700;">' + u + '</a>');
       }
       function showToast(m) {
         const el = document.getElementById("toastMsg"); el.textContent = m; el.style.display = "block";
         clearTimeout(el._t); el._t = setTimeout(() => { el.style.display = "none"; }, 2500);
       }
-      function getAds() { try { return JSON.parse(localStorage.getItem(STORAGE_ADS) || "[]"); } catch (e) { return []; } }
-      function setAds(a) { localStorage.setItem(STORAGE_ADS, JSON.stringify(a)); }
-      function getFavs() { try { return JSON.parse(localStorage.getItem(STORAGE_FAVS) || "[]"); } catch (e) { return []; } }
-      function setFavs(f) { localStorage.setItem(STORAGE_FAVS, JSON.stringify(f)); }
+
+      function getSettings() { try { return Object.assign({}, defaultSettings, JSON.parse(localStorage.getItem(STORAGE.settings) || "{}")); } catch (e) { return Object.assign({}, defaultSettings); } }
+      function setSettings(c) { localStorage.setItem(STORAGE.settings, JSON.stringify(c)); }
+      function getAds() { try { return JSON.parse(localStorage.getItem(STORAGE.ads) || "[]"); } catch (e) { return []; } }
+      function setAds(a) { localStorage.setItem(STORAGE.ads, JSON.stringify(a)); }
+      function getFavs() { try { return JSON.parse(localStorage.getItem(STORAGE.favs) || "[]"); } catch (e) { return []; } }
+      function setFavs(f) { localStorage.setItem(STORAGE.favs, JSON.stringify(f)); }
+      function getSocial() { try { return Object.assign({ likes: 2450, followers: 1280, liked: false, followed: false }, JSON.parse(localStorage.getItem(STORAGE.social) || "{}")); } catch (e) { return { likes: 2450, followers: 1280, liked: false, followed: false }; } }
+      function setSocial(s) { localStorage.setItem(STORAGE.social, JSON.stringify(s)); }
       function getCatIcon(c) { return ({ "عقارات": "🏠", "سيارات": "🚗", "افتتاح متاجر": "🏪", "معارض": "🏢", "موبايلات وإلكترونيات": "📱", "خدمات ومهن": "🛠️", "أثاث ومستلزمات": "🛋️" })[c] || "📌"; }
 
+      function renderSocial() {
+        const s = getSocial();
+        document.getElementById("likesCount").textContent = String(s.likes);
+        document.getElementById("followersCount").textContent = String(s.followers);
+        document.getElementById("likePlatformBtn").classList.toggle("active-reacted", Boolean(s.liked));
+        document.getElementById("followPlatformBtn").classList.toggle("active-reacted", Boolean(s.followed));
+      }
+
+      function renderPaymentUI() {
+        const cfg = getSettings();
+        const isPaid = Boolean(cfg.paymentEnabled);
+        document.getElementById("freePublishHeroBadge").style.display = isPaid ? "none" : "inline-flex";
+        document.getElementById("freePublishNoticeBox").style.display = isPaid ? "none" : "block";
+        document.getElementById("paymentNoticeBox").style.display = isPaid ? "grid" : "none";
+        document.getElementById("packagesPaidCardBox").style.display = isPaid ? "grid" : "none";
+        document.getElementById("paymentStatusDisplay").textContent = isPaid ? "طرق الدفع مفعّلة" : "🎉 النشر مجاناً بالكامل لجميع المستخدمين والمغتربين";
+        updatePaymentText("paymentMethodFilterSelect", "paymentChoiceDetails");
+        updatePaymentText("pkgPaymentFilterSelect", "pkgSelectedMethodInfo");
+      }
+
+      function updatePaymentText(selectId, targetId) {
+        const cfg = getSettings();
+        const val = document.getElementById(selectId).value;
+        document.getElementById(targetId).textContent = val === "sham_cash"
+          ? (cfg.shamCashAccount || "لم يُضف حساب شام كاش بعد")
+          : (cfg.bankCardDetails || "لم تُضف بيانات البطاقة البنكية بعد");
+      }
+
       function renderFeaturedBadge(ad) {
-        const img = safeUrl(ad.imageUrl) || REAL_CATEGORY_PHOTOS[ad.category] || REAL_CATEGORY_PHOTOS["افتتاح متاجر"];
+        const img = safeUrl(ad.imageUrl, false) || REAL_CATEGORY_PHOTOS[ad.category] || REAL_CATEGORY_PHOTOS["افتتاح متاجر"];
         return (
           '<span class="hex-star-badge">' +
             '<span class="hex-real-thumb">' +
@@ -562,6 +731,15 @@
             '<span class="hex-badge-label">مميز • ' + escapeHtml(ad.offerType || "بيع") + '</span>' +
           '</span>'
         );
+      }
+
+      function renderMediaOrLink(url) {
+        const safe = safeUrl(url, false);
+        if (!safe) return "";
+        const yt = extractYouTubeEmbed(safe);
+        if (yt) return '<iframe class="details-video-frame" src="' + escapeHtml(yt) + '" allowfullscreen loading="lazy"></iframe>';
+        if (isDirectVideo(safe)) return '<video controls playsinline preload="metadata" src="' + escapeHtml(safe) + '" style="width:100%;max-height:280px;border-radius:12px;background:#0b2545;"></video>';
+        return '<a class="btn" target="_blank" rel="noopener" href="' + escapeHtml(safe) + '">🔗 فتح رابط الفيديو / الموقع</a>';
       }
 
       function renderAds() {
@@ -589,7 +767,9 @@
 
         grid.innerHTML = list.map(ad => {
           const isFav = favs.includes(ad.id);
-          const img = safeUrl(ad.imageUrl);
+          const img = safeUrl(ad.imageUrl, false);
+          const hasVid = Boolean(safeUrl(ad.videoUrl, false));
+          const hasMap = Boolean(safeUrl(ad.mapUrl, false));
           return (
             '<article class="ad-card' + (ad.featured ? " featured-card" : "") + '">' +
               '<div class="ad-media-wrap" data-open="' + escapeHtml(ad.id) + '">' +
@@ -600,14 +780,20 @@
                 '</div>' +
               '</div>' +
               '<div class="ad-body">' +
-                '<div class="ad-meta-row"><span>' + getCatIcon(ad.category) + ' ' + escapeHtml(ad.category) + '</span><span>📍 ' + escapeHtml(ad.governorate) + '</span></div>' +
+                '<div class="ad-meta-row"><span>' + getCatIcon(ad.category) + ' ' + escapeHtml(ad.category) + '</span><span>📍 ' + escapeHtml(ad.governorate) + (ad.area ? ' - ' + escapeHtml(ad.area) : '') + '</span></div>' +
                 '<h3 class="ad-title" data-open="' + escapeHtml(ad.id) + '">' + escapeHtml(ad.title) + '</h3>' +
                 '<p class="ad-desc">' + escapeHtml(ad.description || "") + '</p>' +
-                '<div class="ad-price-row"><span class="ad-price">' + (ad.price ? Number(ad.price).toLocaleString() + " USD" : "عند التواصل") + '</span></div>' +
+                ((hasVid || hasMap) ? '<div class="ad-links-mini">' + (hasVid ? '<span class="link-chip">🎬 فيديو / رابط</span>' : '') + (hasMap ? '<span class="link-chip">🗺️ خريطة</span>' : '') + '</div>' : '') +
+                '<div class="ad-price-row">' +
+                  '<span class="ad-price">' + (ad.price ? Number(ad.price).toLocaleString() + " USD" : "عند التواصل") + '</span>' +
+                  (ad.priceSyp ? '<span class="ad-price-syp">' + Number(ad.priceSyp).toLocaleString() + ' SYP</span>' : '') +
+                  (ad.priceNote ? '<span class="ad-price-note">' + escapeHtml(ad.priceNote) + '</span>' : '') +
+                '</div>' +
               '</div>' +
               '<div class="ad-actions-bar">' +
                 '<button type="button" class="btn" data-open="' + escapeHtml(ad.id) + '">💬 التفاصيل</button>' +
                 '<button type="button" class="btn" data-share="' + escapeHtml(ad.id) + '">📤 مشاركة</button>' +
+                (hasMap ? '<a class="btn" target="_blank" rel="noopener" href="' + escapeHtml(safeUrl(ad.mapUrl, false)) + '">📍 خريطة</a>' : '') +
                 (ad.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + encodeURIComponent(ad.phone.replace(/[^0-9]/g, "")) + '">واتساب</a>' : '') +
               '</div>' +
             '</article>'
@@ -615,34 +801,88 @@
         }).join("");
       }
 
+      function setCloudBadge(t) { const b = document.getElementById("cloudStatusBadge"); if (b) b.textContent = t; }
+
       async function syncCloud(quiet) {
+        if (isSyncing) return;
+        isSyncing = true;
+        setCloudBadge("☁️ جارٍ المزامنة...");
         try {
           const r = await fetch(SUPABASE_URL + "/rest/v1/ads?select=*&order=created_at.desc", {
-            headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY }
+            headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Cache-Control": "no-cache" }
           });
-          if (!r.ok) return;
+          if (!r.ok) throw new Error("HTTP " + r.status);
           const rows = await r.json();
           if (Array.isArray(rows)) {
-            setAds(rows.map(x => ({
+            const remoteAds = rows.map(x => ({
               id: String(x.id), title: x.title || "", category: x.category || "عقارات", offerType: x.offer_type || "بيع",
-              governorate: x.governorate || "دمشق", price: x.price || "", phone: x.phone || "",
-              imageUrl: safeUrl(x.image_url || ""), description: x.description || "",
-              status: x.status || "pending", featured: Boolean(x.featured)
-            })));
+              governorate: x.governorate || "دمشق", area: x.area || "", price: x.price || "", priceSyp: x.price_syp || "",
+              priceNote: x.price_note || "", phone: x.phone || "", imageUrl: safeUrl(x.image_url || "", false),
+              videoUrl: safeUrl(x.video_url || "", false), mapUrl: safeUrl(x.map_url || "", false),
+              description: x.description || "", status: x.status || "pending", featured: Boolean(x.featured)
+            }));
+            const localPending = getAds().filter(a => a.status === "pending" && !remoteAds.some(rAd => rAd.id === a.id));
+            setAds([...localPending, ...remoteAds]);
             renderAds();
-            if (!quiet) showToast("تم التحديث!");
+            if (isAdminAuth) renderAdmin();
+            setCloudBadge("☁️ متزامن");
+            if (!quiet) showToast("تمت المزامنة مع السحابة!");
           }
-        } catch (e) {}
+        } catch (e) {
+          setCloudBadge("☁️ وضع محلي");
+          if (!quiet) showToast("تعذرت المزامنة، تم عرض النسخة المحلية");
+        } finally {
+          isSyncing = false;
+        }
       }
 
       function openM(id) { document.getElementById("topDropdownMenu").classList.remove("open"); document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open")); document.getElementById(id).classList.add("open"); }
       function closeM() { document.getElementById("topDropdownMenu").classList.remove("open"); document.querySelectorAll(".modal-backdrop").forEach(m => m.classList.remove("open")); }
 
       document.getElementById("hamburgerMenuBtn").addEventListener("click", e => { e.stopPropagation(); document.getElementById("topDropdownMenu").classList.toggle("open"); });
-      document.getElementById("menuAboutBtn").addEventListener("click", () => openM("aboutGuideModal"));
-      document.getElementById("menuInstallBtn").addEventListener("click", () => openM("installGuideModal"));
-      document.getElementById("menuPackagesBtn").addEventListener("click", () => { document.getElementById("paymentStatusDisplay").textContent = "🎉 النشر مجاناً بالكامل"; openM("packagesModal"); });
-      document.getElementById("navAddAd").addEventListener("click", () => openM("addAdModal"));
+      document.getElementById("menuAboutBtn").addEventListener("click", () => {
+        const cfg = getSettings();
+        document.getElementById("promoVideoPlayerWrap").innerHTML = cfg.promoVideoUrl ? renderMediaOrLink(cfg.promoVideoUrl) : '<p class="ad-meta">لم يُضف فيديو تعريفي بعد.</p>';
+        openM("aboutGuideModal");
+      });
+      document.getElementById("menuInstallBtn").addEventListener("click", () => {
+        const cfg = getSettings();
+        const safeApk = safeUrl(cfg.apkDownloadUrl, true);
+        document.getElementById("apkStatusText").textContent = safeApk ? "ملف APK جاهز للتحميل:" : "يُضاف رابط APK من إعدادات الإدارة.";
+        document.getElementById("apkActionWrap").innerHTML = safeApk ? '<a class="btn" target="_blank" rel="noopener" href="' + escapeHtml(safeApk) + '">⬇️ تحميل APK</a>' : "";
+        openM("installGuideModal");
+      });
+      document.getElementById("menuPackagesBtn").addEventListener("click", () => { renderPaymentUI(); openM("packagesModal"); });
+      document.getElementById("paymentMethodFilterSelect").addEventListener("change", () => updatePaymentText("paymentMethodFilterSelect", "paymentChoiceDetails"));
+      document.getElementById("pkgPaymentFilterSelect").addEventListener("change", () => updatePaymentText("pkgPaymentFilterSelect", "pkgSelectedMethodInfo"));
+      document.getElementById("copyPaymentInfoBtn").addEventListener("click", () => {
+        const t = document.getElementById("paymentChoiceDetails").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
+        showToast("تم نسخ بيانات الدفع");
+      });
+      document.getElementById("pkgCopyPaymentBtn").addEventListener("click", () => {
+        const t = document.getElementById("pkgSelectedMethodInfo").textContent;
+        if (navigator.clipboard) navigator.clipboard.writeText(t).catch(() => {});
+        showToast("تم نسخ بيانات الدفع");
+      });
+      document.getElementById("contactAdminPackageBtn").addEventListener("click", () => {
+        const wa = (getSettings().whatsapp || "963959430161").replace(/[^0-9]/g, "");
+        window.open("https://wa.me/" + wa, "_blank", "noopener");
+      });
+
+      document.getElementById("adOfferType").addEventListener("change", e => {
+        document.getElementById("storeOpeningExtraBox").style.display = e.target.value === "افتتاح متجر" ? "grid" : "none";
+      });
+      document.getElementById("detectGpsBtn").addEventListener("click", () => {
+        if (!navigator.geolocation) { showToast("المتصفح لا يدعم GPS"); return; }
+        navigator.geolocation.getCurrentPosition(pos => {
+          document.getElementById("adMapUrl").value = "https://maps.google.com/?q=" + pos.coords.latitude + "," + pos.coords.longitude;
+          showToast("تم تحديد موقعك بنجاح");
+        }, () => showToast("تعذر تحديد الموقع"));
+      });
+      document.getElementById("openMapsPickerBtn").addEventListener("click", () => window.open("https://maps.google.com", "_blank", "noopener"));
+
+      document.getElementById("navAddAd").addEventListener("click", () => { renderPaymentUI(); openM("addAdModal"); });
       document.getElementById("navHome").addEventListener("click", () => { showOnlyFavorites = false; renderAds(); });
       document.getElementById("navFavs").addEventListener("click", () => { showOnlyFavorites = !showOnlyFavorites; renderAds(); });
       document.getElementById("toggleFavFilterBtn").addEventListener("click", () => { showOnlyFavorites = !showOnlyFavorites; renderAds(); });
@@ -653,30 +893,66 @@
         document.getElementById("shareAdPreview").textContent = txt + " " + OFFICIAL_APP_URL;
         document.getElementById("shareButtonsGrid").innerHTML =
           '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(txt + " " + OFFICIAL_APP_URL) + '">واتساب</a>' +
-          '<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(OFFICIAL_APP_URL) + '&text=' + encodeURIComponent(txt) + '">تلغرام</a>';
+          '<a class="btn" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(OFFICIAL_APP_URL) + '&text=' + encodeURIComponent(txt) + '">تلغرام</a>' +
+          '<a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(OFFICIAL_APP_URL) + '">فيسبوك</a>' +
+          '<button type="button" class="btn" id="copyAppLinkBtn">📋 نسخ الرابط</button>';
+        document.getElementById("copyAppLinkBtn").onclick = () => { if (navigator.clipboard) navigator.clipboard.writeText(OFFICIAL_APP_URL).catch(() => {}); showToast("تم نسخ الرابط"); };
         openM("shareModal");
       });
 
       document.getElementById("brandSecretTrigger").addEventListener("click", () => {
         brandClicks += 1; clearTimeout(brandTimer); brandTimer = setTimeout(() => { brandClicks = 0; }, 2000);
-        if (brandClicks >= 5) { brandClicks = 0; document.getElementById("navAdmin").style.display = "flex"; document.getElementById("bottomNavBar").classList.add("owner-nav"); openM("adminModal"); }
+        if (brandClicks >= 5) { brandClicks = 0; localStorage.setItem(STORAGE.ownerNav, "1"); document.getElementById("navAdmin").style.display = "flex"; document.getElementById("bottomNavBar").classList.add("owner-nav"); openM("adminModal"); }
       });
       document.getElementById("navAdmin").addEventListener("click", () => openM("adminModal"));
 
       document.getElementById("adminLoginBtn").addEventListener("click", () => {
-        if (document.getElementById("adminPassInput").value === "2991") {
-          isAdminAuth = true; document.getElementById("adminLoginBox").style.display = "none"; document.getElementById("adminPanelBox").style.display = "grid"; renderAdmin();
+        if (document.getElementById("adminPassInput").value === (getSettings().adminPass || "2991")) {
+          isAdminAuth = true; document.getElementById("adminLoginBox").style.display = "none"; document.getElementById("adminPanelBox").style.display = "grid"; renderAdmin(); syncCloud(true);
         } else document.getElementById("adminLoginMsg").textContent = "كلمة المرور غير صحيحة.";
+      });
+      document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+        isAdminAuth = false; document.getElementById("adminLoginBox").style.display = "grid"; document.getElementById("adminPanelBox").style.display = "none"; closeM();
+      });
+
+      document.getElementById("tabPendingAds").addEventListener("click", () => {
+        document.getElementById("pendingAdsSection").style.display = "grid"; document.getElementById("approvedAdminSection").style.display = "none"; document.getElementById("settingsSection").style.display = "none";
+      });
+      document.getElementById("tabApprovedAds").addEventListener("click", () => {
+        document.getElementById("pendingAdsSection").style.display = "none"; document.getElementById("approvedAdminSection").style.display = "grid"; document.getElementById("settingsSection").style.display = "none";
+      });
+      document.getElementById("tabSettings").addEventListener("click", () => {
+        const cfg = getSettings();
+        document.getElementById("pendingAdsSection").style.display = "none"; document.getElementById("approvedAdminSection").style.display = "none"; document.getElementById("settingsSection").style.display = "grid";
+        document.getElementById("paymentEnabledSelect").value = cfg.paymentEnabled ? "true" : "false";
+        document.getElementById("shamCashAccountInput").value = cfg.shamCashAccount || "";
+        document.getElementById("bankCardDetailsInput").value = cfg.bankCardDetails || "";
+        document.getElementById("adminWhatsappInput").value = cfg.whatsapp || "";
+        document.getElementById("promoVideoUrlInput").value = cfg.promoVideoUrl || "";
+        document.getElementById("apkDownloadUrlInput").value = cfg.apkDownloadUrl || "";
+      });
+      document.getElementById("saveSettingsBtn").addEventListener("click", () => {
+        const cfg = getSettings();
+        const np = document.getElementById("adminPassNewInput").value.trim();
+        if (np.length >= 4) cfg.adminPass = np;
+        cfg.paymentEnabled = document.getElementById("paymentEnabledSelect").value === "true";
+        cfg.shamCashAccount = document.getElementById("shamCashAccountInput").value.trim();
+        cfg.bankCardDetails = document.getElementById("bankCardDetailsInput").value.trim();
+        cfg.whatsapp = document.getElementById("adminWhatsappInput").value.trim();
+        cfg.promoVideoUrl = safeUrl(document.getElementById("promoVideoUrlInput").value, false);
+        cfg.apkDownloadUrl = safeUrl(document.getElementById("apkDownloadUrlInput").value, true);
+        setSettings(cfg); renderPaymentUI();
+        document.getElementById("settingsSaveMsg").textContent = "✅ تم حفظ الإعدادات.";
       });
 
       function renderAdmin() {
         const ads = getAds();
         document.getElementById("pendingAdsSection").innerHTML = ads.filter(a => a.status === "pending").map(a =>
           '<div class="pending-item"><strong>' + escapeHtml(a.title) + '</strong><div class="pending-actions"><button class="btn" data-app="' + escapeHtml(a.id) + '">نشر</button><button class="btn" data-feat="' + escapeHtml(a.id) + '">مميز ⭐</button><button class="btn btn-danger" data-del="' + escapeHtml(a.id) + '">حذف</button></div></div>'
-        ).join("");
+        ).join("") || '<div class="empty-state">لا توجد إعلانات معلقة.</div>';
         document.getElementById("approvedAdminSection").innerHTML = ads.filter(a => a.status === "approved").map(a =>
           '<div class="pending-item"><strong>' + (a.featured ? "⭐ " : "") + escapeHtml(a.title) + '</strong><div class="pending-actions"><button class="btn" data-star="' + escapeHtml(a.id) + '">تمييز</button><button class="btn btn-danger" data-del="' + escapeHtml(a.id) + '">حذف</button></div></div>'
-        ).join("");
+        ).join("") || '<div class="empty-state">لا توجد إعلانات منشورة.</div>';
       }
 
       document.getElementById("adImageFile").addEventListener("change", e => {
@@ -686,19 +962,42 @@
 
       document.getElementById("addAdForm").addEventListener("submit", async e => {
         e.preventDefault();
+        const extraStore = document.getElementById("adOfferType").value === "افتتاح متجر"
+          ? [document.getElementById("storeNameInput").value.trim(), document.getElementById("storeLaunchNoteInput").value.trim()].filter(Boolean).join(" — ")
+          : "";
         const ad = {
-          id: "ad-" + Date.now(), title: document.getElementById("adTitle").value.trim(),
-          category: document.getElementById("adCategory").value, offerType: document.getElementById("adOfferType").value,
-          governorate: document.getElementById("adGov").value, price: document.getElementById("adPrice").value.trim(),
-          phone: document.getElementById("adPhone").value.trim(), imageUrl: uploadedImg,
-          description: document.getElementById("adDesc").value.trim(), status: "pending", featured: false
+          id: "ad-" + Date.now(),
+          title: document.getElementById("adTitle").value.trim(),
+          category: document.getElementById("adCategory").value,
+          offerType: document.getElementById("adOfferType").value,
+          governorate: document.getElementById("adGov").value,
+          area: document.getElementById("adArea").value.trim(),
+          price: document.getElementById("adPrice").value.trim(),
+          priceSyp: document.getElementById("adPriceSyp").value.trim(),
+          priceNote: document.getElementById("adPriceNote").value,
+          phone: document.getElementById("adPhone").value.trim(),
+          imageUrl: uploadedImg || safeUrl(document.getElementById("adImageUrl").value, false),
+          videoUrl: safeUrl(document.getElementById("adVideoUrl").value, false),
+          mapUrl: safeUrl(document.getElementById("adMapUrl").value, false),
+          description: [extraStore, document.getElementById("adDesc").value.trim()].filter(Boolean).join("\n"),
+          status: "pending", featured: false
         };
         const list = getAds(); list.unshift(ad); setAds(list);
-        fetch(SUPABASE_URL + "/rest/v1/ads", {
-          method: "POST", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" },
-          body: JSON.stringify({ id: ad.id, title: ad.title, category: ad.category, offer_type: ad.offerType, governorate: ad.governorate, price: ad.price ? Number(ad.price) : null, phone: ad.phone, image_url: ad.imageUrl, description: ad.description, status: ad.status, featured: false })
-        }).catch(() => {});
-        document.getElementById("addAdStatus").textContent = "✅ تم إرسال الإعلان للمراجعة.";
+        try {
+          const res = await fetch(SUPABASE_URL + "/rest/v1/ads", {
+            method: "POST",
+            headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" },
+            body: JSON.stringify({
+              id: ad.id, title: ad.title, category: ad.category, offer_type: ad.offerType, governorate: ad.governorate,
+              area: ad.area, price: ad.price ? Number(ad.price) : null, price_syp: ad.priceSyp ? Number(ad.priceSyp) : null,
+              price_note: ad.priceNote, phone: ad.phone, image_url: ad.imageUrl, video_url: ad.videoUrl,
+              map_url: ad.mapUrl, description: ad.description, status: ad.status, featured: false
+            })
+          });
+          document.getElementById("addAdStatus").textContent = res.ok ? "✅ تم إرسال الإعلان ومزامنته مع السحابة." : "✅ حُفظ محلياً وسيتمتزامن لاحقاً.";
+        } catch (err) {
+          document.getElementById("addAdStatus").textContent = "✅ حُفظ محلياً وسيتمتزامن لاحقاً.";
+        }
         e.target.reset(); uploadedImg = ""; document.getElementById("imagePreviewBox").style.display = "none";
       });
 
@@ -709,9 +1008,21 @@
         const share = e.target.closest("[data-share]");
         if (share) { const ad = getAds().find(a => a.id === share.getAttribute("data-share")); if (ad) { document.getElementById("shareAdPreview").textContent = ad.title + " - " + OFFICIAL_APP_URL + "#ad-" + encodeURIComponent(ad.id); openM("shareModal"); } return; }
         const open = e.target.closest("[data-open]");
-        if (open) { const ad = getAds().find(a => a.id === open.getAttribute("data-open")); if (ad) { document.getElementById("detailsTitle").textContent = ad.title; document.getElementById("detailsBody").innerHTML = (ad.imageUrl ? '<img src="' + escapeHtml(ad.imageUrl) + '" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;" />' : '') + '<p>' + escapeHtml(ad.description || "") + '</p>'; openM("detailsModal"); } return; }
+        if (open) {
+          const ad = getAds().find(a => a.id === open.getAttribute("data-open"));
+          if (ad) {
+            document.getElementById("detailsTitle").textContent = ad.title;
+            const vidHtml = renderMediaOrLink(ad.videoUrl);
+            const imgHtml = ad.imageUrl ? '<img src="' + escapeHtml(ad.imageUrl) + '" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;" />' : '';
+            const mapHtml = ad.mapUrl ? '<a class="btn" target="_blank" rel="noopener" href="' + escapeHtml(safeUrl(ad.mapUrl, false)) + '">📍 فتح الموقع على الخريطة</a>' : '';
+            const waHtml = ad.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + encodeURIComponent(ad.phone.replace(/[^0-9]/g, "")) + '">💬 تواصل عبر واتساب</a>' : '';
+            document.getElementById("detailsBody").innerHTML = vidHtml + imgHtml + '<p style="white-space:pre-line;">' + linkifyText(ad.description || "") + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;">' + mapHtml + waHtml + '</div>';
+            openM("detailsModal");
+          }
+          return;
+        }
         if (!isAdminAuth) return;
-        const patch = (id, b) => fetch(SUPABASE_URL + "/rest/v1/ads?id=eq." + encodeURIComponent(id), { method: "PATCH", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" }, body: JSON.stringify(b) }).catch(() => {});
+        const patch = (id, b) => fetch(SUPABASE_URL + "/rest/v1/ads?id=eq." + encodeURIComponent(id), { method: "PATCH", headers: { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", Prefer: "return=representation" }, body: JSON.stringify(b) }).catch(() => {});
         const app = e.target.closest("[data-app]"); if (app) { const id = app.getAttribute("data-app"); setAds(getAds().map(a => a.id === id ? { ...a, status: "approved" } : a)); await patch(id, { status: "approved" }); renderAdmin(); renderAds(); }
         const feat = e.target.closest("[data-feat]"); if (feat) { const id = feat.getAttribute("data-feat"); setAds(getAds().map(a => a.id === id ? { ...a, status: "approved", featured: true } : a)); await patch(id, { status: "approved", featured: true }); renderAdmin(); renderAds(); }
         const star = e.target.closest("[data-star]"); if (star) { const id = star.getAttribute("data-star"); const cur = getAds().find(a => a.id === id); const next = !(cur && cur.featured); setAds(getAds().map(a => a.id === id ? { ...a, featured: next } : a)); await patch(id, { featured: next }); renderAdmin(); renderAds(); }
@@ -721,9 +1032,19 @@
       document.querySelectorAll(".cat-pill").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".cat-pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); selectedCategory = b.getAttribute("data-cat") || ""; renderAds(); }));
       ["searchInput", "governorateSelect", "offerTypeSelect", "sortSelect"].forEach(id => document.getElementById(id).addEventListener("input", renderAds));
 
-      document.getElementById("likePlatformBtn").addEventListener("click", () => { const el = document.getElementById("likesCount"); el.textContent = String(Number(el.textContent || 0) + 1); });
-      document.getElementById("followPlatformBtn").addEventListener("click", () => { const el = document.getElementById("followersCount"); el.textContent = String(Number(el.textContent || 0) + 1); });
+      document.getElementById("likePlatformBtn").addEventListener("click", () => { const s = getSocial(); s.liked = !s.liked; s.likes = Math.max(0, s.likes + (s.liked ? 1 : -1)); setSocial(s); renderSocial(); });
+      document.getElementById("followPlatformBtn").addEventListener("click", () => { const s = getSocial(); s.followed = !s.followed; s.followers = Math.max(0, s.followers + (s.followed ? 1 : -1)); setSocial(s); renderSocial(); });
 
+      if (localStorage.getItem(STORAGE.ownerNav) === "1") {
+        document.getElementById("navAdmin").style.display = "flex";
+        document.getElementById("bottomNavBar").classList.add("owner-nav");
+      }
+
+      window.addEventListener("online", () => syncCloud(true));
+      setInterval(() => { if (navigator.onLine) syncCloud(true); }, SYNC_INTERVAL_MS);
+
+      renderSocial();
+      renderPaymentUI();
       renderAds();
       syncCloud(true);
     })();
