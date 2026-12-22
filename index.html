@@ -9,7 +9,7 @@
   <meta name="apple-mobile-web-app-title" content="سوق سوريا" />
   <meta name="description" content="سوق سوريا - منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر والخدمات في سوريا وكافة دول العالم للمغتربين." />
   <link id="dynamicManifest" rel="manifest" href="" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" href="" />
+  <link id="appleTouchIcon" rel="apple-mobile-web-app-icon" href="" />
   <title>سوق سوريا | منصة التجارة والمبيع والشراء والعقارات والسيارات وافتتاح المتاجر</title>
   <style>
     :root {
@@ -30,10 +30,10 @@
       --text-main: #0c233a;
       --text-muted: #49627a;
       --danger: linear-gradient(180deg, #dc3b3b 0%, #a81c1c 100%);
-      --radius-lg: 16px;
+      --radius-lg: 15px;
       --radius-md: 11px;
-      --shadow-3d-sm: 0 3px 0 #093266, 0 6px 12px rgba(11, 37, 69, 0.16);
-      --shadow-3d-card: 0 6px 16px rgba(11, 37, 69, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+      --shadow-3d-sm: 0 3px 0 #093266, 0 5px 10px rgba(11, 37, 69, 0.14);
+      --shadow-3d-card: 0 5px 14px rgba(11, 37, 69, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.92);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif; }
@@ -41,13 +41,13 @@
 
     body {
       background:
-        radial-gradient(circle at 10% 6%, rgba(246, 196, 83, 0.2), transparent 34%),
-        radial-gradient(circle at 90% 16%, rgba(29, 111, 209, 0.14), transparent 38%),
+        radial-gradient(circle at 10% 6%, rgba(246, 196, 83, 0.18), transparent 34%),
+        radial-gradient(circle at 90% 16%, rgba(29, 111, 209, 0.13), transparent 38%),
         linear-gradient(180deg, var(--bg-sky-top) 0%, var(--bg-sky-mid) 52%, var(--bg-sky-bottom) 100%);
       color: var(--text-main);
       min-height: 100vh;
-      padding-bottom: 112px;
-      line-height: 1.38;
+      padding-bottom: 92px;
+      line-height: 1.35;
     }
 
     a { color: inherit; text-decoration: none; }
@@ -57,34 +57,31 @@
       border-bottom: 2px solid #86b4e0;
       position: sticky; top: 0; z-index: 45;
       backdrop-filter: blur(12px);
-      box-shadow: 0 4px 14px rgba(11, 37, 69, 0.1);
     }
 
-    .container { max-width: 1120px; margin: 0 auto; padding: 7px 12px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 6px 10px; }
     .header-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; position: relative; }
 
     .hamburger-btn {
-      width: 44px; height: 44px; border-radius: 12px; background: var(--btn-blue); color: #ffffff;
+      width: 42px; height: 42px; border-radius: 11px; background: var(--btn-blue); color: #ffffff;
       border: 1px solid rgba(255, 255, 255, 0.35); display: inline-flex; flex-direction: column;
       align-items: center; justify-content: center; gap: 4.5px; cursor: pointer; box-shadow: var(--shadow-3d-sm); flex-shrink: 0;
     }
-    .hamburger-btn span { display: block; width: 21px; height: 2.5px; background: #ffffff; border-radius: 2px; }
+    .hamburger-btn span { display: block; width: 20px; height: 2.5px; background: #ffffff; border-radius: 2px; }
 
-    .brand-info { display: flex; align-items: center; gap: 9px; cursor: pointer; user-select: none; min-width: 0; }
+    .brand-info { display: flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; min-width: 0; }
     .brand-trade-icon {
-      width: 52px; height: 42px; border-radius: 12px; overflow: hidden; border: 1.8px solid #d49b1a;
-      box-shadow: 0 3px 0 #8a5d08, 0 6px 12px rgba(11, 37, 69, 0.18); display: grid; place-items: center; flex-shrink: 0;
-      background: linear-gradient(155deg, #ffffff 0%, #e7f2ff 60%, #d3e7ff 100%);
+      width: 50px; height: 40px; border-radius: 11px; overflow: hidden; border: 1.8px solid #d49b1a;
+      display: grid; place-items: center; flex-shrink: 0; background: #ffffff;
     }
-    .brand-title { font-size: 1.18rem; font-weight: 900; color: var(--navy-deep); line-height: 1.12; white-space: nowrap; }
+    .brand-title { font-size: 1.15rem; font-weight: 900; color: var(--navy-deep); line-height: 1.1; white-space: nowrap; }
     .brand-title span { color: var(--emerald-sy); }
-    .brand-sub { font-size: 0.68rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
+    .brand-sub { font-size: 0.67rem; color: var(--text-muted); font-weight: 700; white-space: nowrap; }
 
     .top-dropdown-menu {
-      position: absolute; top: 54px; right: 0; width: 256px;
-      background: linear-gradient(180deg, #ffffff 0%, #f1f7fd 100%); border: 2px solid #76a9dc;
-      border-radius: 15px; padding: 8px; display: none; flex-direction: column; gap: 6px;
-      box-shadow: 0 14px 30px rgba(11, 37, 69, 0.24); z-index: 60;
+      position: absolute; top: 52px; right: 0; width: 256px;
+      background: #ffffff; border: 2px solid #76a9dc; border-radius: 14px; padding: 8px;
+      display: none; flex-direction: column; gap: 6px; box-shadow: 0 14px 30px rgba(11, 37, 69, 0.24); z-index: 60;
     }
     .top-dropdown-menu.open { display: flex; }
     .top-dropdown-menu .btn { width: 100%; justify-content: flex-start; padding: 10px 12px; font-size: 0.88rem; }
@@ -93,87 +90,85 @@
       border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius-md); padding: 7px 10px;
       font-size: 0.8rem; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center;
       justify-content: center; gap: 5px; background: var(--btn-blue); color: #ffffff;
-      box-shadow: 0 3px 0 #093064, 0 4px 8px rgba(11, 37, 69, 0.14); white-space: nowrap;
+      box-shadow: 0 3px 0 #093064; white-space: nowrap;
     }
     .btn:hover { background: var(--btn-blue-hover); }
     .btn-gold { background: var(--btn-gold); color: var(--navy-deep); border-color: #fff0b8; box-shadow: 0 3px 0 #8a5d08; }
-    .btn-soft { background: linear-gradient(180deg, #f5faff 0%, #dfeefc 100%); color: var(--navy-deep); border: 1px solid var(--btn-blue-soft-border); box-shadow: none; }
+    .btn-soft { background: #e9f3fd; color: var(--navy-deep); border: 1px solid var(--btn-blue-soft-border); box-shadow: none; }
     .btn-soft.active-tab { background: var(--btn-blue); color: #ffffff; }
     .btn-danger { background: var(--danger); color: #ffffff; box-shadow: 0 3px 0 #6e1010; }
     .btn-close { background: var(--btn-blue); color: #ffffff; width: 34px; height: 34px; border-radius: 10px; font-size: 1.2rem; padding: 0; flex-shrink: 0; }
 
     .social-top-strip {
       background: var(--card-regular); border: 1.5px solid var(--card-regular-border);
-      border-radius: 15px; padding: 6px 8px; margin-bottom: 7px;
+      border-radius: 14px; padding: 5px 7px; margin-bottom: 5px;
       display: flex; align-items: center; justify-content: space-between; gap: 6px; box-shadow: var(--shadow-3d-card);
     }
     .social-pill-btn {
       flex: 1 1 0; min-width: 0; background: var(--btn-blue); color: #ffffff;
-      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; padding: 7px 9px;
-      font-size: 0.77rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      border: 1px solid rgba(255, 255, 255, 0.3); border-radius: 999px; padding: 6px 8px;
+      font-size: 0.76rem; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
       cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
-    .social-pill-btn.active-reacted { background: linear-gradient(180deg, #16325b 0%, #091d38 100%); outline: 2px solid var(--gold-bright); }
+    .social-pill-btn.active-reacted { background: var(--navy-deep); outline: 2px solid var(--gold-bright); }
     .share-arrow-btn {
-      width: 36px; height: 36px; flex: 0 0 36px; border-radius: 50%;
+      width: 34px; height: 34px; flex: 0 0 34px; border-radius: 50%;
       background: var(--btn-gold); color: var(--navy-deep); border: 1.5px solid #fff3c4;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-weight: 900;
     }
 
     .hero-compact {
       background: var(--card-regular); border: 1.5px solid var(--card-regular-border);
-      border-radius: var(--radius-lg); padding: 9px 12px; margin-bottom: 7px;
-      display: flex; flex-direction: column; gap: 4px; box-shadow: var(--shadow-3d-card);
+      border-radius: var(--radius-lg); padding: 8px 11px; margin-bottom: 5px;
+      display: flex; flex-direction: column; gap: 3px; box-shadow: var(--shadow-3d-card);
     }
-    .hero-compact h1 { font-size: 0.94rem; color: var(--navy-deep); font-weight: 900; }
-    .hero-compact p { font-size: 0.75rem; color: var(--text-muted); }
-
+    .hero-compact h1 { font-size: 0.92rem; color: var(--navy-deep); font-weight: 900; }
+    .hero-compact p { font-size: 0.74rem; color: var(--text-muted); }
     .hero-inline-icons { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; margin-top: 2px; }
     .mini-badge {
-      background: linear-gradient(180deg, #ffffff 0%, #e1f0ff 100%); border: 1px solid #91bee8;
-      border-radius: 999px; padding: 3px 9px; font-size: 0.69rem; font-weight: 800; color: var(--navy-deep);
-      white-space: nowrap;
+      background: #e6f2ff; border: 1px solid #91bee8; border-radius: 999px;
+      padding: 2px 8px; font-size: 0.68rem; font-weight: 800; color: var(--navy-deep); white-space: nowrap;
     }
-    .mini-badge.free-badge { background: linear-gradient(180deg, #f1fff5 0%, #cef3d8 100%); border-color: #5cb874; color: #125229; }
+    .mini-badge.free-badge { background: #dcf5e3; border-color: #5cb874; color: #125229; }
     .mini-badge.warn-badge { background: #fff4d1; border-color: #e0a800; color: #664d03; }
 
     .filters-box {
       background: var(--card-regular); border: 1.5px solid var(--card-regular-border);
-      border-radius: var(--radius-lg); padding: 7px;
-      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 6px; box-shadow: var(--shadow-3d-card);
+      border-radius: var(--radius-lg); padding: 6px; margin-bottom: 5px;
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 5px; box-shadow: var(--shadow-3d-card);
     }
     @media (max-width: 820px) { .filters-box { grid-template-columns: 1fr; } }
 
     .input, .select, .textarea {
-      width: 100%; min-height: 40px; background: var(--input-bg); color: var(--text-main);
-      border: 1.5px solid #8ebce7; border-radius: var(--radius-md); padding: 7px 10px;
-      font-size: 0.85rem; font-weight: 600; outline: none;
+      width: 100%; min-height: 38px; background: var(--input-bg); color: var(--text-main);
+      border: 1.5px solid #8ebce7; border-radius: var(--radius-md); padding: 6px 10px;
+      font-size: 0.84rem; font-weight: 600; outline: none;
     }
-    .input:focus, .select:focus, .textarea:focus { border-color: var(--navy-mid); box-shadow: 0 0 0 2px rgba(29, 111, 209, 0.14); }
-    .textarea { min-height: 76px; }
+    .textarea { min-height: 74px; }
 
-    .categories-bar { display: flex; gap: 6px; overflow-x: auto; padding: 7px 2px 3px; scrollbar-width: none; }
+    .categories-bar { display: flex; gap: 5px; overflow-x: auto; padding: 2px 1px 5px; scrollbar-width: none; }
     .categories-bar::-webkit-scrollbar { display: none; }
     .cat-pill {
-      background: linear-gradient(180deg, #ffffff 0%, #e7f2fd 100%); color: var(--navy-deep);
-      border: 1.5px solid #93bfe8; border-radius: 12px; padding: 6px 11px; font-size: 0.8rem;
-      font-weight: 800; white-space: nowrap; cursor: pointer; flex-shrink: 0;
+      background: #ffffff; color: var(--navy-deep); border: 1.5px solid #93bfe8;
+      border-radius: 11px; padding: 5px 10px; font-size: 0.79rem; font-weight: 800;
+      white-space: nowrap; cursor: pointer; flex-shrink: 0;
     }
-    .cat-pill.active { background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%); color: #ffe699; border-color: var(--gold-bright); }
+    .cat-pill.active { background: var(--navy-deep); color: #ffe699; border-color: var(--gold-bright); }
 
-    .section-head { display: flex; align-items: center; justify-content: space-between; margin: 7px 0 7px; gap: 6px; flex-wrap: wrap; }
-    .section-title-group { display: flex; align-items: center; gap: 7px; }
-    .section-title-group h2 { font-size: 0.96rem; color: var(--navy-deep); font-weight: 900; }
-    .count-badge {
-      background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%); color: #ffe699;
-      border: 1px solid var(--gold-bright); font-weight: 900; padding: 2px 10px; border-radius: 999px; font-size: 0.78rem;
+    .compact-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 6px; margin-bottom: 5px; flex-wrap: wrap;
     }
-    .section-actions-group { display: flex; gap: 6px; flex-wrap: wrap; }
+    .compact-toolbar-left { display: flex; align-items: center; gap: 6px; }
+    .count-badge {
+      background: var(--navy-deep); color: #ffe699; border: 1px solid var(--gold-bright);
+      font-weight: 900; padding: 2px 9px; border-radius: 999px; font-size: 0.76rem;
+    }
 
     .ads-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
-      gap: 10px;
+      gap: 8px;
       align-items: start;
     }
 
@@ -188,12 +183,10 @@
     }
 
     .ad-media-wrap {
-      position: relative; height: 180px; flex-shrink: 0;
-      background: linear-gradient(145deg, #cadced 0%, #b1c6dc 100%);
-      display: grid; place-items: center; overflow: hidden; cursor: pointer;
+      position: relative; height: 196px; flex-shrink: 0;
+      background: #dcebf9; overflow: hidden; cursor: pointer;
     }
     .ad-media-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ad-placeholder-icon { font-size: 42px; }
 
     .card-badges-top {
       position: absolute; top: 8px; right: 8px; left: 8px;
@@ -201,25 +194,13 @@
       pointer-events: none; z-index: 2;
     }
     .tag-pill {
-      background: rgba(11, 37, 69, 0.84); color: #ffffff;
+      background: rgba(11, 37, 69, 0.86); color: #ffffff;
       padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; white-space: nowrap;
     }
-    .hex-star-badge {
-      position: relative; background: rgba(11, 37, 69, 0.92);
-      color: #ffe699; border: 1.5px solid #ffd564; padding: 3px 8px 3px 5px;
-      border-radius: 999px; font-size: 0.7rem; font-weight: 900;
-      display: inline-flex; align-items: center; gap: 5px; max-width: calc(100% - 44px);
-      overflow: hidden; white-space: nowrap;
+    .featured-pill {
+      background: rgba(11, 37, 69, 0.92); color: #ffe699; border: 1.5px solid #ffd564;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 900; white-space: nowrap;
     }
-    .hex-real-thumb {
-      width: 22px; height: 22px; flex-shrink: 0;
-      clip-path: polygon(50% 0%, 95% 25%, 95% 75%, 50% 100%, 5% 75%, 5% 25%);
-      background: #ffe699; overflow: hidden; display: inline-grid; place-items: center;
-    }
-    .hex-real-thumb img { width: 100%; height: 100%; object-fit: cover; }
-    .hex-real-fallback { display: none; width: 100%; height: 100%; place-items: center; background: #0b2545; color: #ffe699; font-size: 0.8rem; }
-    .hex-badge-label { overflow: hidden; text-overflow: ellipsis; }
-
     .fav-btn {
       pointer-events: auto; background: rgba(255, 255, 255, 0.96); border: 1.5px solid #93bfe8; color: #546e7a;
       width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1rem;
@@ -227,7 +208,7 @@
     }
     .fav-btn.is-fav { color: #d32f2f; border-color: #d32f2f; background: #fff5f5; }
 
-    .ad-body { padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; }
+    .ad-body { padding: 9px 11px; display: flex; flex-direction: column; gap: 3px; }
     .ad-meta-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.74rem; color: var(--text-muted); gap: 6px; flex-wrap: wrap; }
     .ad-title { font-size: 0.98rem; font-weight: 900; color: var(--navy-deep); cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .ad-desc { font-size: 0.81rem; color: #2f4356; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -237,32 +218,28 @@
     .ad-price-syp { color: var(--emerald-sy); font-weight: 800; font-size: 0.82rem; }
     .ad-price-note { color: var(--text-muted); font-size: 0.72rem; font-weight: 700; }
 
-    .ad-links-mini { display: flex; flex-wrap: wrap; gap: 5px; }
-    .link-chip { background: #e5f2ff; color: var(--navy-deep); border: 1px solid #93bfe8; border-radius: 999px; padding: 2px 8px; font-size: 0.7rem; font-weight: 800; }
-
     .ad-actions-bar {
       display: flex; flex-wrap: wrap; gap: 6px;
-      padding: 8px 10px 10px; border-top: 1px solid rgba(11, 37, 69, 0.12);
+      padding: 7px 9px 9px; border-top: 1px solid rgba(11, 37, 69, 0.12);
     }
     .ad-actions-bar .btn { flex: 1 1 calc(50% - 6px); padding: 7px 6px; font-size: 0.75rem; min-width: 108px; }
 
     .empty-state {
-      background: rgba(255, 255, 255, 0.95); border: 1.5px dashed #76a9dc; border-radius: var(--radius-lg);
-      padding: 24px 14px; text-align: center; color: var(--text-muted); grid-column: 1 / -1;
+      background: #ffffff; border: 1.5px dashed #76a9dc; border-radius: var(--radius-lg);
+      padding: 22px 14px; text-align: center; color: var(--text-muted); grid-column: 1 / -1;
     }
 
     .bottom-nav {
       position: fixed; bottom: 0; left: 0; right: 0;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(229, 242, 255, 0.99) 100%);
-      border-top: 2px solid #86b4e0; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px 8px; z-index: 40;
-      box-shadow: 0 -4px 16px rgba(11, 37, 69, 0.12);
+      background: #f5faff; border-top: 2px solid #86b4e0;
+      display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px 8px; z-index: 40;
     }
     .bottom-nav.owner-nav { grid-template-columns: repeat(4, 1fr); }
     .nav-btn {
       position: relative; background: transparent; border: none; color: var(--navy-mid); font-size: 0.77rem; font-weight: 800;
       padding: 5px 4px; border-radius: 11px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px;
     }
-    .nav-btn.active, .nav-btn:hover { background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%); color: #ffe699; }
+    .nav-btn.active, .nav-btn:hover { background: var(--navy-deep); color: #ffe699; }
     .nav-dot {
       position: absolute; top: 3px; left: 22%; background: #d93838; color: #fff;
       border-radius: 999px; padding: 0 5px; font-size: 0.65rem; font-weight: 900; display: none;
@@ -276,11 +253,11 @@
     .modal-backdrop.open { display: flex; }
     .modal-box {
       width: 100%; max-width: 640px; max-height: 90vh; overflow-y: auto;
-      background: linear-gradient(180deg, #ffffff 0%, #f4f9ff 100%); border: 2px solid var(--navy-mid);
-      border-radius: var(--radius-lg); padding: 15px; display: grid; gap: 10px;
+      background: #ffffff; border: 2px solid var(--navy-mid); border-radius: var(--radius-lg);
+      padding: 14px; display: grid; gap: 9px;
     }
     .modal-header { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-bottom: 1.5px solid #bdd8f2; padding-bottom: 8px; }
-    .modal-title { font-size: 1.02rem; font-weight: 900; color: var(--navy-deep); }
+    .modal-title { font-size: 1rem; font-weight: 900; color: var(--navy-deep); }
     .two-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     @media (max-width: 520px) { .two-cols { grid-template-columns: 1fr; } }
     .field-group { display: grid; gap: 4px; }
@@ -295,9 +272,9 @@
     .payment-filter-bar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
     .payment-filter-select { flex: 1; min-width: 170px; background: #e5f2ff; color: var(--navy-deep); border: 1.5px solid var(--navy-mid); border-radius: 9px; padding: 7px 10px; font-size: 0.83rem; font-weight: 800; }
     .payment-single-value-box { background: #f4faff; border: 1px dashed #76a9dc; border-radius: 9px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .free-publish-banner { background: linear-gradient(180deg, #f2fff6 0%, #cef3d8 100%); border: 1.5px solid #5cb874; color: #125229; border-radius: 12px; padding: 9px 12px; font-size: 0.85rem; font-weight: 900; text-align: center; }
+    .free-publish-banner { background: #dcf5e3; border: 1.5px solid #5cb874; color: #125229; border-radius: 12px; padding: 9px 12px; font-size: 0.85rem; font-weight: 900; text-align: center; }
     .status-msg { font-size: 0.81rem; color: var(--navy-deep); font-weight: 800; min-height: 18px; word-break: break-word; }
-    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: linear-gradient(180deg, #1b365d 0%, #0b2545 100%); color: #ffe699; border: 1.5px solid var(--gold-bright); padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; z-index: 120; display: none; max-width: 92vw; text-align: center; }
+    .toast { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); background: var(--navy-deep); color: #ffe699; border: 1.5px solid var(--gold-bright); padding: 9px 16px; border-radius: 999px; font-size: 0.84rem; font-weight: 800; z-index: 120; display: none; max-width: 92vw; text-align: center; }
     .details-video-frame { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 12px; background: #0b2545; }
   </style>
 </head>
@@ -324,23 +301,12 @@
             <div class="brand-sub">منصة التجارة في سوريا والعالم</div>
           </div>
           <div class="brand-trade-icon" aria-label="أيقونة التجارة مع علم سوريا">
-            <svg width="50" height="38" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg">
-              <defs>
-                <linearGradient id="bagGoldRim" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#ffe699"/><stop offset="55%" stop-color="#d49b1a"/><stop offset="100%" stop-color="#7c5206"/>
-                </linearGradient>
-                <linearGradient id="bagNavyBody" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="#1d5fa8"/><stop offset="100%" stop-color="#0b2545"/>
-                </linearGradient>
-                <clipPath id="bagFlagClip"><rect x="13" y="19" width="42" height="27" rx="4.5"/></clipPath>
-              </defs>
-              <path d="M23 17 V11.5 A11 11 0 0 1 45 11.5 V17" fill="none" stroke="url(#bagGoldRim)" stroke-width="4.2" stroke-linecap="round"/>
-              <rect x="11" y="17" width="46" height="31" rx="6.5" fill="url(#bagNavyBody)" stroke="url(#bagGoldRim)" stroke-width="2.4"/>
-              <g clip-path="url(#bagFlagClip)">
-                <rect x="13" y="19" width="42" height="9" fill="#007A3D"/>
-                <rect x="13" y="28" width="42" height="9" fill="#FFFFFF"/>
-                <rect x="13" y="37" width="42" height="9" fill="#000000"/>
-              </g>
+            <svg width="48" height="36" viewBox="0 0 68 54" xmlns="http://www.w3.org/2000/svg">
+              <path d="M23 17 V11.5 A11 11 0 0 1 45 11.5 V17" fill="none" stroke="#d49b1a" stroke-width="4.2" stroke-linecap="round"/>
+              <rect x="11" y="17" width="46" height="31" rx="6.5" fill="#0b2545" stroke="#d49b1a" stroke-width="2.4"/>
+              <rect x="13" y="19" width="42" height="9" fill="#007A3D"/>
+              <rect x="13" y="28" width="42" height="9" fill="#FFFFFF"/>
+              <rect x="13" y="37" width="42" height="9" fill="#000000"/>
             </svg>
           </div>
         </div>
@@ -363,7 +329,6 @@
         <span class="mini-badge" id="cloudStatusBadge">☁️ فحص المزامنة...</span>
         <span class="mini-badge">🌍 سوريا والعالم</span>
         <span class="mini-badge">📍 خرائط GPS</span>
-        <span class="mini-badge">🔗 دعم جميع الروابط</span>
       </div>
     </section>
 
@@ -405,15 +370,12 @@
       <button type="button" class="cat-pill" data-cat="أثاث ومستلزمات">🛋️ أثاث ومستلزمات</button>
     </div>
 
-    <div class="section-head">
-      <div class="section-title-group">
-        <h2 id="sectionHeadingTitle">📋 أحدث الإعلانات المعتمدة</h2>
+    <div class="compact-toolbar">
+      <div class="compact-toolbar-left">
         <span class="count-badge" id="adsCount">0</span>
-      </div>
-      <div class="section-actions-group">
         <button type="button" class="btn" id="syncCloudBtn">🔄 مزامنة</button>
-        <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
       </div>
+      <button type="button" class="btn" id="toggleFavFilterBtn">❤️ المفضلة (<span id="favCount">0</span>)</button>
     </div>
 
     <section class="ads-grid" id="adsList"></section>
@@ -520,12 +482,6 @@
             </select>
           </div>
         </div>
-        <div id="storeOpeningExtraBox" class="pending-item" style="display:none;">
-          <div class="two-cols">
-            <input type="text" class="input" id="storeNameInput" maxlength="80" placeholder="اسم المتجر أو النشاط" />
-            <input type="text" class="input" id="storeLaunchNoteInput" maxlength="90" placeholder="موعد الافتتاح أو العرض" />
-          </div>
-        </div>
         <div class="two-cols">
           <select class="select" id="adGov">
             <option value="دمشق">دمشق</option><option value="ريف دمشق">ريف دمشق</option><option value="حلب">حلب</option>
@@ -562,7 +518,7 @@
           <button type="button" class="btn" id="detectGpsBtn">📍 موقعي</button>
           <button type="button" class="btn" id="openMapsPickerBtn">🗺️ الخرائط</button>
         </div>
-        <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="تفاصيل الإعلان (يمكنك أيضاً وضع أي روابط إضافية هنا)"></textarea>
+        <textarea class="textarea" id="adDesc" rows="3" maxlength="1200" placeholder="تفاصيل الإعلان"></textarea>
         <button type="submit" class="btn" id="submitAdBtn">🚀 إرسال الإعلان للمراجعة والنشر</button>
         <div class="status-msg" id="addAdStatus"></div>
       </form>
@@ -592,7 +548,6 @@
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button type="button" class="btn btn-gold" id="enableNotifyBtn">🔔 تفعيل إشعارات الجهاز</button>
           <button type="button" class="btn btn-soft" id="adminCheckSchemaBtn">🩺 فحص جدول ads</button>
-          <button type="button" class="btn btn-soft" id="adminHideNavBtn">🙈 إخفاء زر الإدارة</button>
         </div>
         <div class="status-msg" id="adminSyncLog"></div>
         <div id="pendingAdsSection" style="display:grid;gap:8px;"></div>
@@ -603,8 +558,8 @@
             <option value="false">🎉 النشر مجاناً</option>
             <option value="true">💳 تفعيل الدفع</option>
           </select>
-          <input type="text" class="input" id="shamCashAccountInput" placeholder="حساب شام كاش" />
-          <input type="text" class="input" id="bankCardDetailsInput" placeholder="بيانات البطاقة البنكية" />
+          <input type="text" class="input" id="shamCashAccountInput" placeholder="حساب شام كاش (Sham Cash)" />
+          <input type="text" class="input" id="bankCardDetailsInput" placeholder="بيانات البطاقة البنكية (IBAN / Card)" />
           <input type="text" class="input" id="adminWhatsappInput" placeholder="واتساب الإدارة" />
           <input type="url" class="input" id="promoVideoUrlInput" placeholder="رابط الفيديو التعريفي" />
           <input type="url" class="input" id="apkDownloadUrlInput" placeholder="رابط ملف APK" />
@@ -623,24 +578,24 @@
       const SYNC_INTERVAL_MS = 25000;
 
       const REAL_CATEGORY_PHOTOS = {
-        "عقارات": "https://media.istockphoto.com/id/2175973016/photo/modern-luxury-home-exterior-at-sunset.jpg?s=612x612&w=0&k=20&c=6D40lfnRxmyM3kW3BOIK45fEA7K2p9uvOOcCTufwJvw=",
-        "سيارات": "https://media.istockphoto.com/id/2257105203/photo/generic-modern-suv-speeding-in-the-city.jpg?s=612x612&w=0&k=20&c=felQk7o4xRaXAWHh1fR3fRjv1KMYqkwwGl7cS018sh4=",
-        "افتتاح متاجر": "https://media.istockphoto.com/id/1314210006/photo/grocery-store-shop-in-vintage-style-with-fruit-and-vegetables-crates-on-the-street.jpg?s=612x612&w=0&k=20&c=UFL3bRQkWH7dt6EMLswvM4u8-1sPQU9T5IFHXuBbClU=",
-        "معارض": "https://www.pem.com/wp-content/uploads/2025/11/Ausstellungsraum_Wintergarten-Gruber-1024x714.jpg",
-        "موبايلات وإلكترونيات": "https://media.istockphoto.com/id/495081436/photo/choose-mobile-phone-heap-of-the-different-smartphones.jpg?s=612x612&w=0&k=20&c=7F8EyJcJYx9a5ELrav7hzjow2vWYcPhZ7yc1JoT9PxM=",
-        "خدمات ومهن": "https://media.istockphoto.com/id/1370115217/photo/set-of-hand-tools-on-white-plaster-background-work-tools-for-electrician-carpenter-mechanic.jpg?s=612x612&w=0&k=20&c=z5dsQheNVMnoZa_x41WgCV-8TQVQrQMhIQvb-slWQA4=",
-        "أثاث ومستلزمات": "https://cdn.media.amplience.net/i/boconcept/84d9ce36-7c3f-473a-bafd-b14b005b4ea3?locale=*&w=3020&fmt=auto&upscale=false&sm=c&qlt=75&h=3020&%24auto-poi%24="
+        "عقارات": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=900&q=75",
+        "سيارات": "https://images.unsplash.com/photo-1549399542-7e3f8b79c341?auto=format&fit=crop&w=900&q=75",
+        "افتتاح متاجر": "https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=900&q=75",
+        "معارض": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?auto=format&fit=crop&w=900&q=75",
+        "موبايلات وإلكترونيات": "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=75",
+        "خدمات ومهن": "https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=900&q=75",
+        "أثاث ومستلزمات": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=75"
       };
 
       const STORAGE = {
-        ads: "souq_syria_ads_v16",
-        favs: "souq_syria_favs_v16",
-        settings: "souq_syria_settings_v16",
-        social: "souq_syria_social_v16",
-        myAds: "souq_syria_my_ads_v16",
-        ownerNav: "souq_syria_owner_nav_v16",
-        schemaCols: "souq_syria_ads_cols_v16",
-        seenPending: "souq_syria_seen_pending_v16"
+        ads: "souq_syria_ads_v17",
+        favs: "souq_syria_favs_v17",
+        settings: "souq_syria_settings_v17",
+        social: "souq_syria_social_v17",
+        myAds: "souq_syria_my_ads_v17",
+        ownerNav: "souq_syria_owner_nav_v17",
+        schemaCols: "souq_syria_ads_cols_v17",
+        seenPending: "souq_syria_seen_pending_v17"
       };
 
       const OPTIONAL_COLS = ["price_syp", "price_note", "video_url", "map_url", "featured", "status"];
@@ -649,7 +604,7 @@
       let selectedCategory = "", showOnlyFavorites = false, isAdminAuth = false, uploadedImg = "", brandClicks = 0, brandTimer = null, isSyncing = false;
 
       function setupPwaMeta() {
-        const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0b2545"/><rect x="18" y="34" width="92" height="66" rx="14" fill="#1d5fa8" stroke="#f6c453" stroke-width="6"/><rect x="24" y="42" width="80" height="17" fill="#007a3d"/><rect x="24" y="59" width="80" height="17" fill="#ffffff"/><rect x="24" y="76" width="80" height="17" fill="#000000"/></svg>';
+        const svgIcon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128"><rect width="128" height="128" rx="28" fill="#0b2545"/><rect x="24" y="42" width="80" height="17" fill="#007a3d"/><rect x="24" y="59" width="80" height="17" fill="#ffffff"/><rect x="24" y="76" width="80" height="17" fill="#000000"/></svg>';
         const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
         const appleEl = document.getElementById("appleTouchIcon");
         if (appleEl) appleEl.href = iconUrl;
@@ -692,28 +647,18 @@
           const osc = ctx.createOscillator();
           const gain = ctx.createGain();
           osc.type = "triangle";
-          osc.frequency.setValueAtTime(740, ctx.currentTime);
+          osc.frequency.setValueAtTime(760, ctx.currentTime);
           gain.gain.setValueAtTime(0.08, ctx.currentTime);
           osc.connect(gain); gain.connect(ctx.destination);
-          osc.start();
-          osc.stop(ctx.currentTime + 0.18);
+          osc.start(); osc.stop(ctx.currentTime + 0.18);
         } catch (e) {}
       }
 
       async function requestAdminNotifications(verbose) {
-        if (!("Notification" in window)) {
-          if (verbose) showToast("المتصفح لا يدعم إشعارات النظام");
-          return false;
-        }
-        if (Notification.permission === "granted") {
-          if (verbose) showToast("🔔 إشعارات الإدارة مفعّلة");
-          return true;
-        }
+        if (!("Notification" in window)) { if (verbose) showToast("المتصفح لا يدعم إشعارات النظام"); return false; }
+        if (Notification.permission === "granted") { if (verbose) showToast("🔔 إشعارات الإدارة مفعّلة"); return true; }
         const perm = await Notification.requestPermission();
-        if (perm === "granted") {
-          if (verbose) showToast("✅ تم تفعيل إشعارات الإدارة");
-          return true;
-        }
+        if (perm === "granted") { if (verbose) showToast("✅ تم تفعيل إشعارات الإدارة"); return true; }
         if (verbose) showToast("⚠️ لم يتم منح إذن الإشعارات");
         return false;
       }
@@ -722,18 +667,12 @@
         playAlertTone();
         showToast("🔔 منشور جديد بانتظار المراجعة: " + (ad.title || ""));
         if ("Notification" in window && Notification.permission === "granted") {
-          try {
-            new Notification("سوق سوريا — منشور جديد للمراجعة", {
-              body: (ad.title || "") + " (" + (ad.governorate || "") + ")",
-              tag: "souq-pending-" + ad.id
-            });
-          } catch (e) {}
+          try { new Notification("سوق سوريا — منشور جديد للمراجعة", { body: (ad.title || "") + " (" + (ad.governorate || "") + ")", tag: "souq-pending-" + ad.id }); } catch (e) {}
         }
       }
 
       function getSeenPending() { try { return JSON.parse(localStorage.getItem(STORAGE.seenPending) || "[]"); } catch (e) { return []; } }
       function setSeenPending(arr) { localStorage.setItem(STORAGE.seenPending, JSON.stringify(arr)); }
-
       function getSettings() { try { return Object.assign({}, defaultSettings, JSON.parse(localStorage.getItem(STORAGE.settings) || "{}")); } catch (e) { return Object.assign({}, defaultSettings); } }
       function setSettings(c) { localStorage.setItem(STORAGE.settings, JSON.stringify(c)); }
       function getAds() { try { return JSON.parse(localStorage.getItem(STORAGE.ads) || "[]"); } catch (e) { return []; } }
@@ -745,6 +684,7 @@
       function getSocial() { try { return Object.assign({ likes: 2450, followers: 1280, liked: false, followed: false }, JSON.parse(localStorage.getItem(STORAGE.social) || "{}")); } catch (e) { return { likes: 2450, followers: 1280, liked: false, followed: false }; } }
       function setSocial(s) { localStorage.setItem(STORAGE.social, JSON.stringify(s)); }
       function getCatIcon(c) { return ({ "عقارات": "🏠", "سيارات": "🚗", "افتتاح متاجر": "🏪", "معارض": "🏢", "موبايلات وإلكترونيات": "📱", "خدمات ومهن": "🛠️", "أثاث ومستلزمات": "🛋️" })[c] || "📌"; }
+      function getCategoryPhoto(c) { return REAL_CATEGORY_PHOTOS[c] || REAL_CATEGORY_PHOTOS["عقارات"]; }
       function getCachedSchemaCols() { try { return JSON.parse(localStorage.getItem(STORAGE.schemaCols) || "null"); } catch (e) { return null; } }
       function setCachedSchemaCols(cols) { localStorage.setItem(STORAGE.schemaCols, JSON.stringify(cols)); }
       function setCloudBadge(text, isWarn) { const b = document.getElementById("cloudStatusBadge"); if (!b) return; b.textContent = text; b.classList.toggle("warn-badge", Boolean(isWarn)); }
@@ -754,18 +694,12 @@
         const dot = document.getElementById("adminPendingDot");
         const lbl = document.getElementById("pendingCountLabel");
         if (lbl) lbl.textContent = String(pending.length);
-        if (dot) {
-          dot.textContent = String(pending.length);
-          dot.classList.toggle("show", pending.length > 0 && document.getElementById("navAdmin").style.display !== "none");
-        }
+        if (dot) { dot.textContent = String(pending.length); dot.classList.toggle("show", pending.length > 0 && document.getElementById("navAdmin").style.display !== "none"); }
       }
 
       async function sbFetch(path, options) {
         const opts = Object.assign({ method: "GET", headers: {} }, options || {});
-        opts.headers = Object.assign({
-          apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY,
-          "Content-Type": "application/json", "Cache-Control": "no-cache"
-        }, opts.headers);
+        opts.headers = Object.assign({ apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json", "Cache-Control": "no-cache" }, opts.headers);
         const res = await fetch(SUPABASE_URL + "/rest/v1/" + path, opts);
         const txt = await res.text();
         let data = null;
@@ -788,12 +722,7 @@
 
       function toDbPayload(ad, schemaInfo) {
         const supported = (schemaInfo && Array.isArray(schemaInfo.supported)) ? schemaInfo.supported : [];
-        const payload = {
-          id: ad.id, title: ad.title, category: ad.category, offer_type: ad.offerType,
-          governorate: ad.governorate, area: ad.area || "",
-          price: ad.price !== "" && ad.price != null ? Number(ad.price) : null,
-          phone: ad.phone || "", image_url: ad.imageUrl || "", description: ad.description || ""
-        };
+        const payload = { id: ad.id, title: ad.title, category: ad.category, offer_type: ad.offerType, governorate: ad.governorate, area: ad.area || "", price: ad.price !== "" && ad.price != null ? Number(ad.price) : null, phone: ad.phone || "", image_url: ad.imageUrl || "", description: ad.description || "" };
         if (supported.includes("price_syp")) payload.price_syp = ad.priceSyp !== "" && ad.priceSyp != null ? Number(ad.priceSyp) : null;
         if (supported.includes("price_note")) payload.price_note = ad.priceNote || "";
         if (supported.includes("video_url")) payload.video_url = ad.videoUrl || "";
@@ -806,13 +735,9 @@
       async function pushAdToCloud(ad) {
         const schemaInfo = await detectAdsColumns(false);
         const payload = toDbPayload(ad, schemaInfo);
-        const patched = await sbFetch("ads?id=eq." + encodeURIComponent(ad.id), {
-          method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(payload)
-        });
+        const patched = await sbFetch("ads?id=eq." + encodeURIComponent(ad.id), { method: "PATCH", headers: { Prefer: "return=representation" }, body: JSON.stringify(payload) });
         if (Array.isArray(patched) && patched.length > 0) return patched[0];
-        const inserted = await sbFetch("ads", {
-          method: "POST", headers: { Prefer: "return=representation,resolution=merge-duplicates" }, body: JSON.stringify(payload)
-        });
+        const inserted = await sbFetch("ads", { method: "POST", headers: { Prefer: "return=representation,resolution=merge-duplicates" }, body: JSON.stringify(payload) });
         return Array.isArray(inserted) ? inserted[0] : inserted;
       }
 
@@ -842,11 +767,6 @@
         document.getElementById(targetId).textContent = val === "sham_cash" ? (cfg.shamCashAccount || "لم يُضف حساب شام كاش بعد") : (cfg.bankCardDetails || "لم تُضف بيانات البطاقة البنكية بعد");
       }
 
-      function renderFeaturedBadge(ad) {
-        const img = safeUrl(ad.imageUrl, false) || REAL_CATEGORY_PHOTOS[ad.category] || REAL_CATEGORY_PHOTOS["افتتاح متاجر"];
-        return '<span class="hex-star-badge"><span class="hex-real-thumb"><img src="' + escapeHtml(img) + '" alt="" loading="lazy" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'grid\';" /><span class="hex-real-fallback">' + getCatIcon(ad.category) + '</span></span><span class="hex-badge-label">⭐ مميز</span></span>';
-      }
-
       function renderMediaOrLink(url) {
         const safe = safeUrl(url, false);
         if (!safe) return "";
@@ -872,7 +792,6 @@
         else if (sort === "price_asc") list.sort((a, b) => (Number(a.price) || 0) - (Number(b.price) || 0));
         else if (sort === "price_desc") list.sort((a, b) => (Number(b.price) || 0) - (Number(a.price) || 0));
 
-        document.getElementById("sectionHeadingTitle").textContent = showOnlyFavorites ? "❤️ الإعلانات المفضلة" : "📋 أحدث الإعلانات المعتمدة";
         document.getElementById("adsCount").textContent = String(list.length);
         document.getElementById("favCount").textContent = String(favs.length);
         updateAdminBadge();
@@ -881,15 +800,15 @@
 
         grid.innerHTML = list.map(ad => {
           const isFav = favs.includes(ad.id);
-          const img = safeUrl(ad.imageUrl, false);
-          const hasVid = Boolean(safeUrl(ad.videoUrl, false));
+          const img = safeUrl(ad.imageUrl, false) || getCategoryPhoto(ad.category);
+          const fallbackImg = getCategoryPhoto(ad.category);
           const hasMap = Boolean(safeUrl(ad.mapUrl, false));
           return (
             '<article class="ad-card' + (ad.featured ? " featured-card" : "") + '">' +
               '<div class="ad-media-wrap" data-open="' + escapeHtml(ad.id) + '">' +
-                (img ? '<img src="' + escapeHtml(img) + '" alt="" loading="lazy" />' : '<div class="ad-placeholder-icon">' + getCatIcon(ad.category) + '</div>') +
+                '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(ad.category) + '" loading="lazy" onerror="if(this.src!==\'' + escapeHtml(fallbackImg) + '\'){this.src=\'' + escapeHtml(fallbackImg) + '\';}" />' +
                 '<div class="card-badges-top">' +
-                  (ad.featured ? renderFeaturedBadge(ad) : '<span class="tag-pill">' + escapeHtml(ad.offerType || "بيع") + '</span>') +
+                  (ad.featured ? '<span class="featured-pill">⭐ مميز</span>' : '<span class="tag-pill">' + escapeHtml(ad.offerType || "بيع") + '</span>') +
                   '<button type="button" class="fav-btn ' + (isFav ? "is-fav" : "") + '" data-fav="' + escapeHtml(ad.id) + '">♥</button>' +
                 '</div>' +
               '</div>' +
@@ -897,7 +816,6 @@
                 '<div class="ad-meta-row"><span>' + getCatIcon(ad.category) + ' ' + escapeHtml(ad.category) + '</span><span>📍 ' + escapeHtml(ad.governorate) + (ad.area ? ' - ' + escapeHtml(ad.area) : '') + '</span></div>' +
                 '<h3 class="ad-title" data-open="' + escapeHtml(ad.id) + '">' + escapeHtml(ad.title) + '</h3>' +
                 '<p class="ad-desc">' + escapeHtml(ad.description || "") + '</p>' +
-                ((hasVid || hasMap) ? '<div class="ad-links-mini">' + (hasVid ? '<span class="link-chip">🎬 فيديو / رابط</span>' : '') + (hasMap ? '<span class="link-chip">🗺️ خريطة</span>' : '') + '</div>' : '') +
                 '<div class="ad-price-row">' +
                   '<span class="ad-price">' + (ad.price ? Number(ad.price).toLocaleString() + " USD" : "عند التواصل") + '</span>' +
                   (ad.priceSyp ? '<span class="ad-price-syp">' + Number(ad.priceSyp).toLocaleString() + ' SYP</span>' : '') +
@@ -937,19 +855,17 @@
             const seen = getSeenPending();
             const pendingRemote = remoteAds.filter(a => a.status === "pending");
             const brandNewPending = pendingRemote.filter(a => !seen.includes(a.id));
-            if (isAdminAuth && brandNewPending.length > 0) {
-              notifyAdminNewAd(brandNewPending[0]);
-            }
+            if (isAdminAuth && brandNewPending.length > 0) notifyAdminNewAd(brandNewPending[0]);
             setSeenPending(pendingRemote.map(a => a.id));
 
             renderAds();
             if (isAdminAuth) renderAdmin();
             setCloudBadge("☁️ متزامن (" + remoteAds.length + ")", false);
-            if (!quiet) showToast("تمت المزامنة الفعلية (" + remoteAds.length + " إعلان)");
+            if (!quiet) showToast("تمت المزامنة (" + remoteAds.length + ")");
           }
         } catch (e) {
           setCloudBadge("☁️ خطأ مزامنة: " + e.message, true);
-          if (isAdminAuth) document.getElementById("adminSyncLog").textContent = "⚠️ تعذرت المزامنة مع Supabase: " + e.message;
+          if (isAdminAuth) document.getElementById("adminSyncLog").textContent = "⚠️ تعذرت المزامنة: " + e.message;
           if (!quiet) showToast("خطأ مزامنة: " + e.message);
         } finally { isSyncing = false; }
       }
@@ -984,8 +900,7 @@
         uploadedImg = (ad.imageUrl && ad.imageUrl.startsWith("data:")) ? ad.imageUrl : "";
         if (ad.imageUrl) { document.getElementById("imagePreviewImg").src = ad.imageUrl; document.getElementById("imagePreviewBox").style.display = "block"; }
         else document.getElementById("imagePreviewBox").style.display = "none";
-        renderPaymentUI();
-        openM("addAdModal");
+        renderPaymentUI(); openM("addAdModal");
       }
 
       function resetAddAdForm() {
@@ -993,7 +908,6 @@
         document.getElementById("editingAdId").value = "";
         document.getElementById("addAdModalTitle").textContent = "➕ نشر إعلان جديد في سوق سوريا";
         document.getElementById("submitAdBtn").textContent = "🚀 إرسال الإعلان للمراجعة والنشر";
-        document.getElementById("storeOpeningExtraBox").style.display = "none";
         document.getElementById("imagePreviewBox").style.display = "none";
         uploadedImg = "";
       }
@@ -1020,7 +934,6 @@
       document.getElementById("copyPaymentInfoBtn").addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("paymentChoiceDetails").textContent).catch(() => {}); showToast("تم النسخ"); });
       document.getElementById("pkgCopyPaymentBtn").addEventListener("click", () => { if (navigator.clipboard) navigator.clipboard.writeText(document.getElementById("pkgSelectedMethodInfo").textContent).catch(() => {}); showToast("تم النسخ"); });
       document.getElementById("contactAdminPackageBtn").addEventListener("click", () => window.open("https://wa.me/" + (getSettings().whatsapp || "963959430161").replace(/[^0-9]/g, ""), "_blank", "noopener"));
-      document.getElementById("adOfferType").addEventListener("change", e => { document.getElementById("storeOpeningExtraBox").style.display = e.target.value === "افتتاح متجر" ? "grid" : "none"; });
       document.getElementById("detectGpsBtn").addEventListener("click", () => { if (!navigator.geolocation) { showToast("المتصفح لا يدعم GPS"); return; } navigator.geolocation.getCurrentPosition(pos => { document.getElementById("adMapUrl").value = "https://maps.google.com/?q=" + pos.coords.latitude + "," + pos.coords.longitude; showToast("تم تحديد الموقع"); }, () => showToast("تعذر تحديد الموقع")); });
       document.getElementById("openMapsPickerBtn").addEventListener("click", () => window.open("https://maps.google.com", "_blank", "noopener"));
       document.getElementById("navAddAd").addEventListener("click", () => { resetAddAdForm(); renderPaymentUI(); openM("addAdModal"); });
@@ -1046,7 +959,6 @@
         if (brandClicks >= 5) { brandClicks = 0; localStorage.setItem(STORAGE.ownerNav, "1"); document.getElementById("navAdmin").style.display = "flex"; document.getElementById("bottomNavBar").classList.add("owner-nav"); updateAdminBadge(); openM("adminModal"); }
       });
       document.getElementById("navAdmin").addEventListener("click", () => openM("adminModal"));
-      document.getElementById("adminHideNavBtn").addEventListener("click", () => { hideAdminNavAuto(); closeM(); });
       document.getElementById("enableNotifyBtn").addEventListener("click", () => requestAdminNotifications(true));
 
       document.getElementById("adminCheckSchemaBtn").addEventListener("click", async () => {
@@ -1054,15 +966,14 @@
           await sbFetch("ads?select=id,title,category,governorate,price,phone&limit=1");
           const info = await detectAdsColumns(true);
           const missingTxt = info.missing.length ? " — الأعمدة الناقصة: " + info.missing.join(", ") : " — جميع الأعمدة الاختيارية متوفرة.";
-          document.getElementById("adminSyncLog").textContent = "✅ جدول ads يعمل (وضع التوافق التلقائي مفعّل)" + missingTxt;
+          document.getElementById("adminSyncLog").textContent = "✅ جدول ads يعمل" + missingTxt;
         } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فحص الجدول فشل: " + err.message; }
       });
 
       document.getElementById("adminLoginBtn").addEventListener("click", async () => {
         if (document.getElementById("adminPassInput").value === (getSettings().adminPass || "2991")) {
           isAdminAuth = true; document.getElementById("adminLoginBox").style.display = "none"; document.getElementById("adminPanelBox").style.display = "grid";
-          await requestAdminNotifications(false);
-          renderAdmin(); syncCloud(true);
+          await requestAdminNotifications(false); renderAdmin(); syncCloud(true);
         } else document.getElementById("adminLoginMsg").textContent = "كلمة المرور غير صحيحة.";
       });
       document.getElementById("adminLogoutBtn").addEventListener("click", () => { hideAdminNavAuto(); closeM(); showToast("تم الخروج وإخفاء زر الإدارة"); });
@@ -1111,7 +1022,6 @@
         e.preventDefault();
         const editingId = document.getElementById("editingAdId").value.trim();
         const existing = editingId ? getAds().find(a => a.id === editingId) : null;
-        const extraStore = document.getElementById("adOfferType").value === "افتتاح متجر" ? [document.getElementById("storeNameInput").value.trim(), document.getElementById("storeLaunchNoteInput").value.trim()].filter(Boolean).join(" — ") : "";
         const ad = {
           id: editingId || ("ad-" + Date.now()), title: document.getElementById("adTitle").value.trim(),
           category: document.getElementById("adCategory").value, offerType: document.getElementById("adOfferType").value,
@@ -1120,17 +1030,17 @@
           priceNote: document.getElementById("adPriceNote").value, phone: document.getElementById("adPhone").value.trim(),
           imageUrl: uploadedImg || safeUrl(document.getElementById("adImageUrl").value, false) || (existing ? existing.imageUrl : ""),
           videoUrl: safeUrl(document.getElementById("adVideoUrl").value, false), mapUrl: safeUrl(document.getElementById("adMapUrl").value, false),
-          description: [extraStore, document.getElementById("adDesc").value.trim()].filter(Boolean).join("\n"),
+          description: document.getElementById("adDesc").value.trim(),
           status: existing ? existing.status : "pending", featured: existing ? Boolean(existing.featured) : false, _localOnly: true
         };
         const list = getAds().filter(a => a.id !== ad.id); list.unshift(ad); setAds(list); addMyAdId(ad.id);
         try {
           await pushAdToCloud(ad);
           ad._localOnly = false; setAds(getAds().map(a => a.id === ad.id ? ad : a));
-          if (!editingId && isAdminAuth) notifyAdminNewAd(ad);
+          if (!editingId) notifyAdminNewAd(ad);
           document.getElementById("addAdStatus").textContent = editingId ? "✅ تم تحديث الإعلان في Supabase." : "✅ تم إرسال الإعلان وحُفظ فعلياً في Supabase (وصل للإدارة للمراجعة).";
           await syncCloud(true);
-        } catch (err) { document.getElementById("addAdStatus").textContent = "⚠️ حُفظ محلياً فقط، فشل الإرسال للسحابة: " + err.message; }
+        } catch (err) { document.getElementById("addAdStatus").textContent = "⚠️ حُفظ محلياً فقط: " + err.message; }
         resetAddAdForm();
       });
 
@@ -1149,7 +1059,9 @@
           const ad = getAds().find(a => a.id === open.getAttribute("data-open"));
           if (ad) {
             document.getElementById("detailsTitle").textContent = ad.title;
-            const vidHtml = renderMediaOrLink(ad.videoUrl), imgHtml = ad.imageUrl ? '<img src="' + escapeHtml(ad.imageUrl) + '" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;" />' : "";
+            const vidHtml = renderMediaOrLink(ad.videoUrl);
+            const imgSrc = safeUrl(ad.imageUrl, false) || getCategoryPhoto(ad.category);
+            const imgHtml = '<img src="' + escapeHtml(imgSrc) + '" style="width:100%;max-height:260px;object-fit:cover;border-radius:12px;" />';
             const mapHtml = ad.mapUrl ? '<a class="btn" target="_blank" rel="noopener" href="' + escapeHtml(safeUrl(ad.mapUrl, false)) + '">📍 فتح الموقع على الخريطة</a>' : "";
             const waHtml = ad.phone ? '<a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + encodeURIComponent(ad.phone.replace(/[^0-9]/g, "")) + '">💬 واتساب: ' + escapeHtml(ad.phone) + '</a>' : "";
             document.getElementById("detailsBody").innerHTML = vidHtml + imgHtml + '<p style="white-space:pre-line;">' + linkifyText(ad.description || "") + '</p><div style="display:flex;gap:8px;flex-wrap:wrap;">' + mapHtml + waHtml + '</div>';
@@ -1160,13 +1072,13 @@
         if (!isAdminAuth) return;
 
         const app = e.target.closest("[data-app]");
-        if (app) { const id = app.getAttribute("data-app"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { status: "approved" }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "✅ تم اعتماد ونشر الإعلان في Supabase."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل النشر السحابي: " + err.message; } renderAdmin(); renderAds(); return; }
+        if (app) { const id = app.getAttribute("data-app"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { status: "approved" }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "✅ تم اعتماد ونشر الإعلان."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل النشر: " + err.message; } renderAdmin(); renderAds(); return; }
         const feat = e.target.closest("[data-feat]");
-        if (feat) { const id = feat.getAttribute("data-feat"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { status: "approved", featured: true }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "⭐ تم التمييز والنشر في Supabase."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل التمييز السحابي: " + err.message; } renderAdmin(); renderAds(); return; }
+        if (feat) { const id = feat.getAttribute("data-feat"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { status: "approved", featured: true }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "⭐ تم التمييز والنشر."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل التمييز: " + err.message; } renderAdmin(); renderAds(); return; }
         const star = e.target.closest("[data-star]");
-        if (star) { const id = star.getAttribute("data-star"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { featured: !ad.featured }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "✅ تم تحديث التمييز في Supabase."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل تحديث التمييز: " + err.message; } renderAdmin(); renderAds(); return; }
+        if (star) { const id = star.getAttribute("data-star"), ad = getAds().find(a => a.id === id); if (!ad) return; const updated = Object.assign({}, ad, { featured: !ad.featured }); try { await pushAdToCloud(updated); setAds(getAds().map(a => a.id === id ? updated : a)); document.getElementById("adminSyncLog").textContent = "✅ تم تحديث التمييز."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل التمييز: " + err.message; } renderAdmin(); renderAds(); return; }
         const del = e.target.closest("[data-del]");
-        if (del) { const id = del.getAttribute("data-del"); try { await sbFetch("ads?id=eq." + encodeURIComponent(id), { method: "DELETE" }); setAds(getAds().filter(a => a.id !== id)); document.getElementById("adminSyncLog").textContent = "🗑️ تم الحذف من Supabase."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل الحذف السحابي: " + err.message; } renderAdmin(); renderAds(); }
+        if (del) { const id = del.getAttribute("data-del"); try { await sbFetch("ads?id=eq." + encodeURIComponent(id), { method: "DELETE" }); setAds(getAds().filter(a => a.id !== id)); document.getElementById("adminSyncLog").textContent = "🗑️ تم الحذف من Supabase."; await syncCloud(true); } catch (err) { document.getElementById("adminSyncLog").textContent = "❌ فشل الحذف: " + err.message; } renderAdmin(); renderAds(); }
       });
 
       document.querySelectorAll(".cat-pill").forEach(b => b.addEventListener("click", () => { document.querySelectorAll(".cat-pill").forEach(x => x.classList.remove("active")); b.classList.add("active"); selectedCategory = b.getAttribute("data-cat") || ""; renderAds(); }));
