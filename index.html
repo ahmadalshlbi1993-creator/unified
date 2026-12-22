@@ -634,13 +634,16 @@
       };
 
       const STORAGE = {
-        ads: "souq_syria_ads_v13",
-        favs: "souq_syria_favs_v13",
-        settings: "souq_syria_settings_v13",
-        social: "souq_syria_social_v13",
-        myAds: "souq_syria_my_ads_v13",
-        ownerNav: "souq_syria_owner_nav_v13"
+        ads: "souq_syria_ads_v14",
+        favs: "souq_syria_favs_v14",
+        settings: "souq_syria_settings_v14",
+        social: "souq_syria_social_v14",
+        myAds: "souq_syria_my_ads_v14",
+        ownerNav: "souq_syria_owner_nav_v14",
+        schemaCols: "souq_syria_ads_cols_v14"
       };
+
+      const OPTIONAL_COLS = ["price_syp", "price_note", "video_url", "map_url", "featured", "status"];
 
       const defaultSettings = {
         adminPass: "2991", whatsapp: "963959430161", shamCashAccount: "", bankCardDetails: "",
@@ -699,6 +702,13 @@
       function setSocial(s) { localStorage.setItem(STORAGE.social, JSON.stringify(s)); }
       function getCatIcon(c) { return ({ "عقارات": "🏠", "سيارات": "🚗", "افتتاح متاجر": "🏪", "معارض": "🏢", "موبايلات وإلكترونيات": "📱", "خدمات ومهن": "🛠️", "أثاث ومستلزمات": "🛋️" })[c] || "📌"; }
 
+      function getCachedSchemaCols() {
+        try { return JSON.parse(localStorage.getItem(STORAGE.schemaCols) || "null"); } catch (e) { return null; }
+      }
+      function setCachedSchemaCols(cols) {
+        localStorage.setItem(STORAGE.schemaCols, JSON.stringify(cols));
+      }
+
       function setCloudBadge(text, isWarn) {
         const b = document.getElementById("cloudStatusBadge");
         if (!b) return;
@@ -727,8 +737,27 @@
         return data;
       }
 
-      function toDbPayload(ad) {
-        return {
+      async function detectAdsColumns(forceRefresh) {
+        const cached = !forceRefresh && getCachedSchemaCols();
+        if (cached && Array.isArray(cached.supported)) return cached;
+        const supported = [];
+        const missing = [];
+        for (const col of OPTIONAL_COLS) {
+          try {
+            await sbFetch("ads?select=" + encodeURIComponent(col) + "&limit=1");
+            supported.push(col);
+          } catch (e) {
+            missing.push(col);
+          }
+        }
+        const result = { supported, missing, checkedAt: Date.now() };
+        setCachedSchemaCols(result);
+        return result;
+      }
+
+      function toDbPayload(ad, schemaInfo) {
+        const supported = (schemaInfo && Array.isArray(schemaInfo.supported)) ? schemaInfo.supported : [];
+        const payload = {
           id: ad.id,
           title: ad.title,
           category: ad.category,
@@ -736,20 +765,22 @@
           governorate: ad.governorate,
           area: ad.area || "",
           price: ad.price !== "" && ad.price != null ? Number(ad.price) : null,
-          price_syp: ad.priceSyp !== "" && ad.priceSyp != null ? Number(ad.priceSyp) : null,
-          price_note: ad.priceNote || "",
           phone: ad.phone || "",
           image_url: ad.imageUrl || "",
-          video_url: ad.videoUrl || "",
-          map_url: ad.mapUrl || "",
-          description: ad.description || "",
-          status: ad.status || "pending",
-          featured: Boolean(ad.featured)
+          description: ad.description || ""
         };
+        if (supported.includes("price_syp")) payload.price_syp = ad.priceSyp !== "" && ad.priceSyp != null ? Number(ad.priceSyp) : null;
+        if (supported.includes("price_note")) payload.price_note = ad.priceNote || "";
+        if (supported.includes("video_url")) payload.video_url = ad.videoUrl || "";
+        if (supported.includes("map_url")) payload.map_url = ad.mapUrl || "";
+        if (supported.includes("featured")) payload.featured = Boolean(ad.featured);
+        if (supported.includes("status")) payload.status = ad.status || "pending";
+        return payload;
       }
 
       async function pushAdToCloud(ad) {
-        const payload = toDbPayload(ad);
+        const schemaInfo = await detectAdsColumns(false);
+        const payload = toDbPayload(ad, schemaInfo);
         const patched = await sbFetch("ads?id=eq." + encodeURIComponent(ad.id), {
           method: "PATCH",
           headers: { Prefer: "return=representation" },
@@ -880,7 +911,13 @@
         isSyncing = true;
         setCloudBadge("☁️ جارٍ المزامنة...", false);
         try {
-          const rows = await sbFetch("ads?select=*&order=created_at.desc");
+          await detectAdsColumns(false);
+          let rows;
+          try {
+            rows = await sbFetch("ads?select=*&order=created_at.desc");
+          } catch (e) {
+            rows = await sbFetch("ads?select=*");
+          }
           if (Array.isArray(rows)) {
             const remoteAds = rows.map(x => ({
               id: String(x.id), title: x.title || "", category: x.category || "عقارات", offerType: x.offer_type || "بيع",
@@ -889,7 +926,7 @@
               videoUrl: safeUrl(x.video_url || "", false), mapUrl: safeUrl(x.map_url || "", false),
               description: x.description || "", status: x.status || "pending", featured: Boolean(x.featured)
             }));
-            const localOnly = getAds().filter(a => !remoteAds.some(r => r.id === a.id));
+            const localOnly = getAds().filter(a => a._localOnly && !remoteAds.some(r => r.id === a.id));
             setAds([...localOnly, ...remoteAds]);
             renderAds();
             if (isAdminAuth) renderAdmin();
@@ -1004,8 +1041,10 @@
 
       document.getElementById("adminCheckSchemaBtn").addEventListener("click", async () => {
         try {
-          const rows = await sbFetch("ads?select=id,status,featured,video_url,map_url,price_syp,price_note&limit=1");
-          document.getElementById("adminSyncLog").textContent = "✅ جدول ads سليم والأعمدة متوفرة (عدد العينة: " + (Array.isArray(rows) ? rows.length : 0) + ").";
+          await sbFetch("ads?select=id,title,category,governorate,price,phone&limit=1");
+          const info = await detectAdsColumns(true);
+          const missingTxt = info.missing.length ? " — الأعمدة الناقصة: " + info.missing.join(", ") : " — جميع الأعمدة الاختيارية متوفرة.";
+          document.getElementById("adminSyncLog").textContent = "✅ جدول ads يعمل (وضع التوافق التلقائي مفعّل)" + missingTxt;
         } catch (err) {
           document.getElementById("adminSyncLog").textContent = "❌ فحص الجدول فشل: " + err.message;
         }
@@ -1082,7 +1121,8 @@
           mapUrl: safeUrl(document.getElementById("adMapUrl").value, false),
           description: [extraStore, document.getElementById("adDesc").value.trim()].filter(Boolean).join("\n"),
           status: existing ? existing.status : "pending",
-          featured: existing ? Boolean(existing.featured) : false
+          featured: existing ? Boolean(existing.featured) : false,
+          _localOnly: true
         };
         const list = getAds().filter(a => a.id !== ad.id);
         list.unshift(ad);
@@ -1090,6 +1130,8 @@
         addMyAdId(ad.id);
         try {
           await pushAdToCloud(ad);
+          ad._localOnly = false;
+          setAds(getAds().map(a => a.id === ad.id ? ad : a));
           document.getElementById("addAdStatus").textContent = editingId ? "✅ تم تحديث الإعلان في Supabase." : "✅ تم إرسال الإعلان وحُفظ فعلياً في Supabase.";
           await syncCloud(true);
         } catch (err) {
